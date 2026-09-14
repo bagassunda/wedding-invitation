@@ -1,129 +1,129 @@
 # 💍 Wedding Invitation System & Multi-Client Studio Generator
 
-Aplikasi web **Undangan Pernikahan Digital (Digital Wedding Invitation)** modern, elegan, dan interaktif berbasis **Laravel 12 / 13** & **Tailwind CSS**. Dilengkapi dengan sistem **Multi-Client / Multi-Event**, **Studio Generator Link Tamu & WhatsApp Massal (Batch)**, **Live RSVP & Buku Tamu (Wishes)** real-time via AJAX, serta **Panel Admin Studio Builder** untuk kustomisasi tema, efek animasi partikel, musik latar, dan galeri foto secara instan.
+A modern, elegant, and interactive **Digital Wedding Invitation Web Platform** built with **Laravel 12 / 13** & **Tailwind CSS**. Featuring **Multi-Client / Multi-Event** management, a **Guest & WhatsApp Invitation Link Studio Generator (Single & Batch)**, **Live Real-time AJAX RSVP & Wishes/Guestbook**, and an **Integrated Admin Visual Studio Builder** for instant customization of themes, floating particle effects, background music, and photo galleries.
 
 ---
 
-## 📑 Daftar Isi
-- [Fitur Utama](#-fitur-utama)
-  - [1. Halaman Undangan Tamu (Public View)](#1-halaman-undangan-tamu-public-view)
-  - [2. Studio Generator Link Tamu & WhatsApp (Public Tool)](#2-studio-generator-link-tamu--whatsapp-public-tool)
-  - [3. Panel Admin & Studio Builder](#3-panel-admin--studio-builder)
-- [Kebutuhan Sistem](#-kebutuhan-sistem)
-- [Panduan Instalasi & Konfigurasi](#-panduan-instalasi--konfigurasi)
-  - [Langkah 1: Clone / Persiapkan Proyek](#langkah-1-clone--persiapkan-proyek)
-  - [Langkah 2: Instalasi Dependensi (Composer & NPM)](#langkah-2-instalasi-dependensi-composer--npm)
-  - [Langkah 3: Konfigurasi File Environment (.env)](#langkah-3-konfigurasi-file-environment-env)
-  - [Langkah 4: Konfigurasi Database](#langkah-4-konfigurasi-database)
-    - [Opsi A: Menggunakan SQLite (Paling Cepat & Default)](#opsi-a-menggunakan-sqlite-paling-cepat--default)
-    - [Opsi B: Menggunakan MySQL / MariaDB (Laragon / XAMPP)](#opsi-b-menggunakan-mysql--mariadb-laragon--xampp)
-    - [Opsi C: Menggunakan PostgreSQL](#opsi-c-menggunakan-postgresql)
-  - [Langkah 5: Generate Application Key](#langkah-5-generate-application-key)
-  - [Langkah 6: Menjalankan Migrasi & Database Seeder](#langkah-6-menjalankan-migrasi--database-seeder)
-  - [Langkah 7: Menjalankan Server Aplikasi](#langkah-7-menjalankan-server-aplikasi)
-- [Kredensial Default Admin](#-kredensial-default-admin)
-- [Struktur URL & Navigasi Rute](#-struktur-url--navigasi-rute)
-- [Struktur Direktori Proyek](#-struktur-direktori-proyek)
-- [Panduan Troubleshooting & Tips](#-panduan-troubleshooting--tips)
-- [Dukungan & Donasi](#-dukungan--donasi)
-- [Lisensi](#-lisensi)
+## 📑 Table of Contents
+- [Core Features](#-core-features)
+  - [1. Guest Invitation Experience (Public View)](#1-guest-invitation-experience-public-view)
+  - [2. Guest & WhatsApp Link Studio Generator (Public Tool)](#2-guest--whatsapp-link-studio-generator-public-tool)
+  - [3. Admin Dashboard & Visual Studio Builder](#3-admin-dashboard--visual-studio-builder)
+- [System Requirements](#-system-requirements)
+- [Installation & Setup Guide](#-installation--setup-guide)
+  - [Step 1: Clone / Prepare the Project](#step-1-clone--prepare-the-project)
+  - [Step 2: Install Dependencies (Composer & NPM)](#step-2-install-dependencies-composer--npm)
+  - [Step 3: Configure Environment File (.env)](#step-3-configure-environment-file-env)
+  - [Step 4: Configure Database](#step-4-configure-database)
+    - [Option A: SQLite (Default & Fastest Zero-Config)](#option-a-sqlite-default--fastest-zero-config)
+    - [Option B: MySQL / MariaDB (Laragon / XAMPP)](#option-b-mysql--mariadb-laragon--xampp)
+    - [Option C: PostgreSQL](#option-c-postgresql)
+  - [Step 5: Generate Application Key](#step-5-generate-application-key)
+  - [Step 6: Run Database Migrations & Seeders](#step-6-run-database-migrations--seeders)
+  - [Step 7: Start the Application Server](#step-7-start-the-application-server)
+- [Default Admin Credentials](#-default-admin-credentials)
+- [URL Routing & Navigation](#-url-routing--navigation)
+- [Project Directory Structure](#-project-directory-structure)
+- [Troubleshooting & FAQs](#-troubleshooting--faqs)
+- [Support & Donations](#-support--donations)
+- [License](#-license)
 
 ---
 
-## ✨ Fitur Utama
+## ✨ Core Features
 
-### 1. Halaman Undangan Tamu (Public View)
-* **Personalisasi Nama Tamu Otomatis**: Mendukung parameter query URL `?to=Nama+Tamu` untuk menampilkan nama tamu secara khusus di cover dan pesan sambutan.
-* **Cover Interaktif & Auto-Play Musik**: Layar pembuka dengan animasi anggun, tombol *Buka Undangan*, serta pemutar musik latar pengiring otomatis setelah dibuka.
-* **17 Pilihan Tema Warna Eksklusif**:
+### 1. Guest Invitation Experience (Public View)
+* **Automatic Guest Name Personalization**: Supports query parameter `?to=Guest+Name` to dynamically display personalized guest names on the cover and greeting cards.
+* **Interactive Opening Cover & Auto-Play Audio**: Elegant envelope cover animation with an **"Open Invitation"** trigger that smoothly unlocks the content and begins background music playback.
+* **17 Exclusive Color Themes**:
   * *Royal Gold*, *Midnight Royal*, *Sage Garden*, *Rose Quartz*, *Emerald Luxe*, *Ruby Velvet*, *Sapphire Starlight*, *Cherry Blossom*, *Lavender Dream*, *Peach Sunset*, *Sweet Magenta*, *Terracotta Chic*, *Forest Mist*, *Mocha Latte*, *Classic Ivory*, *Ocean Breeze*, *Monochrome Luxe*.
-* **Kustomisasi Latar Belakang (Background Customizer)**:
-  * Preset motif bunga floral damask SVG.
-  * Opsi unggah foto latar belakang sendiri (*custom background upload*).
-  * Pengaturan display mode (*Repeat Tile*, *Full Cover*, *Contain*) dan slider transparansi (*opacity 5% – 100%*).
-* **8 Efek Animasi Melayang (Particle Effects)**: *Falling Petals* (kelopak mawar), *Stardust* (kilau bintang), *Fireflies* (kunang-kunang), *Hearts* (hati), *Floating Bubbles*, *Snow Falling*, *Confetti*, atau Nonaktif.
-* **Profil Kedua Mempelai**: Foto mempelai pria & wanita, nama lengkap, gelar, nama orang tua, urutan anak dalam keluarga, dan tautan sosial media.
-* **Informasi Akad & Resepsi**: Tanggal, waktu, nama lokasi, alamat lengkap, integrasi tombol **Google Maps**, dan **Countdown Timer** (Hari, Jam, Menit, Detik).
-* **Galeri Foto & Love Story**: Grid foto momen pre-wedding yang responsif dengan caption.
-* **Amplop Digital (Cashless Gift)**: Nomor rekening bank utama & sekunder dengan tombol **1-Klik Salin Nomor Rekening** (*copy to clipboard*) dilengkapi notifikasi toast.
-* **Live RSVP & Buku Tamu (Wishes & Prayers) via AJAX**:
-  * Form konfirmasi kehadiran (*Hadir* / *Tidak Bisa Hadir*) dan jumlah orang (*pax*).
-  * Pengiriman ucapan & doa restu yang langsung muncul di feed ucapan tanpa me-refresh halaman.
-* **Floating Music Player**: Tombol melayang di pojok layar untuk memutar atau menjeda audio musik pernikahan kapan saja.
+* **Background Customizer**:
+  * Preset romantic floral damask SVG patterns.
+  * Custom background photo upload support.
+  * Flexible display styles (*Repeat Tile*, *Full Cover*, *Contain*) and opacity transparency slider (*5% – 100%*).
+* **8 Floating Particle Effects**: *Falling Petals* (rose petals), *Stardust* (sparkles), *Fireflies*, *Hearts*, *Floating Bubbles*, *Snow Falling*, *Confetti*, or Disabled.
+* **Bride & Groom Profiles**: Photos, full names, honorary titles, parents' names, family sibling order, and social media links.
+* **Event Schedule & Countdown**: Details for Holy Matrimony / Akad Nikah and Reception, complete with **Live Countdown Timer** (Days, Hours, Minutes, Seconds), **Google Maps Directions**, and **Add to Calendar**.
+* **Photo Gallery & Love Story**: Responsive photo gallery with romantic captions and interactive views.
+* **Digital Envelope / Cashless Gifts**: Primary & secondary bank accounts with a **1-Click Copy Account Number** button and toast notifications.
+* **Live RSVP & Wishes Guestbook via AJAX**:
+  * Attendance confirmation form (*Attending* / *Declined*) with guest headcount (*pax*).
+  * Real-time wish and prayer submission that displays immediately in the guestbook feed without refreshing the page.
+* **Floating Music Player**: Floating controller to play, pause, and toggle the background wedding soundtrack at any time.
 
 ---
 
-### 2. Studio Generator Link Tamu & WhatsApp (Public Tool)
-Akses di `/generator` atau `/generator/{slug_acara}`:
-* **Single Link Generator**: Membuat link undangan personal untuk 1 orang tamu secara instan lengkap dengan nomor WhatsApp, kategori, dan jumlah pax.
-* **Batch / Massal Generator**:
-  * Memproses puluhan hingga ratusan nama tamu sekaligus hanya dengan menempelkan teks daftar nama (1 nama per baris atau format CSV).
-  * Mendukung unggah file CSV / Excel data tamu.
-  * Tersedia fitur **Download Template CSV** resmi.
-* **1-Klik Kirim WhatsApp Direct**: Tombol langsung membuka aplikasi WhatsApp (Web / Mobile) dengan nomor tujuan dan pesan template undangan yang sudah diformat rapi (nama pengantin, tautan khusus, dan salam pembuka).
-* **1-Klik Salin Link & Teks WhatsApp**: Tombol instan untuk menyalin link URL atau salin draft pesan WA ke clipboard.
-* **Export ke CSV**: Unduh seluruh daftar nama tamu beserta tautan undangannya ke dalam file CSV kapan saja.
+### 2. Guest & WhatsApp Link Studio Generator (Public Tool)
+Access at `/generator` or `/generator/{event-slug}`:
+* **Single Link Generator**: Create personalized invitation links for individual guests with WhatsApp numbers, guest groups, and pax counts.
+* **Batch / Bulk Generator**:
+  * Process dozens or hundreds of guests at once by pasting multi-line text or raw CSV input.
+  * Supports uploading CSV / Excel guest lists.
+  * Official **Download CSV Template** feature included.
+* **1-Click Direct WhatsApp Share**: Directly opens WhatsApp (Web / Mobile) with the target phone number and a pre-formatted invitation message (bride & groom names, personalized link, and greetings).
+* **1-Click Copy Link & WhatsApp Text**: Quick-action buttons to copy raw invitation URLs or formatted WhatsApp drafts to clipboard.
+* **Export to CSV**: Download the full list of guests along with their generated invitation links into a CSV file.
 
 ---
 
-### 3. Panel Admin & Studio Builder
-Akses di `/admin` (Terlindungi middleware otentikasi):
-* **Dashboard Statistik Real-Time**:
-  * Ringkasan Total Tamu, Tamu Hadir, Tamu Tidak Hadir, Tamu Pending, dan Total Pax (jumlah orang hadir).
-  * Total Ucapan & Doa yang masuk.
-  * Filter statistik per acara/klien atau ringkasan global seluruh klien.
-* **Manajemen Acara & Klien (Multi-Client Events CRUD)**:
-  * Tambah, edit, dan hapus acara pernikahan klien yang berbeda dengan slug unik (misal: `/rizky-dinda`, `/adam-hawa`).
-  * Isolasi data tamu dan ucapan untuk setiap acara secara terpisah.
-* **Manajemen Tamu Undangan (Guests CRUD)**:
-  * Tambah, ubah, dan hapus tamu.
-  * Filter berdasarkan acara, kategori (*VIP, Keluarga, Teman Dekat, Teman Kantor, Sahabat, Umum*), dan status kehadiran.
-  * Pencarian cepat berdasarkan nama atau nomor telepon.
-  * Tombol *quick update* status RSVP langsung dari tabel.
-* **Moderasi Ucapan & Doa (Wishes Moderation)**:
-  * Filter ucapan per acara.
-  * Fitur *Toggle Approval* untuk menyembunyikan atau menampilkan ucapan tertentu di halaman publik.
-  * Hapus ucapan spam / yang tidak pantas.
-* **Visual Studio Builder & Pengaturan Acara (`/admin/settings`)**:
-  * Ubah data kedua mempelai, tanggal & sesi acara, kutipan ayat/mutiara, dan data rekening amplop digital.
-  * Pemilihan tema warna dan efek partikel secara langsung.
-  * Unggah foto cover, foto latar kustom, banyak foto galeri, hingga file musik latar MP3 yang langsung tersimpan di direktori `public/uploads/`.
+### 3. Admin Dashboard & Visual Studio Builder
+Access at `/admin` (Protected by authentication middleware):
+* **Real-Time Analytics Dashboard**:
+  * Summary metrics: Total Guests, Attending, Declined, Pending, and Total Attending Pax.
+  * Total Wishes & Prayers received.
+  * Filter statistics by individual client event or view a global overview.
+* **Multi-Client Event Management (CRUD)**:
+  * Create, edit, and delete multiple client wedding events with unique slugs (e.g., `/rizky-dinda`, `/john-jane`).
+  * Strict data isolation for guests and wishes per event.
+* **Guest Management (CRUD)**:
+  * Add, edit, and delete guests.
+  * Filter by event, category (*VIP, Family, Close Friends, Colleagues, Besties, General*), and RSVP status.
+  * Instant search by guest name or phone number.
+  * Quick RSVP status toggle directly from the table.
+* **Wishes & Prayers Moderation**:
+  * Filter wishes per event.
+  * *Toggle Approval* to display or hide specific messages on the public invitation.
+  * Delete inappropriate messages or spam.
+* **Visual Studio Builder & Event Settings (`/admin/settings`)**:
+  * Manage bride & groom details, event dates, venues, Quranic/quote verses, and digital envelope accounts.
+  * Live theme and particle animation selector.
+  * Upload cover photos, custom backgrounds, multiple gallery photos, and MP3 background audio files directly to `public/uploads/`.
 
 ---
 
-## 🛠️ Kebutuhan Sistem
+## 🛠️ System Requirements
 
-Pastikan server atau komputer lokal Anda telah memenuhi persyaratan berikut:
+Ensure your environment meets the following requirements:
 
-| Komponen | Versi Minimal yang Disarankan |
+| Component | Recommended Minimum Version |
 | :--- | :--- |
-| **PHP** | `^8.2` atau `^8.3` (Disarankan PHP 8.3+) |
-| **Ekstensi PHP** | `pdo`, `pdo_sqlite`, `pdo_mysql` / `pdo_pgsql`, `mbstring`, `openssl`, `fileinfo`, `curl`, `gd` / `imagick` |
+| **PHP** | `^8.2` or `^8.3` (PHP 8.3+ recommended) |
+| **PHP Extensions** | `pdo`, `pdo_sqlite`, `pdo_mysql` / `pdo_pgsql`, `mbstring`, `openssl`, `fileinfo`, `curl`, `gd` / `imagick` |
 | **Composer** | `v2.x` |
-| **Node.js & NPM** | Node.js `v18+` / `v20+` & NPM `v9+` *(Opsional jika ingin rebuild CSS/Vite)* |
-| **Database** | **SQLite** (Bawaan, tanpa install database server), **MySQL 5.7+ / 8.0+ / MariaDB**, atau **PostgreSQL 13+** |
-| **Web Server** | Laragon, XAMPP, Apache, Nginx, atau PHP Built-in Server (`php artisan serve`) |
+| **Node.js & NPM** | Node.js `v18+` / `v20+` & NPM `v9+` *(Optional for frontend asset rebuilds)* |
+| **Database** | **SQLite** (Default, zero configuration needed), **MySQL 5.7+ / 8.0+ / MariaDB**, or **PostgreSQL 13+** |
+| **Web Server** | Laragon, XAMPP, Apache, Nginx, or PHP Built-in Server (`php artisan serve`) |
 
 ---
 
-## 🚀 Panduan Instalasi & Konfigurasi
+## 🚀 Installation & Setup Guide
 
-Ikuti langkah-langkah berikut secara berurutan untuk menjalankan proyek di komputer lokal:
+Follow these steps sequentially to set up and run the application locally:
 
-### Langkah 1: Clone / Persiapkan Proyek
-Buka terminal (PowerShell, Command Prompt, atau Git Bash) dan arahkan ke direktori web server Anda (misal `C:\laragon\www\`):
+### Step 1: Clone / Prepare the Project
+Open your terminal (PowerShell, Command Prompt, or Git Bash) and navigate to your web server root (e.g., `C:\laragon\www\`):
 ```bash
 cd C:\laragon\www\wedding-invitation
 ```
 
 ---
 
-### Langkah 2: Instalasi Dependensi (Composer & NPM)
-1. Install dependensi backend PHP via Composer:
+### Step 2: Install Dependencies (Composer & NPM)
+1. Install backend PHP dependencies via Composer:
    ```bash
    composer install
    ```
-2. *(Opsional)* Install dependensi frontend dan kompilasi asset:
+2. *(Optional)* Install frontend dependencies and build assets:
    ```bash
    npm install
    npm run build
@@ -131,8 +131,8 @@ cd C:\laragon\www\wedding-invitation
 
 ---
 
-### Langkah 3: Konfigurasi File Environment (`.env`)
-Salin file `.env.example` menjadi `.env`:
+### Step 3: Configure Environment File (`.env`)
+Copy `.env.example` to create your `.env` file:
 
 * **Windows PowerShell:**
   ```powershell
@@ -145,13 +145,13 @@ Salin file `.env.example` menjadi `.env`:
 
 ---
 
-### Langkah 4: Konfigurasi Database
+### Step 4: Configure Database
 
-Pilih salah satu jenis database yang ingin Anda gunakan:
+Choose one of the database options below:
 
-#### Opsi A: Menggunakan SQLite (Paling Cepat & Default)
-SQLite tidak memerlukan konfigurasi server database tambahan.
-1. Pastikan konfigurasi di file `.env` adalah:
+#### Option A: SQLite (Default & Fastest Zero-Config)
+SQLite requires no database server setup.
+1. Verify the `.env` file contains:
    ```env
    DB_CONNECTION=sqlite
    # DB_HOST=127.0.0.1
@@ -160,7 +160,7 @@ SQLite tidak memerlukan konfigurasi server database tambahan.
    # DB_USERNAME=root
    # DB_PASSWORD=
    ```
-2. Buat file `database.sqlite` di folder `database/` jika belum ada:
+2. Ensure the SQLite file exists in the `database/` folder:
    * **PowerShell:**
      ```powershell
      if (!(Test-Path database\database.sqlite)) { New-Item -ItemType File -Path database\database.sqlite }
@@ -172,13 +172,13 @@ SQLite tidak memerlukan konfigurasi server database tambahan.
 
 ---
 
-#### Opsi B: Menggunakan MySQL / MariaDB (Laragon / XAMPP)
-1. Nyalakan layanan **MySQL** di Laragon / XAMPP.
-2. Buat database baru bernama `wedding_invitation` (melalui HeidiSQL, phpMyAdmin, atau MySQL CLI):
+#### Option B: MySQL / MariaDB (Laragon / XAMPP)
+1. Start the **MySQL** service in Laragon / XAMPP.
+2. Create a new database named `wedding_invitation` (via HeidiSQL, phpMyAdmin, or MySQL CLI):
    ```sql
    CREATE DATABASE wedding_invitation CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
    ```
-3. Sesuaikan konfigurasi di file `.env`:
+3. Update your `.env` configuration:
    ```env
    DB_CONNECTION=mysql
    DB_HOST=127.0.0.1
@@ -187,183 +187,184 @@ SQLite tidak memerlukan konfigurasi server database tambahan.
    DB_USERNAME=root
    DB_PASSWORD=
    ```
-4. *(Alternatif Import Manual)*: Anda juga dapat langsung mengimpor file dump SQL yang telah disediakan:
-   * Buka phpMyAdmin / HeidiSQL, lalu import file `database/wedding_invitation.sql`.
+4. *(Optional Manual SQL Dump Import)*:
+   * You can import the pre-built schema from `database/wedding_invitation.sql` via phpMyAdmin or HeidiSQL.
 
 ---
 
-#### Opsi C: Menggunakan PostgreSQL
-1. Buat database PostgreSQL bernama `wedding_invitation`.
-2. Sesuaikan konfigurasi di file `.env`:
+#### Option C: PostgreSQL
+1. Create a PostgreSQL database named `wedding_invitation`.
+2. Update your `.env` configuration:
    ```env
    DB_CONNECTION=pgsql
    DB_HOST=127.0.0.1
    DB_PORT=5432
    DB_DATABASE=wedding_invitation
    DB_USERNAME=postgres
-   DB_PASSWORD=password_anda
+   DB_PASSWORD=your_password
    ```
-3. *(Alternatif Import Manual)*: Anda dapat mengimpor file `database/wedding_invitation_postgres.sql`.
+3. *(Optional Manual SQL Dump Import)*:
+   * You can import `database/wedding_invitation_postgres.sql`.
 
 ---
 
-### Langkah 5: Generate Application Key
-Jalankan perintah berikut untuk membuat encryption key aplikasi:
+### Step 5: Generate Application Key
+Generate the unique application encryption key:
 ```bash
 php artisan key:generate
 ```
 
 ---
 
-### Langkah 6: Menjalankan Migrasi & Database Seeder
-Jalankan migrasi database beserta data awal (sample event, akun administrator, data tamu contoh, dan ucapan contoh):
+### Step 6: Run Database Migrations & Seeders
+Run database migrations along with initial sample seeders (sample client event, administrator account, mock guests, and sample wishes):
 ```bash
 php artisan migrate:fresh --seed
 ```
 
-> 💡 **Info Seeder:** Perintah ini akan membuat akun admin, acara default (*Pernikahan Rizky & Dinda* dengan slug `rizky-dinda`), 5 data tamu contoh, dan ucapan doa awal.
+> 💡 **Seeder Info:** This creates the default admin user, an active wedding event (*Pernikahan Rizky & Dinda* with slug `rizky-dinda`), 5 sample guests, and initial wishes.
 
 ---
 
-### Langkah 7: Menjalankan Server Aplikasi
+### Step 7: Start the Application Server
 
-Pilih salah satu cara menjalankan aplikasi:
+Choose your preferred method to serve the application:
 
-* **Cara 1: Menggunakan Artisan Serve (Bawaan Laravel)**:
+* **Method 1: Laravel Artisan Serve**:
   ```bash
   php artisan serve
   ```
-  Aplikasi akan berjalan di: **`http://localhost:8000`**
+  Access the app at: **`http://localhost:8000`**
 
-* **Cara 2: Menggunakan Laragon Virtual Host**:
-  Jika menggunakan Laragon, aplikasi langsung dapat diakses di: **`http://wedding-invitation.test`**
+* **Method 2: Laragon Virtual Host**:
+  If using Laragon, the application is automatically accessible at: **`http://wedding-invitation.test`**
 
 ---
 
-## 🔐 Kredensial Default Admin
+## 🔐 Default Admin Credentials
 
-Setelah proses database seeder dijalankan, Anda dapat login ke panel administrator dengan akun berikut:
+After running database seeders, log in to the administrative panel using:
 
-| Halaman | URL | Keterangan |
+| Resource | Value / URL | Notes |
 | :--- | :--- | :--- |
-| **Login Admin** | `http://localhost:8000/login` | Form login administrator |
-| **Email** | `admin@wedding.com` | Email login default |
-| **Password** | `password` | Password login default |
+| **Login URL** | `http://localhost:8000/login` | Administrator login portal |
+| **Email** | `admin@wedding.com` | Default admin email |
+| **Password** | `password` | Default admin password |
 
 ---
 
-## 🧭 Struktur URL & Navigasi Rute
+## 🧭 URL Routing & Navigation
 
-| URL Path | Nama Rute | Deskripsi |
+| Route Path | Route Name | Description |
 | :--- | :--- | :--- |
-| `/` | `invitation.index` | Undangan pernikahan utama (acara aktif pertama). |
-| `/{slug}` | `invitation.slug` | Undangan pernikahan spesifik berdasarkan slug acara (contoh: `/rizky-dinda`). |
-| `/{slug}?to=Bpk.+Ahmad` | `invitation.slug` | Undangan pernikahan dengan personalisasi nama tamu yang dituju. |
-| `/generator` | `generator.index` | Studio pembuat link undangan & pesan WhatsApp publik. |
-| `/generator/{slug}` | `generator.index` | Studio pembuat link undangan untuk acara tertentu. |
-| `/login` | `login` | Halaman login admin. |
-| `/admin` | `admin.dashboard` | Dashboard analitik & ringkasan kehadiran tamu. |
-| `/admin/events` | `admin.events.index` | Manajemen multi-klien / daftar acara pernikahan. |
-| `/admin/guests` | `admin.guests.index` | Manajemen daftar tamu undangan, grup, dan status RSVP. |
-| `/admin/wishes` | `admin.wishes.index` | Moderasi ucapan & doa restu dari pengunjung. |
-| `/admin/settings` | `admin.settings.index` | Visual Studio Builder untuk pengaturan desain, tema, dan media. |
+| `/` | `invitation.index` | Main wedding invitation page (first active client event). |
+| `/{slug}` | `invitation.slug` | Specific wedding invitation by event slug (e.g., `/rizky-dinda`). |
+| `/{slug}?to=John+Doe` | `invitation.slug` | Personalized wedding invitation for a specific guest. |
+| `/generator` | `generator.index` | Public Guest Invitation & WhatsApp Link Studio Generator. |
+| `/generator/{slug}` | `generator.index` | Guest Link Studio Generator scoped to a specific event. |
+| `/login` | `login` | Administrator login page. |
+| `/admin` | `admin.dashboard` | Admin analytics dashboard & guest attendance overview. |
+| `/admin/events` | `admin.events.index` | Multi-client event management (CRUD). |
+| `/admin/guests` | `admin.guests.index` | Guest list management, categories, and RSVP tracking. |
+| `/admin/wishes` | `admin.wishes.index` | Wishes & prayers moderation (show/hide/delete). |
+| `/admin/settings` | `admin.settings.index` | Visual Studio Builder for design, theme, and media configuration. |
 
 ---
 
-## 📁 Struktur Direktori Proyek
+## 📁 Project Directory Structure
 
 ```
 wedding-invitation/
 ├── app/
 │   ├── Http/Controllers/
 │   │   ├── Admin/
-│   │   │   ├── DashboardController.php   # Analisis statistik admin
-│   │   │   ├── EventController.php       # Kelola multi-klien acara
-│   │   │   ├── GuestController.php       # Kelola data tamu
-│   │   │   ├── SettingController.php     # Studio builder & pengaturan tema
-│   │   │   └── WishController.php        # Moderasi ucapan
+│   │   │   ├── DashboardController.php   # Admin analytics & metrics
+│   │   │   ├── EventController.php       # Multi-client event management
+│   │   │   ├── GuestController.php       # Guest list management
+│   │   │   ├── SettingController.php     # Studio builder & theme settings
+│   │   │   └── WishController.php        # Wishes & prayers moderation
 │   │   ├── Auth/
-│   │   │   └── LoginController.php       # Otentikasi admin
-│   │   ├── GuestGeneratorController.php  # Generator link tamu & batch import
-│   │   └── InvitationController.php      # Controller halaman undangan publik
+│   │   │   └── LoginController.php       # Admin authentication
+│   │   ├── GuestGeneratorController.php  # Public guest link & batch generator
+│   │   └── InvitationController.php      # Public wedding invitation controller
 │   └── Models/
-│       ├── EventSetting.php              # Model konfigurasi acara & desain
-│       ├── Guest.php                     # Model tamu undangan & helper link WA
-│       ├── User.php                      # Model administrator
-│       └── Wish.php                      # Model ucapan & doa
+│       ├── EventSetting.php              # Event settings, theme & design model
+│       ├── Guest.php                     # Guest model & WhatsApp helper links
+│       ├── User.php                      # Admin user model
+│       └── Wish.php                      # Guest wishes & prayers model
 ├── database/
-│   ├── migrations/                       # Skema database tabel
-│   ├── seeders/DatabaseSeeder.php        # Data awal admin, acara, tamu & ucapan
-│   ├── wedding_invitation.sql            # Dump database MySQL/MariaDB siap import
-│   └── wedding_invitation_postgres.sql   # Dump database PostgreSQL siap import
+│   ├── migrations/                       # Database schema migrations
+│   ├── seeders/DatabaseSeeder.php        # Seeders for admin, events, guests & wishes
+│   ├── wedding_invitation.sql            # MySQL/MariaDB ready-to-import dump
+│   └── wedding_invitation_postgres.sql   # PostgreSQL ready-to-import dump
 ├── public/
-│   ├── css/admin.css                     # Gaya CSS khusus panel admin
-│   ├── js/admin.js                       # Skrip JS interaktif admin
-│   └── uploads/                          # Direktori penyimpanan unggahan media
-│       ├── backgrounds/                  # Foto latar belakang kustom
-│       ├── covers/                       # Foto sampul cover pembuka
-│       ├── gallery/                      # Foto-foto galeri pre-wedding
-│       └── music/                        # File lagu/audio pengiring (MP3)
+│   ├── css/admin.css                     # Custom stylesheet for admin panel
+│   ├── js/admin.js                       # Interactive JS for admin panel
+│   └── uploads/                          # Media uploads storage directory
+│       ├── backgrounds/                  # Custom uploaded backgrounds
+│       ├── covers/                       # Opening cover images
+│       ├── gallery/                      # Pre-wedding photo gallery
+│       └── music/                        # Background wedding audio files (MP3)
 ├── resources/
 │   └── views/
-│       ├── admin/                        # View blade untuk panel admin
-│       ├── auth/login.blade.php          # View blade login admin
-│       ├── generator/index.blade.php     # View blade studio generator link
-│       ├── layouts/admin.blade.php       # Layout master panel admin
-│       └── welcome.blade.php             # View blade undangan pernikahan utama
+│       ├── admin/                        # Admin panel Blade views
+│       ├── auth/login.blade.php          # Admin login Blade view
+│       ├── generator/index.blade.php     # Guest link generator Blade view
+│       ├── layouts/admin.blade.php       # Admin master layout
+│       └── welcome.blade.php             # Main aesthetic wedding invitation view
 ├── routes/
-│   └── web.php                           # Definisi rute web aplikasi
-├── .env.example                          # Template konfigurasi environment
-├── composer.json                         # Dependensi library PHP
-└── package.json                          # Dependensi frontend & Vite
+│   └── web.php                           # Application web routes
+├── .env.example                          # Environment configuration template
+├── composer.json                         # PHP package dependencies
+└── package.json                          # Frontend package dependencies & Vite
 ```
 
 ---
 
-## ❓ Panduan Troubleshooting & Tips
+## ❓ Troubleshooting & FAQs
 
-### 1. Gambar atau File Audio Musik yang Diunggah Tidak Muncul / Error 404
-* Sistem telah dilengkapi *fallback router* otomatis untuk folder `/uploads/` dan `/storage/`.
-* Pastikan direktori `public/uploads/` memiliki izin baca dan tulis (*writable*):
-  * Pada Linux/macOS: `chmod -R 775 public/uploads storage`
-  * Pada Windows: Pastikan folder tidak berstatus *Read-Only*.
+### 1. Uploaded Images or Audio Files Not Appearing / 404 Error
+* The application includes built-in fallback routing for `/uploads/` and `/storage/`.
+* Ensure that the `public/uploads/` directory has proper read and write permissions:
+  * On Linux/macOS: `chmod -R 775 public/uploads storage`
+  * On Windows: Ensure folders are not set to *Read-Only*.
 
-### 2. Ukuran File Upload Melebihi Batas (*Max Upload Size*)
-Jika Anda mengunggah lagu MP3 atau foto galeri berukuran besar dan mengalami kegagalan, sesuaikan pengaturan pada file `php.ini` Anda:
+### 2. File Upload Exceeds Size Limit (*Max Upload Size*)
+If uploading large MP3 tracks or high-resolution gallery photos fails, adjust your `php.ini` directives:
 ```ini
 upload_max_filesize = 25M
 post_max_size = 30M
 memory_limit = 256M
 ```
-Setelah mengubah `php.ini`, restart web server (Laragon / Apache / Nginx / PHP service).
+After saving `php.ini`, restart your web server (Laragon / Apache / Nginx / PHP service).
 
-### 3. Mereset / Mengosongkan Data Kembali ke Pengaturan Pabrik
-Untuk mengembalikan seluruh database ke kondisi awal bersih beserta data contoh:
+### 3. Resetting Database to Factory Defaults
+To wipe all tables and re-populate with fresh initial sample data:
 ```bash
 php artisan migrate:fresh --seed
 ```
 
-### 4. Membersihkan Cache Aplikasi Saat Terjadi Perubahan Konfigurasi
-Jika terjadi perubahan pada file `.env` atau rute yang tidak langsung terbaca:
+### 4. Clearing Application Configuration & Cache
+If changes to `.env` or routes are not reflecting immediately:
 ```bash
 php artisan optimize:clear
 ```
 
 ---
 
-## 💖 Dukungan & Donasi
+## 💖 Support & Donations
 
-Jika Anda merasa proyek ini bermanfaat, membantu kebutuhan Anda, atau ingin mendukung pengembangan fitur-fitur baru ke depannya, Anda dapat memberikan apresiasi / traktiran kopi / donasi melalui:
+If you find this project helpful, valuable for your workflow, or would like to support continuous improvements and new features, feel free to show some love or buy a coffee via:
 
-[![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com)
+[![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/paypalme/bgsprg)
 
 * **PayPal Email**: `bgsprg@gmail.com`
-* **Direct Link**: [paypal.me/bgsprg](https://www.paypal.com)
+* **Direct Link**: [paypal.me/bgsprg](https://www.paypal.com/paypalme/bgsprg)
 
-Terima kasih banyak atas setiap dukungan, apresiasi, dan kebaikan Anda! Semoga berkah dan bermanfaat selalu. 🙏✨
+Thank you very much for your generosity and support! 🙏✨
 
 ---
 
-## 📄 Lisensi
+## 📄 License
 
-Proyek ini bersifat *open-source* dan dirilis di bawah lisensi [MIT License](LICENSE). Anda bebas memodifikasi dan mengembangkannya untuk keperluan pribadi maupun komersial.
+This project is open-source software licensed under the [MIT License](LICENSE). You are free to modify, distribute, and use it for personal or commercial projects.

@@ -472,21 +472,6 @@
       background-size: 64px 64px;
     }
 
-    .invitation-theme-target {
-      color: var(--card-text);
-      transition: all 0.3s ease;
-      position: relative;
-    }
-
-    .ornament-border {
-      border: 1px solid var(--card-border);
-      background: {{ $isDarkTheme ? 'rgba(15, 23, 42, 0.78)' : 'rgba(255, 255, 255, 0.85)' }};
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      position: relative;
-      box-shadow: 0 8px 30px -4px {{ $isDarkTheme ? 'rgba(0, 0, 0, 0.5)' : 'rgba(0, 0, 0, 0.07)' }};
-    }
-
     @if($isCustomBg)
       @if($customBgStyle === 'cover')
         body {
@@ -513,31 +498,107 @@
         }
       @endif
     @endif
-    .ornament-border::before {
-      content: "🌸";
-      position: absolute;
-      top: -9px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--card-bg);
-      padding: 0 6px;
-      font-size: 11px;
-      color: var(--primary-accent);
-      border-radius: 9999px;
+
+    .invitation-theme-target {
+      color: var(--card-text);
+      transition: all 0.3s ease;
+      position: relative;
     }
 
-    .corner-flourish {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-color: var(--primary-accent);
-      opacity: 0.55;
-      pointer-events: none;
+    .card-luxury {
+      border: 1px solid var(--card-border);
+      background: {{ $isDarkTheme ? 'rgba(15, 23, 42, 0.75)' : 'rgba(255, 255, 255, 0.82)' }};
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px -5px {{ $isDarkTheme ? 'rgba(0, 0, 0, 0.55)' : 'rgba(0, 0, 0, 0.06)' }},
+                  inset 0 1px 0 rgba(255, 255, 255, {{ $isDarkTheme ? '0.08' : '0.7' }});
+      border-radius: 1.5rem;
+      position: relative;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .corner-tl { top: 6px; left: 6px; border-top: 1.5px solid; border-left: 1.5px solid; border-top-left-radius: 4px; }
-    .corner-tr { top: 6px; right: 6px; border-top: 1.5px solid; border-right: 1.5px solid; border-top-right-radius: 4px; }
-    .corner-bl { bottom: 6px; left: 6px; border-bottom: 1.5px solid; border-left: 1.5px solid; border-bottom-left-radius: 4px; }
-    .corner-br { bottom: 6px; right: 6px; border-bottom: 1.5px solid; border-right: 1.5px solid; border-bottom-right-radius: 4px; }
+    .card-luxury:hover {
+      box-shadow: 0 14px 35px -4px {{ $isDarkTheme ? 'rgba(0, 0, 0, 0.65)' : 'rgba(0, 0, 0, 0.09)' }},
+                  inset 0 1px 0 rgba(255, 255, 255, {{ $isDarkTheme ? '0.12' : '0.85' }});
+    }
+
+    .card-luxury-subtle {
+      border: 1px solid var(--card-border);
+      background: {{ $isDarkTheme ? 'rgba(20, 29, 47, 0.6)' : 'rgba(255, 255, 255, 0.65)' }};
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 18px -2px {{ $isDarkTheme ? 'rgba(0, 0, 0, 0.35)' : 'rgba(0, 0, 0, 0.04)' }};
+      border-radius: 1.25rem;
+      position: relative;
+      transition: all 0.25s ease;
+    }
+
+    .ornament-border {
+      border: 1px solid var(--card-border);
+      background: {{ $isDarkTheme ? 'rgba(15, 23, 42, 0.75)' : 'rgba(255, 255, 255, 0.82)' }};
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      position: relative;
+      box-shadow: 0 8px 30px -4px {{ $isDarkTheme ? 'rgba(0, 0, 0, 0.5)' : 'rgba(0, 0, 0, 0.06)' }};
+      border-radius: 1.25rem;
+    }
+
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      opacity: 0.75;
+      margin: 0.5rem auto;
+    }
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: "";
+      height: 1px;
+      width: 28px;
+      background: linear-gradient(to right, transparent, var(--primary-accent), transparent);
+    }
+
+    .input-luxury {
+      width: 100%;
+      background: {{ $isDarkTheme ? 'rgba(10, 15, 29, 0.65)' : 'rgba(255, 255, 255, 0.85)' }};
+      border: 1px solid var(--card-border);
+      border-radius: 0.875rem;
+      padding: 0.65rem 0.875rem;
+      font-size: 0.8125rem;
+      color: var(--card-text);
+      transition: all 0.2s ease;
+      outline: none;
+    }
+    .input-luxury:focus {
+      border-color: var(--primary-accent);
+      box-shadow: 0 0 0 3px {{ $isDarkTheme ? 'rgba(212, 175, 55, 0.25)' : 'rgba(197, 157, 63, 0.2)' }};
+      background: {{ $isDarkTheme ? 'rgba(15, 23, 42, 0.9)' : 'rgba(255, 255, 255, 0.98)' }};
+    }
+
+    .wish-bubble {
+      border: 1px solid var(--card-border);
+      background: {{ $isDarkTheme ? 'rgba(15, 23, 42, 0.65)' : 'rgba(255, 255, 255, 0.75)' }};
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 1.125rem;
+      padding: 0.875rem 1rem;
+      box-shadow: 0 3px 12px {{ $isDarkTheme ? 'rgba(0, 0, 0, 0.25)' : 'rgba(0, 0, 0, 0.03)' }};
+      transition: all 0.25s ease;
+    }
+    .wish-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      background: var(--primary-gradient);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.8125rem;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px -1px var(--btn-primary-glow);
+    }
 
     .paper-texture {
       background-image: radial-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 0);
@@ -667,7 +728,12 @@
 <body class="theme-{{ $setting->theme ?? 'gold' }} bg-stone-950 text-stone-200 font-sans min-h-screen flex items-center justify-center overflow-x-hidden select-none p-0 sm:p-4">
 
   <!-- Audio Player (Auto Replay / Loop) -->
-  <audio id="bg-audio-player" loop preload="auto" class="hidden" @if($setting->music_url) src="{{ $setting->music_url }}" @endif></audio>
+  <audio id="bg-audio-player" loop preload="auto" class="hidden" @if($setting->music_url && !str_contains($setting->music_url, 'youtu')) src="{{ $setting->music_url }}" @endif></audio>
+
+  <!-- YouTube Hidden Background Audio Container -->
+  <div id="yt-audio-container" style="position:fixed; top:-9999px; left:-9999px; width:1px; height:1px; opacity:0; pointer-events:none; z-index:-1;">
+    <div id="yt-bg-player"></div>
+  </div>
 
   <!-- WORKSPACE INVITATION WRAPPER -->
   <main class="relative w-full max-w-[430px] h-screen sm:h-[95vh] sm:max-h-[850px] sm:rounded-[36px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)] border-0 sm:border border-stone-700/60 overflow-hidden flex flex-col z-20">
@@ -782,25 +848,25 @@
           <span>{{ $setting->groom_nickname }}</span> &amp; <span>{{ $setting->bride_nickname }}</span>
         </h1>
 
-        <div class="text-[11px] tracking-widest uppercase border-y py-2 px-6 ornament-border my-2">
+        <div class="text-[11px] tracking-widest uppercase py-2 px-6 card-luxury-subtle font-display my-2 inline-block">
           <span>{{ \Carbon\Carbon::parse($setting->wedding_date)->translatedFormat('l, d F Y') }}</span>
         </div>
 
         <!-- Countdown Timer -->
         <div class="mt-7 grid grid-cols-4 gap-2 w-full max-w-[290px]">
-          <div class="p-2.5 rounded-xl border border-stone-300/30 bg-black/5 backdrop-blur text-center">
+          <div class="p-2.5 rounded-2xl border border-stone-400/20 bg-black/5 backdrop-blur text-center shadow-sm">
             <span id="timer-hari" class="block text-lg font-serif font-bold" style="color: var(--primary-accent);">00</span>
             <span class="text-[9px] uppercase tracking-wider opacity-70">Hari</span>
           </div>
-          <div class="p-2.5 rounded-xl border border-stone-300/30 bg-black/5 backdrop-blur text-center">
+          <div class="p-2.5 rounded-2xl border border-stone-400/20 bg-black/5 backdrop-blur text-center shadow-sm">
             <span id="timer-jam" class="block text-lg font-serif font-bold" style="color: var(--primary-accent);">00</span>
             <span class="text-[9px] uppercase tracking-wider opacity-70">Jam</span>
           </div>
-          <div class="p-2.5 rounded-xl border border-stone-300/30 bg-black/5 backdrop-blur text-center">
+          <div class="p-2.5 rounded-2xl border border-stone-400/20 bg-black/5 backdrop-blur text-center shadow-sm">
             <span id="timer-menit" class="block text-lg font-serif font-bold" style="color: var(--primary-accent);">00</span>
             <span class="text-[9px] uppercase tracking-wider opacity-70">Menit</span>
           </div>
-          <div class="p-2.5 rounded-xl border border-stone-300/30 bg-black/5 backdrop-blur text-center">
+          <div class="p-2.5 rounded-2xl border border-stone-400/20 bg-black/5 backdrop-blur text-center shadow-sm">
             <span id="timer-detik" class="block text-lg font-serif font-bold" style="color: var(--primary-accent);">00</span>
             <span class="text-[9px] uppercase tracking-wider opacity-70">Detik</span>
           </div>
@@ -810,19 +876,19 @@
       <!-- KUTIPAN SUCI -->
       @if($setting->quote)
       <section class="p-6 text-center">
-        <div class="p-6 rounded-3xl border ornament-border bg-black/5 backdrop-blur shadow-sm space-y-2.5 relative">
-          <span class="corner-flourish corner-tl"></span>
-          <span class="corner-flourish corner-tr"></span>
-          <span class="corner-flourish corner-bl"></span>
-          <span class="corner-flourish corner-br"></span>
-          <div class="text-base opacity-60">❦</div>
-          <p class="text-xs sm:text-sm font-serif italic leading-relaxed opacity-90">
+        <div class="p-6 card-luxury space-y-3 relative overflow-hidden">
+          <div class="w-8 h-8 mx-auto rounded-full bg-stone-500/10 flex items-center justify-center text-sm shadow-inner" style="color: var(--primary-accent);">
+            ❦
+          </div>
+          <p class="text-xs sm:text-sm font-serif italic leading-relaxed opacity-95 px-2">
             "{{ $setting->quote }}"
           </p>
           @if($setting->quote_source)
-          <p class="text-[11px] font-semibold tracking-wider uppercase pt-2" style="color: var(--primary-accent);">
-            {{ $setting->quote_source }}
-          </p>
+          <div class="ornament-divider">
+            <span class="text-[11px] font-display font-semibold tracking-widest uppercase" style="color: var(--primary-accent);">
+              {{ $setting->quote_source }}
+            </span>
+          </div>
           @endif
         </div>
       </section>
@@ -831,114 +897,102 @@
       <!-- PASANGAN MEMPELAI -->
       <section class="p-6 space-y-5">
         <div class="text-center space-y-1">
+          <div class="text-[11px] font-display tracking-[0.25em] uppercase opacity-75">Bride &amp; Groom</div>
           <h2 class="text-xl font-serif font-semibold tracking-wide" style="color: var(--primary-accent);">Mempelai Bahagia</h2>
           <p class="text-xs opacity-75">Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan</p>
         </div>
 
         <!-- Mempelai Wanita -->
-        <div class="p-5 rounded-3xl border ornament-border bg-black/5 backdrop-blur text-center space-y-2 relative">
-          <span class="corner-flourish corner-tl"></span>
-          <span class="corner-flourish corner-tr"></span>
-          <span class="corner-flourish corner-bl"></span>
-          <span class="corner-flourish corner-br"></span>
-          <div class="w-20 h-20 mx-auto rounded-full p-1 shadow-md bg-white/40 flex items-center justify-center">
-            <div class="w-full h-full rounded-full bg-stone-100 flex items-center justify-center text-3xl">
+        <div class="p-6 card-luxury text-center space-y-3 relative">
+          <div class="w-20 h-20 mx-auto rounded-full p-1 shadow-lg bg-white/40 flex items-center justify-center ring-2 ring-amber-400/30">
+            <div class="w-full h-full rounded-full bg-stone-100 flex items-center justify-center text-3xl shadow-inner">
               👰
             </div>
           </div>
-          <h3 class="text-lg font-serif font-bold" style="color: var(--primary-accent);">{{ $setting->bride_name }}</h3>
-          <p class="text-xs opacity-80">{{ $setting->bride_child_order ?? 'Putri dari' }}</p>
-          <p class="text-xs font-semibold">{{ $setting->bride_parents }}</p>
+          <div class="space-y-1">
+            <h3 class="text-xl font-serif font-bold tracking-wide" style="color: var(--primary-accent);">{{ $setting->bride_name }}</h3>
+            <p class="text-[11px] opacity-75 font-medium">{{ $setting->bride_child_order ?? 'Putri dari' }}</p>
+            <p class="text-xs font-semibold">{{ $setting->bride_parents }}</p>
+          </div>
         </div>
 
-        <div class="text-center text-2xl font-script" style="color: var(--primary-accent);">&amp;</div>
+        <div class="text-center text-3xl font-script py-1" style="color: var(--primary-accent);">&amp;</div>
 
         <!-- Mempelai Pria -->
-        <div class="p-5 rounded-3xl border ornament-border bg-black/5 backdrop-blur text-center space-y-2 relative">
-          <span class="corner-flourish corner-tl"></span>
-          <span class="corner-flourish corner-tr"></span>
-          <span class="corner-flourish corner-bl"></span>
-          <span class="corner-flourish corner-br"></span>
-          <div class="w-20 h-20 mx-auto rounded-full p-1 shadow-md bg-white/40 flex items-center justify-center">
-            <div class="w-full h-full rounded-full bg-stone-100 flex items-center justify-center text-3xl">
+        <div class="p-6 card-luxury text-center space-y-3 relative">
+          <div class="w-20 h-20 mx-auto rounded-full p-1 shadow-lg bg-white/40 flex items-center justify-center ring-2 ring-amber-400/30">
+            <div class="w-full h-full rounded-full bg-stone-100 flex items-center justify-center text-3xl shadow-inner">
               🤵
             </div>
           </div>
-          <h3 class="text-lg font-serif font-bold" style="color: var(--primary-accent);">{{ $setting->groom_name }}</h3>
-          <p class="text-xs opacity-80">{{ $setting->groom_child_order ?? 'Putra dari' }}</p>
-          <p class="text-xs font-semibold">{{ $setting->groom_parents }}</p>
+          <div class="space-y-1">
+            <h3 class="text-xl font-serif font-bold tracking-wide" style="color: var(--primary-accent);">{{ $setting->groom_name }}</h3>
+            <p class="text-[11px] opacity-75 font-medium">{{ $setting->groom_child_order ?? 'Putra dari' }}</p>
+            <p class="text-xs font-semibold">{{ $setting->groom_parents }}</p>
+          </div>
         </div>
       </section>
 
       <!-- RANGKAIAN ACARA -->
       <section class="p-6 space-y-4">
-        <div class="text-center">
+        <div class="text-center space-y-1">
+          <div class="text-[11px] font-display tracking-[0.25em] uppercase opacity-75">Save The Date</div>
           <h2 class="text-xl font-serif font-semibold tracking-wide" style="color: var(--primary-accent);">Rangkaian Acara</h2>
           <p class="text-xs opacity-75">Insya Allah akan diselenggarakan pada:</p>
         </div>
 
         <!-- Card Akad -->
-        <div class="p-5 rounded-2xl border ornament-border bg-black/5 backdrop-blur space-y-2 relative">
-          <span class="corner-flourish corner-tl"></span>
-          <span class="corner-flourish corner-tr"></span>
-          <span class="corner-flourish corner-bl"></span>
-          <span class="corner-flourish corner-br"></span>
-          <div class="flex justify-between items-center border-b border-stone-400/20 pb-2">
-            <span class="font-serif font-bold text-base" style="color: var(--primary-accent);">{{ $setting->akad_title }}</span>
-            <span class="text-[10px] px-2.5 py-0.5 rounded-full border border-current font-medium">Sakral</span>
+        <div class="p-5 card-luxury space-y-3 relative">
+          <div class="flex justify-between items-center border-b border-stone-400/20 pb-2.5">
+            <span class="font-serif font-bold text-lg" style="color: var(--primary-accent);">{{ $setting->akad_title }}</span>
+            <span class="text-[10px] px-3 py-0.5 rounded-full font-semibold border border-current bg-amber-500/10" style="color: var(--primary-accent);">Sakral</span>
           </div>
-          <div class="text-xs space-y-1.5 opacity-90 pt-1">
-            <div class="flex items-center gap-2">
-              <span>🗓️</span> <span>{{ \Carbon\Carbon::parse($setting->akad_date)->translatedFormat('l, d F Y') }}</span>
+          <div class="text-xs space-y-2 opacity-95 pt-0.5">
+            <div class="flex items-center gap-2.5">
+              <span class="text-sm">🗓️</span> <span class="font-medium">{{ \Carbon\Carbon::parse($setting->akad_date)->translatedFormat('l, d F Y') }}</span>
             </div>
-            <div class="flex items-center gap-2">
-              <span>⏰</span> <span>{{ $setting->akad_time }}</span>
+            <div class="flex items-center gap-2.5">
+              <span class="text-sm">⏰</span> <span>{{ $setting->akad_time }}</span>
             </div>
-            <div class="flex items-center gap-2">
-              <span>🏛️</span> <span>{{ $setting->akad_location }}</span>
+            <div class="flex items-start gap-2.5">
+              <span class="text-sm">🏛️</span> <span>{{ $setting->akad_location }}</span>
             </div>
           </div>
         </div>
 
         <!-- Card Resepsi -->
-        <div class="p-5 rounded-2xl border ornament-border bg-black/5 backdrop-blur space-y-2 relative">
-          <span class="corner-flourish corner-tl"></span>
-          <span class="corner-flourish corner-tr"></span>
-          <span class="corner-flourish corner-bl"></span>
-          <span class="corner-flourish corner-br"></span>
-          <div class="flex justify-between items-center border-b border-stone-400/20 pb-2">
-            <span class="font-serif font-bold text-base" style="color: var(--primary-accent);">{{ $setting->reception_title }}</span>
-            <span class="text-[10px] px-2.5 py-0.5 rounded-full border border-current font-medium">Perayaan</span>
+        <div class="p-5 card-luxury space-y-3 relative">
+          <div class="flex justify-between items-center border-b border-stone-400/20 pb-2.5">
+            <span class="font-serif font-bold text-lg" style="color: var(--primary-accent);">{{ $setting->reception_title }}</span>
+            <span class="text-[10px] px-3 py-0.5 rounded-full font-semibold border border-current bg-amber-500/10" style="color: var(--primary-accent);">Perayaan</span>
           </div>
-          <div class="text-xs space-y-1.5 opacity-90 pt-1">
-            <div class="flex items-center gap-2">
-              <span>🗓️</span> <span>{{ \Carbon\Carbon::parse($setting->reception_date)->translatedFormat('l, d F Y') }}</span>
+          <div class="text-xs space-y-2 opacity-95 pt-0.5">
+            <div class="flex items-center gap-2.5">
+              <span class="text-sm">🗓️</span> <span class="font-medium">{{ \Carbon\Carbon::parse($setting->reception_date)->translatedFormat('l, d F Y') }}</span>
             </div>
-            <div class="flex items-center gap-2">
-              <span>⏰</span> <span>{{ $setting->reception_time }}</span>
+            <div class="flex items-center gap-2.5">
+              <span class="text-sm">⏰</span> <span>{{ $setting->reception_time }}</span>
             </div>
-            <div class="flex items-center gap-2">
-              <span>🏛️</span> <span>{{ $setting->reception_location }}</span>
+            <div class="flex items-start gap-2.5">
+              <span class="text-sm">🏛️</span> <span>{{ $setting->reception_location }}</span>
             </div>
           </div>
         </div>
 
         <!-- Lokasi & Peta -->
-        <div class="p-5 rounded-2xl border ornament-border bg-black/5 backdrop-blur text-center space-y-2.5 relative">
-          <span class="corner-flourish corner-tl"></span>
-          <span class="corner-flourish corner-tr"></span>
-          <span class="corner-flourish corner-bl"></span>
-          <span class="corner-flourish corner-br"></span>
-          <div class="text-2xl">🏛️</div>
+        <div class="p-6 card-luxury text-center space-y-3 relative">
+          <div class="w-10 h-10 mx-auto rounded-full bg-stone-500/10 flex items-center justify-center text-lg shadow-inner" style="color: var(--primary-accent);">
+            🏛️
+          </div>
           <h4 class="font-serif font-bold text-base" style="color: var(--primary-accent);">{{ $setting->reception_location }}</h4>
-          <p class="text-xs opacity-80 leading-relaxed">
+          <p class="text-xs opacity-85 leading-relaxed px-1">
             {{ $setting->reception_address }}
           </p>
-          <div class="pt-2 flex flex-col gap-2">
-            <button onclick="simpanKeKalender()" class="btn-theme-secondary w-full py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-sm">
+          <div class="pt-2 flex flex-col gap-2.5">
+            <button onclick="simpanKeKalender()" class="btn-theme-secondary w-full py-2.5 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 shadow-sm">
               <span>📅</span> Tambahkan ke Kalender (.ics)
             </button>
-            <button onclick="bukaPetunjukMaps('{{ urlencode($setting->reception_location . ' ' . $setting->reception_address) }}', '{{ $setting->maps_url }}')" class="btn-theme-primary w-full py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow">
+            <button onclick="bukaPetunjukMaps('{{ urlencode($setting->reception_location . ' ' . $setting->reception_address) }}', '{{ $setting->maps_url }}')" class="btn-theme-primary w-full py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 shadow">
               <span>📍</span> Buka Petunjuk Google Maps
             </button>
           </div>
@@ -957,7 +1011,7 @@
         <!-- Container Grid Foto -->
         <div class="grid grid-cols-2 gap-2.5">
           @foreach($setting->gallery_photos as $idx => $photo)
-            <div onclick="openLightboxIndex({{ $idx }})" class="group relative rounded-2xl overflow-hidden border ornament-border bg-black/10 cursor-pointer shadow-sm hover:shadow-md transition duration-300 {{ ($idx % 3 === 0 && count($setting->gallery_photos) > 2) ? 'col-span-2 aspect-[16/10]' : 'aspect-square' }}">
+            <div onclick="openLightboxIndex({{ $idx }})" class="group relative rounded-2xl overflow-hidden border border-stone-400/25 bg-black/10 cursor-pointer shadow-sm hover:shadow-md transition duration-300 {{ ($idx % 3 === 0 && count($setting->gallery_photos) > 2) ? 'col-span-2 aspect-[16/10]' : 'aspect-square' }}">
               <img src="{{ $photo['url'] }}" alt="{{ $photo['caption'] ?? '' }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
               <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-2.5">
                 <span class="text-[10px] text-white font-medium truncate drop-shadow">{{ $photo['caption'] ?? '' }}</span>
@@ -969,37 +1023,118 @@
       </section>
       @endif
 
-      <!-- DIGITAL GIFT / AMPLOP CASHLESS -->
-      <section class="p-6 space-y-3">
-        <div class="text-center">
+      <!-- DIGITAL GIFT / AMPLOP CASHLESS & KADO FISIK -->
+      @php
+        $bankAccounts = $setting->bank_accounts_list;
+        $hasGiftAddress = !empty(trim($setting->gift_recipient_address ?? ''));
+        $hasAnyGift = (!empty($bankAccounts) && count($bankAccounts) > 0) || $hasGiftAddress;
+      @endphp
+      @if($hasAnyGift)
+      <section class="p-6 space-y-3.5">
+        <div class="text-center space-y-1">
+          <div class="text-[11px] font-display tracking-[0.25em] uppercase opacity-75">Wedding Gift</div>
           <h2 class="text-xl font-serif font-semibold tracking-wide" style="color: var(--primary-accent);">Tanda Kasih</h2>
-          <p class="text-xs opacity-75">Bagi keluarga dan sahabat yang ingin memberikan tanda kasih:</p>
+          <p class="text-xs opacity-75">Bagi keluarga dan sahabat yang ingin memberikan tanda kasih &amp; kado:</p>
         </div>
 
-        <div class="p-5 rounded-2xl border ornament-border bg-black/5 backdrop-blur space-y-3 shadow-inner relative">
-          <span class="corner-flourish corner-tl"></span>
-          <span class="corner-flourish corner-tr"></span>
-          <span class="corner-flourish corner-bl"></span>
-          <span class="corner-flourish corner-br"></span>
-          <div class="flex justify-between items-center text-xs">
-            <span class="font-bold tracking-widest" style="color: var(--primary-accent);">{{ $setting->bank_name }}</span>
-            <span class="text-[10px] opacity-70">AMPLOP CASHLESS</span>
-          </div>
-          <div class="py-1">
-            <span class="text-[9px] uppercase tracking-wider block opacity-70">Nomor Rekening:</span>
-            <span id="live-bank-norek" class="font-mono text-lg font-bold tracking-wider">{{ $setting->bank_account }}</span>
-          </div>
-          <div class="flex justify-between items-end">
-            <div>
-              <span class="text-[9px] uppercase tracking-wider block opacity-70">Atas Nama:</span>
-              <span class="text-xs font-semibold">{{ $setting->bank_holder }}</span>
+        <div class="space-y-3">
+          <!-- 1. Rekening Bank & E-Wallet (Amplop Cashless) -->
+          @foreach($bankAccounts as $idx => $acc)
+            @php
+              $bName = !empty($acc['bank_name']) ? $acc['bank_name'] : 'BCA';
+              $bNorek = !empty($acc['bank_account']) ? $acc['bank_account'] : '-';
+              $bHolder = !empty($acc['bank_holder']) ? $acc['bank_holder'] : '-';
+            @endphp
+            <div class="p-5 card-luxury space-y-3.5 relative overflow-hidden">
+              <div class="flex justify-between items-center text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="text-base">💳</span>
+                  <span class="font-bold tracking-widest text-sm" style="color: var(--primary-accent);">{{ $bName }}</span>
+                </div>
+                <span class="text-[10px] px-2.5 py-0.5 rounded-full font-mono font-medium border border-current opacity-80" style="color: var(--primary-accent);">AMPLOP CASHLESS</span>
+              </div>
+              <div class="p-3 rounded-xl bg-black/10 border border-stone-400/20 backdrop-blur">
+                <span class="text-[9px] uppercase tracking-wider block opacity-70 mb-0.5">Nomor Rekening / No. E-Wallet:</span>
+                <span class="font-mono text-lg font-bold tracking-wider block select-all">{{ $bNorek }}</span>
+              </div>
+              <div class="flex justify-between items-center pt-0.5">
+                <div>
+                  <span class="text-[9px] uppercase tracking-wider block opacity-70">Atas Nama:</span>
+                  <span class="text-xs font-semibold">{{ $bHolder }}</span>
+                </div>
+                <button onclick="salinNomorRekening('{{ $bNorek }}')" class="btn-theme-secondary px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+                  <span>📋</span> Salin
+                </button>
+              </div>
             </div>
-            <button onclick="salinNomorRekening('{{ $setting->bank_account }}')" class="btn-theme-secondary px-3.5 py-1.5 rounded-xl text-xs flex items-center gap-1.5 shadow-sm">
-              <span>📋</span> Salin
-            </button>
-          </div>
+          @endforeach
+
+          <!-- 2. Kartu Pengiriman Kado Fisik (Jika Alamat Diisi) -->
+          @if($hasGiftAddress)
+            @php
+              $recName = $setting->gift_recipient_name ?? ($setting->bride_nickname . ' / ' . $setting->groom_nickname);
+              $recPhone = $setting->gift_recipient_phone ?? '';
+              $recAddress = $setting->gift_recipient_address ?? '';
+              $recNotes = $setting->gift_notes ?? '';
+              $fullCopyText = "Penerima: {$recName}\nNo. HP: {$recPhone}\nAlamat: {$recAddress}" . (!empty($recNotes) ? "\nCatatan: {$recNotes}" : '');
+              $cleanPhone = preg_replace('/[^0-9]/', '', $recPhone);
+              if (str_starts_with($cleanPhone, '0')) {
+                $cleanPhone = '62' . substr($cleanPhone, 1);
+              }
+              $waMessage = urlencode("Halo {$recName}, saya ingin konfirmasi pengiriman kado pernikahan untuk {$setting->groom_nickname} & {$setting->bride_nickname}.");
+            @endphp
+            <div class="p-5 card-luxury space-y-3.5 relative overflow-hidden" style="border-color: rgba(245, 158, 11, 0.35);">
+              <div class="flex justify-between items-center text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="text-base">🎁</span>
+                  <span class="font-bold tracking-widest text-sm" style="color: var(--primary-accent);">Kirim Kado Fisik</span>
+                </div>
+                <span class="text-[10px] px-2.5 py-0.5 rounded-full font-mono font-medium border border-amber-500/40 bg-amber-500/10 text-amber-300">ALAMAT PENGIRIMAN</span>
+              </div>
+
+              <!-- Box Informasi Alamat Lengkap -->
+              <div class="p-3.5 rounded-xl bg-black/10 border border-stone-400/20 backdrop-blur space-y-2">
+                <div class="flex justify-between items-start gap-2 border-b border-stone-400/15 pb-2">
+                  <div>
+                    <span class="text-[9px] uppercase tracking-wider block opacity-70">Penerima:</span>
+                    <span class="text-xs font-bold" style="color: var(--primary-accent);">{{ $recName }}</span>
+                  </div>
+                  @if(!empty($recPhone))
+                  <div class="text-right">
+                    <span class="text-[9px] uppercase tracking-wider block opacity-70">No. Telepon / WA:</span>
+                    <span class="font-mono text-xs font-semibold">{{ $recPhone }}</span>
+                  </div>
+                  @endif
+                </div>
+
+                <div>
+                  <span class="text-[9px] uppercase tracking-wider block opacity-70 mb-0.5">Alamat Tujuan:</span>
+                  <p class="text-xs leading-relaxed opacity-95 select-all font-sans">{{ $recAddress }}</p>
+                </div>
+
+                @if(!empty($recNotes))
+                <div class="pt-1 border-t border-stone-400/15 text-[10px] opacity-75 flex items-start gap-1">
+                  <span>📍</span> <span><em>Patokan:</em> {{ $recNotes }}</span>
+                </div>
+                @endif
+              </div>
+
+              <!-- Tombol Aksi Kado -->
+              <div class="flex flex-col sm:flex-row gap-2 pt-0.5">
+                <button onclick="salinAlamatKado({{ json_encode($fullCopyText) }})" class="btn-theme-primary flex-1 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm">
+                  <span>📋</span> Salin Alamat Lengkap
+                </button>
+                @if(!empty($cleanPhone))
+                <a href="https://wa.me/{{ $cleanPhone }}?text={{ $waMessage }}" target="_blank" class="btn-theme-secondary py-2.5 px-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm">
+                  <span>💬</span> Konfirmasi via WA
+                </a>
+                @endif
+              </div>
+            </div>
+          @endif
         </div>
       </section>
+      @endif
 
       <!-- UCAPAN & KONFIRMASI KEHADIRAN (RSVP) -->
       <section class="p-6 space-y-4">
@@ -1011,87 +1146,111 @@
 
         @if($currentGuest && $currentGuest->status !== 'pending')
           <!-- Status RSVP Tamu Saat Ini -->
-          <div class="p-3 rounded-2xl border ornament-border bg-black/10 backdrop-blur text-center space-y-1 relative">
-            <span class="corner-flourish corner-tl"></span>
-            <span class="corner-flourish corner-tr"></span>
-            <span class="corner-flourish corner-bl"></span>
-            <span class="corner-flourish corner-br"></span>
-            <p class="text-[10px] opacity-70 uppercase tracking-wider">Status Konfirmasi Anda:</p>
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold {{ $currentGuest->status === 'attending' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' : 'bg-rose-500/20 text-rose-400 border border-rose-500/40' }}">
+          <div class="p-4 card-luxury-subtle text-center space-y-1.5 relative">
+            <p class="text-[10px] opacity-70 uppercase tracking-widest font-semibold">Status Konfirmasi Anda Saat Ini:</p>
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold {{ $currentGuest->status === 'attending' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' : 'bg-rose-500/20 text-rose-400 border border-rose-500/40' }}">
               <span>{{ $currentGuest->status === 'attending' ? '✓ Hadir (' . ($currentGuest->actual_pax ?? $currentGuest->pax) . ' Orang)' : '✕ Tidak Bisa Hadir' }}</span>
             </div>
             <p class="text-[9px] opacity-60 italic">Anda dapat memperbarui konfirmasi kehadiran melalui form di bawah.</p>
           </div>
         @endif
 
-        <form id="form-ucapan-tamu" onsubmit="handleKirimUcapan(event)" class="p-4 rounded-2xl border ornament-border bg-black/5 backdrop-blur space-y-3 relative">
-          <span class="corner-flourish corner-tl"></span>
-          <span class="corner-flourish corner-tr"></span>
-          <span class="corner-flourish corner-bl"></span>
-          <span class="corner-flourish corner-br"></span>
+        <form id="form-ucapan-tamu" onsubmit="handleKirimUcapan(event)" class="p-5 card-luxury space-y-4 relative">
           <!-- Input Nama Tamu -->
-          <div>
-            <label class="block text-[10px] font-semibold uppercase tracking-wider opacity-70 mb-1">Nama Tamu</label>
-            <input type="text" id="ucapan-pengirim" value="{{ $guestName !== 'Sahabat & Kerabat Tercinta' ? $guestName : '' }}" placeholder="Nama Lengkap Anda" required class="w-full bg-black/10 border border-stone-400/30 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-400 placeholder:text-stone-400/50">
+          <div class="space-y-1.5">
+            <label class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider opacity-80">
+              <span>👤</span> <span>Nama Tamu</span>
+            </label>
+            <input type="text" id="ucapan-pengirim" value="{{ $guestName !== 'Sahabat & Kerabat Tercinta' ? $guestName : '' }}" placeholder="Masukkan nama lengkap Anda..." required class="input-luxury placeholder:text-stone-400/50">
           </div>
 
           <!-- Pilihan Konfirmasi Kehadiran -->
-          <div>
-            <label class="block text-[10px] font-semibold uppercase tracking-wider opacity-70 mb-1.5">Konfirmasi Kehadiran</label>
-            <div class="grid grid-cols-2 gap-2">
-              <label class="cursor-pointer border border-stone-400/30 rounded-xl p-2.5 flex items-center justify-center gap-2 text-xs transition bg-black/10 hover:bg-emerald-500/10 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-500/20 has-[:checked]:text-emerald-300 font-medium">
+          <div class="space-y-1.5">
+            <label class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider opacity-80">
+              <span>✨</span> <span>Konfirmasi Kehadiran</span>
+            </label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="cursor-pointer border border-stone-400/30 rounded-xl p-3 flex items-center justify-center gap-2 text-xs transition bg-black/10 hover:bg-emerald-500/10 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-500/20 has-[:checked]:text-emerald-300 font-medium shadow-sm">
                 <input type="radio" name="rsvp_status" value="attending" {{ (!$currentGuest || $currentGuest->status !== 'declined') ? 'checked' : '' }} class="hidden" onchange="togglePaxInput(true)">
-                <span>🟢 Hadir</span>
+                <span class="text-sm">🟢</span> <span class="font-semibold">Hadir</span>
               </label>
-              <label class="cursor-pointer border border-stone-400/30 rounded-xl p-2.5 flex items-center justify-center gap-2 text-xs transition bg-black/10 hover:bg-rose-500/10 has-[:checked]:border-rose-500 has-[:checked]:bg-rose-500/20 has-[:checked]:text-rose-300 font-medium">
+              <label class="cursor-pointer border border-stone-400/30 rounded-xl p-3 flex items-center justify-center gap-2 text-xs transition bg-black/10 hover:bg-rose-500/10 has-[:checked]:border-rose-500 has-[:checked]:bg-rose-500/20 has-[:checked]:text-rose-300 font-medium shadow-sm">
                 <input type="radio" name="rsvp_status" value="declined" {{ ($currentGuest && $currentGuest->status === 'declined') ? 'checked' : '' }} class="hidden" onchange="togglePaxInput(false)">
-                <span>🔴 Tidak Hadir</span>
+                <span class="text-sm">🔴</span> <span class="font-semibold">Tidak Hadir</span>
               </label>
             </div>
           </div>
 
           <!-- Pilihan Jumlah Orang (Pax) -->
-          <div id="pax-container" class="transition-all duration-300 {{ ($currentGuest && $currentGuest->status === 'declined') ? 'hidden' : 'block' }}">
-            <label class="block text-[10px] font-semibold uppercase tracking-wider opacity-70 mb-1">Jumlah Orang yang Hadir</label>
-            <select id="ucapan-pax" class="w-full bg-black/10 border border-stone-400/30 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-400 text-stone-100">
-              <option value="1" {{ ($currentGuest && ($currentGuest->actual_pax ?? $currentGuest->pax) == 1) ? 'selected' : '' }} class="bg-stone-900 text-white">1 Orang</option>
-              <option value="2" {{ ($currentGuest && ($currentGuest->actual_pax ?? $currentGuest->pax) == 2) ? 'selected' : '' }} class="bg-stone-900 text-white">2 Orang</option>
-              <option value="3" {{ ($currentGuest && ($currentGuest->actual_pax ?? $currentGuest->pax) == 3) ? 'selected' : '' }} class="bg-stone-900 text-white">3 Orang</option>
-              <option value="4" {{ ($currentGuest && ($currentGuest->actual_pax ?? $currentGuest->pax) >= 4) ? 'selected' : '' }} class="bg-stone-900 text-white">4 Orang</option>
-            </select>
+          <div id="pax-container" class="space-y-1.5 transition-all duration-300 {{ ($currentGuest && $currentGuest->status === 'declined') ? 'hidden' : 'block' }}">
+            <label class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider opacity-80">
+              <span>👥</span> <span>Jumlah Orang yang Hadir</span>
+            </label>
+            <div class="relative">
+              <select id="ucapan-pax" class="input-luxury pr-8 appearance-none cursor-pointer">
+                <option value="1" {{ ($currentGuest && ($currentGuest->actual_pax ?? $currentGuest->pax) == 1) ? 'selected' : '' }} class="bg-stone-900 text-white">1 Orang (Hadir Sendiri)</option>
+                <option value="2" {{ ($currentGuest && ($currentGuest->actual_pax ?? $currentGuest->pax) == 2) ? 'selected' : '' }} class="bg-stone-900 text-white">2 Orang (Bersama Pasangan/Rekan)</option>
+                <option value="3" {{ ($currentGuest && ($currentGuest->actual_pax ?? $currentGuest->pax) == 3) ? 'selected' : '' }} class="bg-stone-900 text-white">3 Orang</option>
+                <option value="4" {{ ($currentGuest && ($currentGuest->actual_pax ?? $currentGuest->pax) >= 4) ? 'selected' : '' }} class="bg-stone-900 text-white">4 Orang atau Lebih</option>
+              </select>
+              <div class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none opacity-60 text-xs">▼</div>
+            </div>
           </div>
 
           <!-- Input Doa & Ucapan -->
-          <div>
-            <label class="block text-[10px] font-semibold uppercase tracking-wider opacity-70 mb-1">Ucapan &amp; Doa Restu</label>
-            <textarea id="ucapan-teks" rows="2" placeholder="Tuliskan ucapan selamat dan doa restu hangat..." required class="w-full bg-black/10 border border-stone-400/30 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-400 placeholder:text-stone-400/50"></textarea>
+          <div class="space-y-1.5">
+            <label class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider opacity-80">
+              <span>✍️</span> <span>Ucapan &amp; Doa Restu</span>
+            </label>
+            <textarea id="ucapan-teks" rows="3" placeholder="Tuliskan ucapan selamat dan doa restu terbaik Anda untuk kedua mempelai..." required class="input-luxury placeholder:text-stone-400/50 resize-none leading-relaxed"></textarea>
           </div>
 
-          <button type="submit" id="btn-submit-ucapan" class="btn-theme-primary w-full py-3 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md">
-            <span>💌</span> Kirim RSVP &amp; Doa Restu
+          <button type="submit" id="btn-submit-ucapan" class="btn-theme-primary w-full py-3.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg">
+            <span class="text-sm">💌</span> <span>Kirim RSVP &amp; Doa Restu</span>
           </button>
         </form>
 
         <!-- List Ucapan Tamu Realtime dari Database -->
-        <div id="daftar-ucapan-tamu" class="space-y-2.5 max-h-64 overflow-y-auto pr-1 text-xs">
-          @forelse($wishes as $wish)
-            <div class="p-3 rounded-xl border border-stone-400/20 bg-black/5 backdrop-blur space-y-1">
-              <div class="flex justify-between items-center font-semibold" style="color: var(--primary-accent);">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span>{{ $wish->guest_name }}</span>
-                  @if($wish->relationship && str_contains(strtolower($wish->relationship), 'hadir') && !str_contains(strtolower($wish->relationship), 'tidak'))
-                    <span class="text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-normal">{{ $wish->relationship }}</span>
-                  @elseif($wish->relationship && (str_contains(strtolower($wish->relationship), 'tidak') || str_contains(strtolower($wish->relationship), 'berhalangan')))
-                    <span class="text-[9px] px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30 font-normal">Tidak Hadir</span>
-                  @endif
+        <div class="space-y-2.5 pt-2">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-[11px] font-display font-semibold uppercase tracking-wider opacity-75">Doa &amp; Ucapan Tamu</span>
+            <span id="total-wishes-count" class="text-[10px] px-2.5 py-0.5 rounded-full bg-stone-500/10 font-medium opacity-80 border border-stone-400/20">{{ count($wishes) }} Doa</span>
+          </div>
+
+          <div id="daftar-ucapan-tamu" class="space-y-3 max-h-72 overflow-y-auto pr-1 text-xs">
+            @forelse($wishes as $wish)
+              @php
+                $initial = !empty($wish->guest_name) ? mb_substr(trim($wish->guest_name), 0, 1) : 'U';
+                $isHadir = $wish->relationship && str_contains(strtolower($wish->relationship), 'hadir') && !str_contains(strtolower($wish->relationship), 'tidak');
+                $isTidakHadir = $wish->relationship && (str_contains(strtolower($wish->relationship), 'tidak') || str_contains(strtolower($wish->relationship), 'berhalangan'));
+              @endphp
+              <div class="wish-bubble space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="wish-avatar uppercase">
+                      {{ $initial }}
+                    </div>
+                    <div class="min-w-0">
+                      <h5 class="font-semibold text-xs truncate" style="color: var(--primary-accent);">{{ $wish->guest_name }}</h5>
+                      @if($isHadir)
+                        <span class="inline-block text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-medium">{{ $wish->relationship }}</span>
+                      @elseif($isTidakHadir)
+                        <span class="inline-block text-[9px] px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30 font-medium">Tidak Hadir</span>
+                      @endif
+                    </div>
+                  </div>
+                  <span class="text-[10px] opacity-60 flex-shrink-0">{{ $wish->created_at->diffForHumans() }}</span>
                 </div>
-                <span class="text-[10px] opacity-60">{{ $wish->created_at->diffForHumans() }}</span>
+                <p class="opacity-90 leading-relaxed text-[11px] pl-[42px]">{{ $wish->message }}</p>
               </div>
-              <p class="opacity-90 leading-relaxed text-[11px]">{{ $wish->message }}</p>
-            </div>
-          @empty
-            <p id="no-wishes-msg" class="text-center opacity-60 text-xs py-4">Belum ada ucapan doa. Jadilah yang pertama mengirimkan doa!</p>
-          @endforelse
+            @empty
+              <div id="no-wishes-msg" class="p-6 text-center card-luxury-subtle space-y-1">
+                <span class="text-2xl block mb-1">💌</span>
+                <p class="font-medium text-xs opacity-80">Belum ada ucapan doa</p>
+                <p class="text-[10px] opacity-60">Jadilah yang pertama mengirimkan doa restu untuk kedua mempelai!</p>
+              </div>
+            @endforelse
+          </div>
         </div>
       </section>
 
@@ -1103,13 +1262,7 @@
         <p class="text-[11px] opacity-75">Merupakan kehormatan & kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</p>
         
         <div class="pt-4 flex items-center justify-center gap-4 text-[10px] opacity-40">
-          <a href="{{ route('generator.index', $setting->slug) }}" class="hover:opacity-100 hover:text-amber-300 underline transition flex items-center gap-1">
-            <span>✨</span> Generator Link Undangan
-          </a>
-          <span>•</span>
-          <a href="{{ route('admin.dashboard') }}" class="hover:opacity-100 hover:text-amber-300 underline transition flex items-center gap-1">
-            <span>⚙️</span> Panel Admin
-          </a>
+          <span>Copyright © 2026 Wedding-Invitation. All Rights Reserved</span>
         </div>
       </footer>
 
@@ -1212,13 +1365,85 @@
       document.getElementById('invitation-body').scrollTop = 0;
     }
 
-    /* Audio Engine */
+    /* Audio Engine (Supports YouTube IFrame Player API, HTML5 Audio, & WebAudio Synth) */
+    const rawMusicUrl = @json($setting->music_url ?? '');
     const audioPlayer = document.getElementById('bg-audio-player');
     let isAudioPlaying = false;
     let audioCtx = null;
     let synthInterval = null;
     let masterGainNode = null;
     const melodyNotes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 659.25, 587.33];
+
+    // YouTube Video ID Extractor (Supports watch, short link, shorts, embed, or direct ID)
+    function extractYouTubeVideoId(url) {
+      if (!url) return null;
+      url = url.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(url)) return url;
+      const match = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
+      return match ? match[1] : null;
+    }
+
+    const ytVideoId = extractYouTubeVideoId(rawMusicUrl);
+    let ytPlayer = null;
+    let ytPlayerReady = false;
+    let pendingAudioPlay = false;
+
+    // Asynchronously load YouTube IFrame API if YouTube URL is detected
+    if (ytVideoId) {
+      const tag = document.createElement('script');
+      tag.src = "https://www.youtube.com/iframe_api";
+      const firstScriptTag = document.getElementsByTagName('script')[0];
+      firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+    }
+
+    window.onYouTubeIframeAPIReady = function() {
+      if (!ytVideoId) return;
+      try {
+        ytPlayer = new YT.Player('yt-bg-player', {
+          height: '1',
+          width: '1',
+          videoId: ytVideoId,
+          playerVars: {
+            autoplay: 0,
+            controls: 0,
+            loop: 1,
+            playlist: ytVideoId,
+            playsinline: 1,
+            enablejsapi: 1,
+            origin: window.location.origin
+          },
+          events: {
+            'onReady': function(event) {
+              ytPlayerReady = true;
+              try {
+                event.target.setVolume(85);
+              } catch(e) {}
+              if (pendingAudioPlay) {
+                startAudioPlayback();
+              }
+            },
+            'onStateChange': function(event) {
+              if (event.data === YT.PlayerState.PLAYING) {
+                updateAudioUI(true);
+              } else if (event.data === YT.PlayerState.PAUSED) {
+                updateAudioUI(false);
+              } else if (event.data === YT.PlayerState.ENDED) {
+                if (ytPlayer && ytPlayer.seekTo) {
+                  ytPlayer.seekTo(0);
+                  ytPlayer.playVideo();
+                }
+              }
+            },
+            'onError': function(event) {
+              console.warn("YouTube player error/restriction, falling back to synth:", event);
+              startSynthMusic();
+            }
+          }
+        });
+      } catch(e) {
+        console.warn("YouTube player initialization error:", e);
+      }
+    };
 
     function updateAudioUI(playing) {
       isAudioPlaying = playing;
@@ -1323,40 +1548,70 @@
     }
 
     function startAudioPlayback() {
-      const audioSrc = audioPlayer ? audioPlayer.getAttribute('src') : null;
-
       // Ensure any synth is clean before starting
       stopSynthMusic();
 
+      // Priority 1: YouTube Iframe Player
+      if (ytVideoId) {
+        if (ytPlayerReady && ytPlayer && ytPlayer.playVideo) {
+          try {
+            ytPlayer.playVideo();
+            updateAudioUI(true);
+            pendingAudioPlay = false;
+          } catch(e) {
+            console.warn("YouTube play exception, fallback to synth:", e);
+            startSynthMusic();
+          }
+        } else {
+          // Flag pending play when YouTube IFrame API finishes loading
+          pendingAudioPlay = true;
+          updateAudioUI(true);
+        }
+        return;
+      }
+
+      // Priority 2: Standard HTML5 Audio (Uploaded MP3 or Direct Audio URL)
+      const audioSrc = audioPlayer ? audioPlayer.getAttribute('src') : null;
       if (audioSrc && audioSrc.trim() !== '') {
         const playPromise = audioPlayer.play();
         if (playPromise !== undefined) {
           playPromise.then(() => {
             updateAudioUI(true);
           }).catch((err) => {
-            console.warn("HTML5 audio playback error/blocked, falling back to WebAudio synth:", err);
+            console.warn("HTML5 audio playback blocked/failed, falling back to WebAudio synth:", err);
             startSynthMusic();
           });
         } else {
           updateAudioUI(true);
         }
-      } else {
-        startSynthMusic();
+        return;
       }
+
+      // Priority 3: Fallback to harmonious Web Audio synth melody
+      startSynthMusic();
     }
 
     function pauseAudioPlayback() {
-      // 1. Pause HTML5 Audio Element
+      pendingAudioPlay = false;
+
+      // 1. Pause YouTube Player
+      if (ytVideoId && ytPlayer && ytPlayerReady && ytPlayer.pauseVideo) {
+        try {
+          ytPlayer.pauseVideo();
+        } catch (e) {}
+      }
+
+      // 2. Pause HTML5 Audio Element
       if (audioPlayer) {
         try {
           audioPlayer.pause();
         } catch (e) {}
       }
 
-      // 2. Stop and silence Web Audio Synth
+      // 3. Stop and silence Web Audio Synth
       stopSynthMusic();
 
-      // 3. Update UI state to paused
+      // 4. Update UI state to paused
       updateAudioUI(false);
     }
 
@@ -1365,11 +1620,12 @@
         e.stopPropagation();
       }
 
-      // Check real playing state across HTML5 audio and synth
+      // Check real playing state across YouTube, HTML5 audio and synth
+      const isYtPlaying = ytVideoId && ytPlayer && ytPlayerReady && ytPlayer.getPlayerState && ytPlayer.getPlayerState() === YT.PlayerState.PLAYING;
       const isHtmlAudioPlaying = audioPlayer && !audioPlayer.paused && audioPlayer.currentTime > 0;
       const isSynthPlaying = synthInterval !== null || (audioCtx && audioCtx.state === 'running' && isAudioPlaying);
 
-      if (isAudioPlaying || isHtmlAudioPlaying || isSynthPlaying) {
+      if (isAudioPlaying || isYtPlaying || isHtmlAudioPlaying || isSynthPlaying) {
         pauseAudioPlayback();
         showToast("Musik dijeda ⏸️");
       } else {
@@ -1739,6 +1995,17 @@
       showToast(`Nomor Rekening ${norek} berhasil disalin!`);
     }
 
+    /* Salin Alamat Pengiriman Kado */
+    function salinAlamatKado(text) {
+      const tempInp = document.createElement('textarea');
+      tempInp.value = text;
+      document.body.appendChild(tempInp);
+      tempInp.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInp);
+      showToast("Alamat pengiriman kado berhasil disalin!");
+    }
+
     /* Google Maps */
     function bukaPetunjukMaps(lokasi, mapsUrl) {
       if (mapsUrl && mapsUrl.startsWith('http') && mapsUrl !== 'https://maps.google.com') {
@@ -1829,25 +2096,38 @@
           const noMsg = document.getElementById('no-wishes-msg');
           if (noMsg) noMsg.remove();
 
+          const initial = nama ? escapeHtml(nama.trim().charAt(0).toUpperCase()) : 'U';
           const isHadir = (data.rsvp_status === 'attending');
           const badgeHtml = isHadir 
-            ? `<span class="text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-normal">Hadir (${data.pax} Orang)</span>`
-            : `<span class="text-[9px] px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30 font-normal">Tidak Hadir</span>`;
+            ? `<span class="inline-block text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-medium">Hadir (${data.pax} Orang)</span>`
+            : `<span class="inline-block text-[9px] px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30 font-medium">Tidak Hadir</span>`;
 
           const item = document.createElement('div');
-          item.className = "p-3 rounded-xl border border-stone-400/20 bg-black/5 backdrop-blur space-y-1";
+          item.className = "wish-bubble space-y-2";
           item.innerHTML = `
-            <div class="flex justify-between items-center font-semibold" style="color: var(--primary-accent);">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span>${escapeHtml(data.wish.guest_name)}</span>
-                ${badgeHtml}
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="wish-avatar uppercase">
+                  ${initial}
+                </div>
+                <div class="min-w-0">
+                  <h5 class="font-semibold text-xs truncate" style="color: var(--primary-accent);">${escapeHtml(data.wish.guest_name)}</h5>
+                  ${badgeHtml}
+                </div>
               </div>
-              <span class="text-[10px] opacity-60">Baru saja</span>
+              <span class="text-[10px] opacity-60 flex-shrink-0">Baru saja</span>
             </div>
-            <p class="opacity-90 leading-relaxed text-[11px]">${escapeHtml(data.wish.message)}</p>
+            <p class="opacity-90 leading-relaxed text-[11px] pl-[42px]">${escapeHtml(data.wish.message)}</p>
           `;
           container.insertBefore(item, container.firstChild);
           inpPesan.value = '';
+
+          const countBadge = document.getElementById('total-wishes-count');
+          if (countBadge) {
+            const currentCount = container.querySelectorAll('.wish-bubble').length;
+            countBadge.textContent = `${currentCount} Doa`;
+          }
+
           showToast(data.message);
         }
       })
@@ -1856,7 +2136,7 @@
       })
       .finally(() => {
         btn.disabled = false;
-        btn.innerHTML = '<span>💌</span> Kirim RSVP &amp; Doa Restu';
+        btn.innerHTML = '<span class="text-sm">💌</span> <span>Kirim RSVP &amp; Doa Restu</span>';
       });
     }
 

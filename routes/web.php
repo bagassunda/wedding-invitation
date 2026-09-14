@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GuestController;
 use App\Http\Controllers\Admin\WishController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\PasswordController;
 
 use App\Http\Controllers\Admin\EventController;
 use App\Http\Controllers\GuestGeneratorController;
@@ -54,6 +55,7 @@ Route::prefix('generator')->name('generator.')->group(function () {
 
 // Autentikasi Admin (Login & Logout)
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login')->middleware('guest');
+Route::get('/admin/login', [LoginController::class, 'showLoginForm'])->name('admin.login')->middleware('guest');
 Route::post('/login', [LoginController::class, 'login'])->middleware('guest');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout')->middleware('auth');
 
@@ -77,6 +79,12 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     // Pengaturan & Studio Builder Desain Undangan (Event Settings)
     Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
     Route::post('settings', [SettingController::class, 'update'])->name('settings.update');
+    Route::post('settings/quick-expiry', [SettingController::class, 'quickExpiryAction'])->name('settings.quick_expiry');
+
+    // Keamanan & Ganti Password Admin
+    Route::get('password', [PasswordController::class, 'edit'])->name('password.edit');
+    Route::put('password', [PasswordController::class, 'update'])->name('password.update');
+    Route::put('profile', [PasswordController::class, 'updateProfile'])->name('profile.update');
 });
 
 // Halaman Utama Undangan Pengunjung (Publik) & Undangan Khusus Acara via Slug

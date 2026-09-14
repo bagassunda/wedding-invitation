@@ -42,6 +42,14 @@ class EventSetting extends Model
         'secondary_bank_name',
         'secondary_bank_account',
         'secondary_bank_holder',
+        'bank_accounts',
+        'gift_recipient_name',
+        'gift_recipient_phone',
+        'gift_recipient_address',
+        'gift_notes',
+        'auto_delete_mode',
+        'active_period_months',
+        'expires_at',
         'theme',
         'background_type',
         'custom_bg_url',
@@ -57,11 +65,150 @@ class EventSetting extends Model
 
     protected $casts = [
         'gallery_photos' => 'array',
+        'bank_accounts' => 'array',
         'particle_density' => 'integer',
         'cover_overlay' => 'integer',
         'custom_bg_opacity' => 'integer',
+        'active_period_months' => 'integer',
+        'expires_at' => 'date',
         'is_active' => 'boolean',
     ];
+
+    /**
+     * Model Booted Events.
+     */
+    protected static function booted()
+    {
+        // Cascade delete associated guests & wishes when event is deleted
+        static::deleting(function ($event) {
+            $event->guests()->delete();
+            $event->wishes()->delete();
+        });
+
+        // Auto-calculate expires_at on saving if not explicitly set
+        static::saving(function ($event) {
+            if ($event->auto_delete_mode !== 'disabled' && empty($event->expires_at)) {
+                $baseDate = !empty($event->wedding_date) ? \Carbon\Carbon::parse($event->wedding_date) : now();
+                $months = (int)($event->active_period_months ?: 3);
+                $event->expires_at = $baseDate->copy()->addMonths($months)->toDateString();
+            }
+        });
+    }
+
+    /**
+     * Check if the event invitation has expired.
+     */
+    public function isExpired(): bool
+    {
+        if (!$this->is_active) {
+            return true;
+        }
+
+        if ($this->auto_delete_mode === 'disabled') {
+            return false;
+        }
+
+        if ($this->expires_at) {
+            $expiryDate = \Carbon\Carbon::parse($this->expires_at)->endOfDay();
+            return now()->greaterThan($expiryDate);
+        }
+
+        return false;
+    }
+
+    /**
+     * Get days remaining before expiry.
+     */
+    public function getDaysRemainingAttribute(): int
+    {
+        if ($this->auto_delete_mode === 'disabled' || empty($this->expires_at)) {
+            return 9999;
+        }
+
+        $expiryDate = \Carbon\Carbon::parse($this->expires_at)->endOfDay();
+        return (int)ceil(now()->diffInDays($expiryDate, false));
+    }
+
+    /**
+     * Check and purge/deactivate all expired events.
+     */
+    public static function checkAndPurgeExpiredEvents(): array
+    {
+        $purgedCount = 0;
+        $deactivatedCount = 0;
+        $now = now()->endOfDay();
+
+        $events = self::where('auto_delete_mode', '!=', 'disabled')
+            ->whereNotNull('expires_at')
+            ->get();
+
+        foreach ($events as $event) {
+            if ($event->isExpired()) {
+                if ($event->auto_delete_mode === 'delete') {
+                    if (self::count() > 1) {
+                        $event->delete();
+                        $purgedCount++;
+                    } else {
+                        $event->update(['is_active' => false]);
+                        $deactivatedCount++;
+                    }
+                } elseif ($event->auto_delete_mode === 'deactivate') {
+                    if ($event->is_active) {
+                        $event->update(['is_active' => false]);
+                        $deactivatedCount++;
+                    }
+                }
+            }
+        }
+
+        return [
+            'purged' => $purgedCount,
+            'deactivated' => $deactivatedCount,
+            'total' => $purgedCount + $deactivatedCount,
+        ];
+    }
+
+    /**
+     * Get array of all bank accounts / digital gifts.
+     */
+    public function getBankAccountsListAttribute(): array
+    {
+        if (!empty($this->bank_accounts) && is_array($this->bank_accounts)) {
+            $cleaned = array_values(array_filter($this->bank_accounts, function ($acc) {
+                return is_array($acc) && (!empty($acc['bank_name']) || !empty($acc['bank_account']));
+            }));
+            if (!empty($cleaned)) {
+                return $cleaned;
+            }
+        }
+
+        $list = [];
+        if (!empty($this->bank_name) || !empty($this->bank_account)) {
+            $list[] = [
+                'bank_name' => $this->bank_name ?? 'BCA',
+                'bank_account' => $this->bank_account ?? '8420194829',
+                'bank_holder' => $this->bank_holder ?? ($this->bride_name ?? 'Adinda Larasati'),
+            ];
+        }
+
+        if (!empty($this->secondary_bank_name) || !empty($this->secondary_bank_account)) {
+            $list[] = [
+                'bank_name' => $this->secondary_bank_name,
+                'bank_account' => $this->secondary_bank_account ?? '',
+                'bank_holder' => $this->secondary_bank_holder ?? '',
+            ];
+        }
+
+        if (empty($list)) {
+            $list[] = [
+                'bank_name' => 'BCA',
+                'bank_account' => '8420194829',
+                'bank_holder' => 'Adinda Larasati',
+            ];
+        }
+
+        return $list;
+    }
 
     /**
      * Relationship: Guests belonging to this event.

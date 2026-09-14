@@ -16,6 +16,16 @@ class InvitationController extends Controller
     {
         $eventSlug = $slug ?? $request->input('event');
         $setting = EventSetting::getSettings($eventSlug);
+
+        // Cek apakah acara / link undangan sudah kedaluwarsa (Expired)
+        if ($setting->isExpired()) {
+            if ($setting->auto_delete_mode === 'delete' && EventSetting::count() > 1) {
+                $setting->delete();
+            } else if ($setting->is_active && $setting->auto_delete_mode !== 'disabled') {
+                $setting->update(['is_active' => false]);
+            }
+            return response()->view('expired', compact('setting'), 410);
+        }
         
         // Cek nama tamu dari query param ?to=Nama+Tamu atau default
         $guestName = $request->input('to', 'Sahabat & Kerabat Tercinta');
@@ -55,6 +65,16 @@ class InvitationController extends Controller
         $setting = !empty($validated['event_id']) 
             ? EventSetting::find($validated['event_id']) 
             : EventSetting::getSettings($eventSlug);
+
+        if (!$setting || $setting->isExpired()) {
+            if ($request->ajax() || $request->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Masa aktif undangan pernikahan ini telah berakhir, formulir ucapan sudah ditutup.',
+                ], 403);
+            }
+            return back()->with('error', 'Masa aktif undangan pernikahan ini telah berakhir.');
+        }
 
         $eventId = $setting->id;
         $rsvpStatus = $validated['rsvp_status'];

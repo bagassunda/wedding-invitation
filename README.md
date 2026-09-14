@@ -1,27 +1,28 @@
 # 💍 Wedding Invitation System & Multi-Client Studio Generator
 
-A modern, elegant, and interactive **Digital Wedding Invitation Web Platform** built with **Laravel 12 / 13** & **Tailwind CSS**. Featuring **Multi-Client / Multi-Event** management, a **Guest & WhatsApp Invitation Link Studio Generator (Single & Batch)**, **Live Real-time AJAX RSVP & Wishes/Guestbook**, and an **Integrated Admin Visual Studio Builder** for instant customization of themes, floating particle effects, background music, and photo galleries.
+A modern, luxury, and interactive **Digital Wedding Invitation Web Platform** built with **Laravel 12 / 13** & **Tailwind CSS**. Featuring **Multi-Client / Multi-Event** management, a **Guest & WhatsApp Invitation Link Studio Generator (Single & Batch)**, **Live Real-time AJAX RSVP & Wishes/Guestbook**, **YouTube & MP3 Background Audio Player**, **Multi-Bank Digital Envelope & Physical Gift Delivery**, **Auto-Delete & Expiration Lifecycle Management (3 Months / Custom)**, and an **Integrated Admin Visual Studio Builder** with **Account Security & Password Management**.
 
 ---
 
 ## 📑 Table of Contents
 - [Core Features](#-core-features)
   - [1. Guest Invitation Experience (Public View)](#1-guest-invitation-experience-public-view)
-  - [2. Guest & WhatsApp Link Studio Generator (Public Tool)](#2-guest--whatsapp-link-studio-generator-public-tool)
-  - [3. Admin Dashboard & Visual Studio Builder](#3-admin-dashboard--visual-studio-builder)
+  - [2. Multi-Bank Digital Envelope & Physical Gift Delivery](#2-multi-bank-digital-envelope--physical-gift-delivery)
+  - [3. YouTube & MP3 Background Audio Engine](#3-youtube--mp3-background-audio-engine)
+  - [4. Auto-Delete, Expiry & Lifecycle Management (3 Months)](#4-auto-delete-expiry--lifecycle-management-3-months)
+  - [5. Guest & WhatsApp Link Studio Generator (Public Tool)](#5-guest--whatsapp-link-studio-generator-public-tool)
+  - [6. Admin Dashboard, Visual Studio Builder & Security](#6-admin-dashboard-visual-studio-builder--security)
 - [System Requirements](#-system-requirements)
 - [Installation & Setup Guide](#-installation--setup-guide)
   - [Step 1: Clone / Prepare the Project](#step-1-clone--prepare-the-project)
   - [Step 2: Install Dependencies (Composer & NPM)](#step-2-install-dependencies-composer--npm)
   - [Step 3: Configure Environment File (.env)](#step-3-configure-environment-file-env)
-  - [Step 4: Configure Database](#step-4-configure-database)
-    - [Option A: SQLite (Default & Fastest Zero-Config)](#option-a-sqlite-default--fastest-zero-config)
-    - [Option B: MySQL / MariaDB (Laragon / XAMPP)](#option-b-mysql--mariadb-laragon--xampp)
-    - [Option C: PostgreSQL](#option-c-postgresql)
+  - [Step 4: Configure Database (SQLite / MySQL / PostgreSQL)](#step-4-configure-database)
   - [Step 5: Generate Application Key](#step-5-generate-application-key)
   - [Step 6: Run Database Migrations & Seeders](#step-6-run-database-migrations--seeders)
   - [Step 7: Start the Application Server](#step-7-start-the-application-server)
 - [Default Admin Credentials](#-default-admin-credentials)
+- [Scheduled Tasks & Cron Job (Auto-Delete)](#-scheduled-tasks--cron-job-auto-delete)
 - [URL Routing & Navigation](#-url-routing--navigation)
 - [Project Directory Structure](#-project-directory-structure)
 - [Troubleshooting & FAQs](#-troubleshooting--faqs)
@@ -33,67 +34,111 @@ A modern, elegant, and interactive **Digital Wedding Invitation Web Platform** b
 ## ✨ Core Features
 
 ### 1. Guest Invitation Experience (Public View)
-* **Automatic Guest Name Personalization**: Supports query parameter `?to=Guest+Name` to dynamically display personalized guest names on the cover and greeting cards.
-* **Interactive Opening Cover & Auto-Play Audio**: Elegant envelope cover animation with an **"Open Invitation"** trigger that smoothly unlocks the content and begins background music playback.
-* **17 Exclusive Color Themes**:
+* **Automatic Guest Name Personalization**: Supports query parameter `?to=Guest+Name` to dynamically display personalized guest names on the opening cover and RSVP form.
+* **Interactive Envelope Opening & Auto-Play Audio**: Elegant envelope cover animation with an **"Open Invitation" (💌 Buka Undangan)** trigger that smoothly unlocks the content and begins background music playback.
+* **17 Exclusive Royal & Floral Color Themes**:
   * *Royal Gold*, *Midnight Royal*, *Sage Garden*, *Rose Quartz*, *Emerald Luxe*, *Ruby Velvet*, *Sapphire Starlight*, *Cherry Blossom*, *Lavender Dream*, *Peach Sunset*, *Sweet Magenta*, *Terracotta Chic*, *Forest Mist*, *Mocha Latte*, *Classic Ivory*, *Ocean Breeze*, *Monochrome Luxe*.
 * **Background Customizer**:
   * Preset romantic floral damask SVG patterns.
   * Custom background photo upload support.
   * Flexible display styles (*Repeat Tile*, *Full Cover*, *Contain*) and opacity transparency slider (*5% – 100%*).
-* **8 Floating Particle Effects**: *Falling Petals* (rose petals), *Stardust* (sparkles), *Fireflies*, *Hearts*, *Floating Bubbles*, *Snow Falling*, *Confetti*, or Disabled.
+* **8 Floating Particle Effects**: *Falling Petals* (sakura rose petals), *Stardust* (sparkles), *Fireflies*, *Hearts*, *Floating Bubbles*, *Snow Falling*, *Luxury Confetti*, or Disabled.
 * **Bride & Groom Profiles**: Photos, full names, honorary titles, parents' names, family sibling order, and social media links.
-* **Event Schedule & Countdown**: Details for Holy Matrimony / Akad Nikah and Reception, complete with **Live Countdown Timer** (Days, Hours, Minutes, Seconds), **Google Maps Directions**, and **Add to Calendar**.
-* **Photo Gallery & Love Story**: Responsive photo gallery with romantic captions and interactive views.
-* **Digital Envelope / Cashless Gifts**: Primary & secondary bank accounts with a **1-Click Copy Account Number** button and toast notifications.
+* **Event Schedule & Countdown**: Details for Holy Matrimony / Akad Nikah and Reception, complete with **Live Countdown Timer** (Days, Hours, Minutes, Seconds), **Google Maps Directions**, and **Add to Calendar (.ics)**.
+* **Photo Gallery Lightbox & Love Story**: Responsive photo gallery with romantic captions, touch/swipe gestures on mobile, and keyboard navigation.
 * **Live RSVP & Wishes Guestbook via AJAX**:
   * Attendance confirmation form (*Attending* / *Declined*) with guest headcount (*pax*).
   * Real-time wish and prayer submission that displays immediately in the guestbook feed without refreshing the page.
-* **Floating Music Player**: Floating controller to play, pause, and toggle the background wedding soundtrack at any time.
 
 ---
 
-### 2. Guest & WhatsApp Link Studio Generator (Public Tool)
+### 2. Multi-Bank Digital Envelope & Physical Gift Delivery
+* **Multiple Bank & E-Wallet Accounts**:
+  * Clients can add multiple bank accounts and e-wallets (BCA, Mandiri, BRI, BNI, BSI, Bank Jago, SeaBank, QRIS, DANA, GoPay, ShopeePay, OVO).
+  * Each card features bank branding, account number, account holder name, and a **1-Click Copy Account Number** button with toast notification.
+* **Physical Gift Delivery Card (Kirim Kado Fisik)**:
+  * Dedicated section for guests wishing to send physical wedding parcels/gifts.
+  * Displays recipient name, phone number, complete delivery address, and shipping notes.
+  * **1-Click Copy Address** button for easy delivery checkout in courier apps.
+
+---
+
+### 3. YouTube & MP3 Background Audio Engine
+* **Direct YouTube Audio Support**:
+  * Accepts any standard YouTube link (`https://www.youtube.com/watch?v=...`, `https://youtu.be/...`, YouTube Shorts, or 11-character video ID).
+  * Bypasses modern browser autoplay restrictions naturally through the guest's **"💌 Buka Undangan"** click gesture.
+  * Plays smoothly via hidden YouTube IFrame API in the background.
+* **Synchronized Floating Music Controller**:
+  * Floating vinyl record disc button on the top-right corner.
+  * Rotates gracefully during playback; tap to Pause ⏸️ or Resume 🎶.
+* **Auto-Loop & Fallback Synth Engine**:
+  * Audio loops automatically when the track ends.
+  * If a YouTube video is restricted or offline, the system automatically falls back to a harmonious WebAudio synth chime melody.
+* **1-Click Wedding Music Presets**:
+  * 🎹 *Kahitna - Janji Suci (Piano Instrumental)*
+  * 🎻 *Christina Perri - A Thousand Years (Cello & Piano Cover)*
+  * 🎼 *Yiruma - River Flows In You (Romantic Piano)*
+  * 👰 *Johann Pachelbel - Canon in D (Royal Classic)*
+  * 🎷 *Payung Teduh - Akad (Jazz Acoustic Cover)*
+  * 🌿 *Ed Sheeran - Perfect (Violin & Piano Cover)*
+* **Custom MP3 / WAV Upload**: Direct file upload to `public/uploads/music`.
+
+---
+
+### 4. Auto-Delete, Expiry & Lifecycle Management (3 Months)
+* **Custom Active Duration**: Set invitation active periods to **1 Month**, **3 Months (Default Standard)**, **6 Months**, **12 Months**, or a custom expiration date.
+* **Configurable Expiry Action Modes**:
+  1. `deactivate` *(Recommended)*: Automatically closes the invitation and displays an aesthetic **"Masa Aktif Telah Berakhir"** notice page (`expired.blade.php`). Guest and wish archives remain safe in the admin panel.
+  2. `delete`: Automatically purges the client event, guest list, wishes, and photo records from the database once expired (with single-event safety protection).
+  3. `disabled`: Invitation remains active permanently.
+* **Aesthetic Expired Notice Page (`expired.blade.php`)**:
+  * Luxury glassmorphism design thanking guests for their prayers and presence, displaying event and closing dates.
+  * Disables further RSVP and wish submissions.
+* **Admin Live Test Lab (🧪 Laboratorium Pengujian Instan)**:
+  * **⚡ Set Expired (Kemarin)**: Instantly backdates the expiry date to yesterday to preview the expired page in real-time.
+  * **🔄 Reset Masa Aktif (+3 Bulan)**: Restores the invitation to +3 months from the wedding date and reactivates it online.
+  * **🧹 Jalankan Pembersihan Sekarang**: Manually triggers the cleanup cron directly from the admin UI.
+* **Artisan CLI Command**:
+  ```bash
+  php artisan events:cleanup
+  ```
+
+---
+
+### 5. Guest & WhatsApp Link Studio Generator (Public Tool)
 Access at `/generator` or `/generator/{event-slug}`:
 * **Single Link Generator**: Create personalized invitation links for individual guests with WhatsApp numbers, guest groups, and pax counts.
 * **Batch / Bulk Generator**:
   * Process dozens or hundreds of guests at once by pasting multi-line text or raw CSV input.
-  * Supports uploading CSV / Excel guest lists.
-  * Official **Download CSV Template** feature included.
-* **1-Click Direct WhatsApp Share**: Directly opens WhatsApp (Web / Mobile) with the target phone number and a pre-formatted invitation message (bride & groom names, personalized link, and greetings).
+  * Supports uploading CSV / Excel guest lists with an official **Download CSV Template** feature.
+* **1-Click Direct WhatsApp Share**: Directly opens WhatsApp (Web / Mobile) with the target phone number and a pre-formatted invitation message.
 * **1-Click Copy Link & WhatsApp Text**: Quick-action buttons to copy raw invitation URLs or formatted WhatsApp drafts to clipboard.
 * **Export to CSV**: Download the full list of guests along with their generated invitation links into a CSV file.
 
 ---
 
-### 3. Admin Dashboard & Visual Studio Builder
+### 6. Admin Dashboard, Visual Studio Builder & Security
 Access at `/admin` (Protected by authentication middleware):
 * **Real-Time Analytics Dashboard**:
-  * Summary metrics: Total Guests, Attending, Declined, Pending, and Total Attending Pax.
-  * Total Wishes & Prayers received.
-  * Filter statistics by individual client event or view a global overview.
+  * Metrics: Total Guests, Attending, Declined, Pending, Total Attending Pax, and Wishes received.
+  * Filter statistics by individual client event or global summary.
 * **Multi-Client Event Management (CRUD)**:
   * Create, edit, and delete multiple client wedding events with unique slugs (e.g., `/rizky-dinda`, `/john-jane`).
   * Strict data isolation for guests and wishes per event.
 * **Guest Management (CRUD)**:
-  * Add, edit, and delete guests.
   * Filter by event, category (*VIP, Family, Close Friends, Colleagues, Besties, General*), and RSVP status.
   * Instant search by guest name or phone number.
-  * Quick RSVP status toggle directly from the table.
 * **Wishes & Prayers Moderation**:
-  * Filter wishes per event.
-  * *Toggle Approval* to display or hide specific messages on the public invitation.
-  * Delete inappropriate messages or spam.
-* **Visual Studio Builder & Event Settings (`/admin/settings`)**:
-  * Manage bride & groom details, event dates, venues, Quranic/quote verses, and digital envelope accounts.
-  * Live theme and particle animation selector.
-  * Upload cover photos, custom backgrounds, multiple gallery photos, and MP3 background audio files directly to `public/uploads/`.
+  * *Toggle Approval* to display or hide specific messages on the public invitation; delete spam.
+* **Visual Studio Builder (`/admin/settings`)**:
+  * Tabbed layout: *👰 Mempelai & Cover*, *📅 Waktu & Tempat*, *📸 Galeri Foto*, *📖 Kutipan & Amplop*, *🎨 Tema, Efek & Musik*, *⏳ Masa Aktif & Auto-Delete*.
+* **Account Security & Change Password (`/admin/password`)**:
+  * Secure administrator password update with current password validation, new password confirmation, and real-time password strength meter.
+  * Update admin name and login email.
 
 ---
 
 ## 🛠️ System Requirements
-
-Ensure your environment meets the following requirements:
 
 | Component | Recommended Minimum Version |
 | :--- | :--- |
@@ -108,10 +153,8 @@ Ensure your environment meets the following requirements:
 
 ## 🚀 Installation & Setup Guide
 
-Follow these steps sequentially to set up and run the application locally:
-
 ### Step 1: Clone / Prepare the Project
-Open your terminal (PowerShell, Command Prompt, or Git Bash) and navigate to your web server root (e.g., `C:\laragon\www\`):
+Open your terminal (PowerShell, Command Prompt, or Git Bash) and navigate to your web server root:
 ```bash
 cd C:\laragon\www\wedding-invitation
 ```
@@ -133,7 +176,6 @@ cd C:\laragon\www\wedding-invitation
 
 ### Step 3: Configure Environment File (`.env`)
 Copy `.env.example` to create your `.env` file:
-
 * **Windows PowerShell:**
   ```powershell
   Copy-Item .env.example .env
@@ -154,11 +196,6 @@ SQLite requires no database server setup.
 1. Verify the `.env` file contains:
    ```env
    DB_CONNECTION=sqlite
-   # DB_HOST=127.0.0.1
-   # DB_PORT=3306
-   # DB_DATABASE=laravel
-   # DB_USERNAME=root
-   # DB_PASSWORD=
    ```
 2. Ensure the SQLite file exists in the `database/` folder:
    * **PowerShell:**
@@ -174,7 +211,7 @@ SQLite requires no database server setup.
 
 #### Option B: MySQL / MariaDB (Laragon / XAMPP)
 1. Start the **MySQL** service in Laragon / XAMPP.
-2. Create a new database named `wedding_invitation` (via HeidiSQL, phpMyAdmin, or MySQL CLI):
+2. Create a database named `wedding_invitation`:
    ```sql
    CREATE DATABASE wedding_invitation CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
    ```
@@ -187,8 +224,6 @@ SQLite requires no database server setup.
    DB_USERNAME=root
    DB_PASSWORD=
    ```
-4. *(Optional Manual SQL Dump Import)*:
-   * You can import the pre-built schema from `database/wedding_invitation.sql` via phpMyAdmin or HeidiSQL.
 
 ---
 
@@ -203,13 +238,10 @@ SQLite requires no database server setup.
    DB_USERNAME=postgres
    DB_PASSWORD=your_password
    ```
-3. *(Optional Manual SQL Dump Import)*:
-   * You can import `database/wedding_invitation_postgres.sql`.
 
 ---
 
 ### Step 5: Generate Application Key
-Generate the unique application encryption key:
 ```bash
 php artisan key:generate
 ```
@@ -217,18 +249,16 @@ php artisan key:generate
 ---
 
 ### Step 6: Run Database Migrations & Seeders
-Run database migrations along with initial sample seeders (sample client event, administrator account, mock guests, and sample wishes):
+Run database migrations along with initial sample seeders:
 ```bash
 php artisan migrate:fresh --seed
 ```
 
-> 💡 **Seeder Info:** This creates the default admin user, an active wedding event (*Pernikahan Rizky & Dinda* with slug `rizky-dinda`), 5 sample guests, and initial wishes.
+> 💡 **Seeder Info:** This creates the default admin user (`admin@wedding.com` / `password`), an active wedding event (*Pernikahan Rizky & Dinda* with slug `rizky-dinda`), 5 sample guests, and initial wishes.
 
 ---
 
 ### Step 7: Start the Application Server
-
-Choose your preferred method to serve the application:
 
 * **Method 1: Laravel Artisan Serve**:
   ```bash
@@ -243,13 +273,29 @@ Choose your preferred method to serve the application:
 
 ## 🔐 Default Admin Credentials
 
-After running database seeders, log in to the administrative panel using:
-
 | Resource | Value / URL | Notes |
 | :--- | :--- | :--- |
 | **Login URL** | `http://localhost:8000/login` | Administrator login portal |
 | **Email** | `admin@wedding.com` | Default admin email |
-| **Password** | `password` | Default admin password |
+| **Password** | `password` | Default admin password (change in `/admin/password`) |
+
+---
+
+## ⏰ Scheduled Tasks & Cron Job (Auto-Delete)
+
+To automate the checking and deactivation/purging of expired invitations (e.g. after 3 months), add the Laravel scheduler or the direct cleanup command to your server's Cron Job:
+
+### Option 1: Standard Laravel Scheduler (Recommended)
+Add this entry to your server crontab (`crontab -e`):
+```cron
+* * * * * cd /path-to-your-project && php artisan schedule:run >> /dev/null 2>&1
+```
+
+### Option 2: Direct Daily Cleanup Command
+Run every night at midnight (00:00):
+```cron
+0 0 * * * cd /path-to-your-project && php artisan events:cleanup >> /dev/null 2>&1
+```
 
 ---
 
@@ -259,7 +305,7 @@ After running database seeders, log in to the administrative panel using:
 | :--- | :--- | :--- |
 | `/` | `invitation.index` | Main wedding invitation page (first active client event). |
 | `/{slug}` | `invitation.slug` | Specific wedding invitation by event slug (e.g., `/rizky-dinda`). |
-| `/{slug}?to=John+Doe` | `invitation.slug` | Personalized wedding invitation for a specific guest. |
+| `/{slug}?to=Guest+Name` | `invitation.slug` | Personalized wedding invitation for a specific guest. |
 | `/generator` | `generator.index` | Public Guest Invitation & WhatsApp Link Studio Generator. |
 | `/generator/{slug}` | `generator.index` | Guest Link Studio Generator scoped to a specific event. |
 | `/login` | `login` | Administrator login page. |
@@ -268,6 +314,7 @@ After running database seeders, log in to the administrative panel using:
 | `/admin/guests` | `admin.guests.index` | Guest list management, categories, and RSVP tracking. |
 | `/admin/wishes` | `admin.wishes.index` | Wishes & prayers moderation (show/hide/delete). |
 | `/admin/settings` | `admin.settings.index` | Visual Studio Builder for design, theme, and media configuration. |
+| `/admin/password` | `admin.password.edit` | Admin account security, change password, and profile settings. |
 
 ---
 
@@ -276,11 +323,14 @@ After running database seeders, log in to the administrative panel using:
 ```
 wedding-invitation/
 ├── app/
+│   ├── Console/Commands/
+│   │   └── CleanupExpiredEvents.php      # Auto-delete & expiry scheduler command
 │   ├── Http/Controllers/
 │   │   ├── Admin/
 │   │   │   ├── DashboardController.php   # Admin analytics & metrics
 │   │   │   ├── EventController.php       # Multi-client event management
 │   │   │   ├── GuestController.php       # Guest list management
+│   │   │   ├── PasswordController.php    # Admin change password & profile settings
 │   │   │   ├── SettingController.php     # Studio builder & theme settings
 │   │   │   └── WishController.php        # Wishes & prayers moderation
 │   │   ├── Auth/
@@ -288,7 +338,7 @@ wedding-invitation/
 │   │   ├── GuestGeneratorController.php  # Public guest link & batch generator
 │   │   └── InvitationController.php      # Public wedding invitation controller
 │   └── Models/
-│       ├── EventSetting.php              # Event settings, theme & design model
+│       ├── EventSetting.php              # Event settings, theme, expiry & music model
 │       ├── Guest.php                     # Guest model & WhatsApp helper links
 │       ├── User.php                      # Admin user model
 │       └── Wish.php                      # Guest wishes & prayers model
@@ -307,10 +357,17 @@ wedding-invitation/
 │       └── music/                        # Background wedding audio files (MP3)
 ├── resources/
 │   └── views/
-│       ├── admin/                        # Admin panel Blade views
+│       ├── admin/
+│       │   ├── auth/password.blade.php   # Admin change password & profile view
+│       │   ├── dashboard.blade.php       # Admin dashboard view
+│       │   ├── events/                   # Multi-client events views
+│       │   ├── guests/                   # Guests management views
+│       │   ├── settings/index.blade.php  # Visual Studio Builder view
+│       │   └── wishes/                   # Wishes moderation views
 │       ├── auth/login.blade.php          # Admin login Blade view
 │       ├── generator/index.blade.php     # Guest link generator Blade view
 │       ├── layouts/admin.blade.php       # Admin master layout
+│       ├── expired.blade.php             # Aesthetic expired invitation notice view
 │       └── welcome.blade.php             # Main aesthetic wedding invitation view
 ├── routes/
 │   └── web.php                           # Application web routes
@@ -338,13 +395,16 @@ memory_limit = 256M
 ```
 After saving `php.ini`, restart your web server (Laragon / Apache / Nginx / PHP service).
 
-### 3. Resetting Database to Factory Defaults
+### 3. Background Music Autoplay on Mobile Browsers
+Mobile browsers strictly enforce autoplay policies. Background music (both YouTube and MP3) is designed to trigger seamlessly upon the guest's interaction with the **"💌 Buka Undangan"** button on the cover.
+
+### 4. Resetting Database to Factory Defaults
 To wipe all tables and re-populate with fresh initial sample data:
 ```bash
 php artisan migrate:fresh --seed
 ```
 
-### 4. Clearing Application Configuration & Cache
+### 5. Clearing Application Configuration & Cache
 If changes to `.env` or routes are not reflecting immediately:
 ```bash
 php artisan optimize:clear

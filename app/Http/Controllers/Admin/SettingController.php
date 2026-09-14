@@ -54,12 +54,20 @@ class SettingController extends Controller
             }
         } catch (\Throwable $e) {}
 
-        // 3. Update PostgreSQL schema columns to TEXT
+        // 3. Update PostgreSQL schema columns to TEXT & Auto-delete columns
         try {
             DB::statement("ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS background_type VARCHAR(20) NOT NULL DEFAULT 'preset'");
             DB::statement("ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS custom_bg_url TEXT NULL");
             DB::statement("ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS custom_bg_style VARCHAR(20) NOT NULL DEFAULT 'repeat'");
             DB::statement("ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS custom_bg_opacity INTEGER NOT NULL DEFAULT 15");
+            DB::statement("ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS bank_accounts JSON NULL");
+            DB::statement("ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS gift_recipient_name VARCHAR(255) NULL");
+            DB::statement("ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS gift_recipient_phone VARCHAR(50) NULL");
+            DB::statement("ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS gift_recipient_address TEXT NULL");
+            DB::statement("ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS gift_notes TEXT NULL");
+            DB::statement("ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS auto_delete_mode VARCHAR(20) NOT NULL DEFAULT 'deactivate'");
+            DB::statement("ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS active_period_months INTEGER NOT NULL DEFAULT 3");
+            DB::statement("ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS expires_at DATE NULL");
             DB::statement("ALTER TABLE event_settings ALTER COLUMN cover_photo_url TYPE TEXT");
             DB::statement("ALTER TABLE event_settings ALTER COLUMN custom_bg_url TYPE TEXT");
             
@@ -74,6 +82,26 @@ class SettingController extends Controller
                         $table->text('custom_bg_url')->nullable();
                         $table->string('custom_bg_style', 20)->default('repeat')->nullable();
                         $table->integer('custom_bg_opacity')->default(15)->nullable();
+                    });
+                }
+                if (!Schema::hasColumn('event_settings', 'bank_accounts')) {
+                    Schema::table('event_settings', function (Blueprint $table) {
+                        $table->json('bank_accounts')->nullable();
+                    });
+                }
+                if (!Schema::hasColumn('event_settings', 'gift_recipient_name')) {
+                    Schema::table('event_settings', function (Blueprint $table) {
+                        $table->string('gift_recipient_name')->nullable();
+                        $table->string('gift_recipient_phone')->nullable();
+                        $table->text('gift_recipient_address')->nullable();
+                        $table->text('gift_notes')->nullable();
+                    });
+                }
+                if (!Schema::hasColumn('event_settings', 'auto_delete_mode')) {
+                    Schema::table('event_settings', function (Blueprint $table) {
+                        $table->string('auto_delete_mode', 20)->default('deactivate')->nullable();
+                        $table->integer('active_period_months')->default(3)->nullable();
+                        $table->date('expires_at')->nullable();
                     });
                 }
             } catch (\Throwable $ex) {}
@@ -143,9 +171,23 @@ class SettingController extends Controller
             'maps_url' => 'nullable|string|max:500',
             
             // Amplop
-            'bank_name' => 'required|string|max:100',
-            'bank_account' => 'required|string|max:100',
-            'bank_holder' => 'required|string|max:255',
+            'bank_name' => 'nullable|string|max:100',
+            'bank_account' => 'nullable|string|max:100',
+            'bank_holder' => 'nullable|string|max:255',
+            'bank_accounts' => 'nullable|array',
+            'bank_accounts_json' => 'nullable|string',
+            
+            // Kado Fisik
+            'gift_recipient_name' => 'nullable|string|max:255',
+            'gift_recipient_phone' => 'nullable|string|max:50',
+            'gift_recipient_address' => 'nullable|string|max:1000',
+            'gift_notes' => 'nullable|string|max:500',
+            
+            // Masa Aktif & Auto-Delete
+            'auto_delete_mode' => 'required|in:deactivate,delete,disabled',
+            'active_period_months' => 'required|integer|min:1|max:36',
+            'expires_at' => 'nullable|date',
+            'is_active' => 'nullable|boolean',
             
             // Tema, Efek & Musik
             'theme' => 'required|in:gold,rose,sage,midnight,emerald,ruby-velvet,sapphire-starlight,cherry-blossom,lavender,peach-sunset,sweet-magenta,terracotta,forest-mist,mocha-latte,classic-ivory,ocean-breeze,monochrome-luxe',
@@ -230,6 +272,40 @@ class SettingController extends Controller
             $validated['gallery_photos'] = $currentGallery;
         }
 
+        // Handle Bank Accounts (Multiple / Single)
+        $bankAccounts = [];
+        if ($request->has('bank_accounts') && is_array($request->input('bank_accounts'))) {
+            foreach ($request->input('bank_accounts') as $acc) {
+                if (is_array($acc) && (!empty($acc['bank_name']) || !empty($acc['bank_account']))) {
+                    $bankAccounts[] = [
+                        'bank_name' => trim($acc['bank_name'] ?? 'BCA'),
+                        'bank_account' => trim($acc['bank_account'] ?? ''),
+                        'bank_holder' => trim($acc['bank_holder'] ?? ''),
+                    ];
+                }
+            }
+        } elseif ($request->filled('bank_accounts_json')) {
+            $decoded = json_decode($request->input('bank_accounts_json'), true);
+            if (is_array($decoded)) {
+                $bankAccounts = $decoded;
+            }
+        }
+
+        if (!empty($bankAccounts)) {
+            $validated['bank_accounts'] = $bankAccounts;
+            $validated['bank_name'] = $bankAccounts[0]['bank_name'] ?? ($validated['bank_name'] ?? 'BCA');
+            $validated['bank_account'] = $bankAccounts[0]['bank_account'] ?? ($validated['bank_account'] ?? '');
+            $validated['bank_holder'] = $bankAccounts[0]['bank_holder'] ?? ($validated['bank_holder'] ?? '');
+        } else {
+            $validated['bank_accounts'] = [
+                [
+                    'bank_name' => $validated['bank_name'] ?? 'BCA',
+                    'bank_account' => $validated['bank_account'] ?? '8420194829',
+                    'bank_holder' => $validated['bank_holder'] ?? ($setting->bride_name ?? 'Adinda Larasati'),
+                ]
+            ];
+        }
+
         $validated['slug'] = Str::slug($validated['slug']);
 
         // Normalize URL protocols if missing
@@ -272,5 +348,64 @@ class SettingController extends Controller
         return redirect()->route('admin.settings.index', ['event_id' => $setting->id])
             ->with('success', "Pengaturan & Desain Undangan '{$setting->client_name}' berhasil disimpan!");
     }
+
+    /**
+     * Quick testing actions for Auto-Delete & Expiry.
+     */
+    public function quickExpiryAction(Request $request)
+    {
+        $this->ensureCustomBgColumnsExist();
+        $validated = $request->validate([
+            'event_id' => 'required|exists:event_settings,id',
+            'action' => 'required|in:set_expired,reset_3_months,run_cleanup,toggle_status',
+        ]);
+
+        $setting = EventSetting::findOrFail($validated['event_id']);
+        $action = $validated['action'];
+        $message = '';
+
+        if ($action === 'set_expired') {
+            // Set kedaluwarsa ke kemarin agar langsung expired
+            $setting->update([
+                'expires_at' => now()->subDay()->toDateString(),
+                'is_active' => true,
+            ]);
+            $message = "Berhasil! Masa aktif '{$setting->client_name}' di-set KEDALUWARSA (kemarin). Sekarang Anda bisa coba buka link undangan untuk melihat halaman expired.";
+        } elseif ($action === 'reset_3_months') {
+            // Reset masa aktif ke +3 bulan dari tanggal pernikahan
+            $baseDate = !empty($setting->wedding_date) ? \Carbon\Carbon::parse($setting->wedding_date) : now();
+            $months = (int)($setting->active_period_months ?: 3);
+            $newExpiry = $baseDate->copy()->addMonths($months)->toDateString();
+            
+            $setting->update([
+                'expires_at' => $newExpiry,
+                'is_active' => true,
+            ]);
+            $message = "Berhasil! Masa aktif '{$setting->client_name}' di-reset hingga {$newExpiry} (+{$months} bulan) dan status kembali Aktif.";
+        } elseif ($action === 'toggle_status') {
+            $newStatus = !$setting->is_active;
+            $setting->update(['is_active' => $newStatus]);
+            $statusLabel = $newStatus ? 'AKTIF' : 'NONAKTIF';
+            $message = "Status undangan '{$setting->client_name}' berhasil diubah menjadi {$statusLabel}.";
+        } elseif ($action === 'run_cleanup') {
+            $result = EventSetting::checkAndPurgeExpiredEvents();
+            $message = "Pembersihan selesai! Dihapus: {$result['purged']} acara, Dinonaktifkan: {$result['deactivated']} acara.";
+        }
+
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => $message,
+                'expires_at' => $setting->expires_at ? $setting->expires_at->format('Y-m-d') : null,
+                'is_active' => $setting->is_active,
+                'is_expired' => $setting->isExpired(),
+                'days_remaining' => $setting->days_remaining,
+            ]);
+        }
+
+        return redirect()->route('admin.settings.index', ['event_id' => $setting->id])
+            ->with('success', $message);
+    }
 }
+
 

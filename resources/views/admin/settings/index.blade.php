@@ -120,6 +120,9 @@
         <button type="button" class="tab-btn" onclick="switchSettingTab('tema')" id="btn-tab-tema">
             🎨 Tema, Efek & Musik
         </button>
+        <button type="button" class="tab-btn" onclick="switchSettingTab('masa-aktif')" id="btn-tab-masa-aktif">
+            ⏳ Masa Aktif &amp; Auto-Delete
+        </button>
     </div>
 
     <!-- TAB 1: MEMPELAI & FOTO FULL COVER -->
@@ -441,25 +444,57 @@
             </div>
         </div>
 
-        <!-- Rekening Amplop Digital -->
+        <!-- Rekening Amplop Digital (Multi-Account Support) -->
         <div class="panel">
-            <div class="panel-header">
-                <h3 class="panel-title">💳 Tanda Kasih / Rekening Amplop Digital</h3>
+            <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+                <div>
+                    <h3 class="panel-title" style="margin: 0;">💳 Tanda Kasih / Rekening Amplop Digital</h3>
+                    <small style="color: #64748b;">Tambahkan 1, 2, 3, atau lebih rekening bank / e-wallet. Setiap data otomatis menjadi kartu terpisah pada undangan tamu.</small>
+                </div>
+                <button type="button" onclick="addAdminBankAccount()" class="btn btn-primary btn-sm" style="display: flex; align-items: center; gap: 0.35rem; font-weight: 600;">
+                    <span>➕</span> Tambah Rekening / E-Wallet
+                </button>
             </div>
             <div class="panel-body">
-                <div class="form-row">
+                <div id="admin-bank-accounts-container" style="display: flex; flex-direction: column; gap: 1rem;">
+                    <!-- Di-render oleh JavaScript dinamis -->
+                </div>
+                <input type="hidden" name="bank_accounts_json" id="inp-bank-accounts-json" value="">
+            </div>
+        </div>
+
+        <!-- Kirim Kado Fisik / Alamat Pengiriman Mempelai -->
+        <div class="panel">
+            <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+                <div>
+                    <h3 class="panel-title" style="margin: 0;">🎁 Alamat Pengiriman Kado Fisik (Physical Gift)</h3>
+                    <small style="color: #64748b;">Informasi alamat bagi tamu yang ingin mengirimkan kado/bingkisan fisik via kurir atau ekspedisi.</small>
+                </div>
+                <span style="font-size: 0.75rem; background: #fef3c7; color: #b45309; padding: 0.2rem 0.55rem; border-radius: 6px; font-weight: 600;">
+                    Opsional
+                </span>
+            </div>
+            <div class="panel-body">
+                <p style="font-size: 0.8rem; color: #64748b; margin-top: 0; margin-bottom: 1rem; background: #fffbeb; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #fde68a;">
+                    💡 <strong>Tips:</strong> Jika bagian ini diisi, kartu <strong>🎁 Kirim Kado Fisik</strong> otomatis muncul di undangan tamu lengkap dengan tombol <em>Salin Alamat</em> dan <em>Konfirmasi via WhatsApp</em>. Jika dikosongkan, kartu kado fisik tidak akan ditampilkan.
+                </p>
+                <div class="form-row" style="margin-bottom: 1rem;">
                     <div class="form-group">
-                        <label class="form-label">Nama Bank / E-Wallet</label>
-                        <input type="text" name="bank_name" class="form-control" value="{{ old('bank_name', $setting->bank_name) }}" placeholder="Contoh: BCA" required>
+                        <label class="form-label">Nama Penerima Kado</label>
+                        <input type="text" name="gift_recipient_name" class="form-control" value="{{ old('gift_recipient_name', $setting->gift_recipient_name ?? ($setting->bride_nickname . ' / ' . $setting->groom_nickname)) }}" placeholder="Contoh: Adinda Larasati / Rizky Pratama">
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Nomor Rekening</label>
-                        <input type="text" name="bank_account" class="form-control" value="{{ old('bank_account', $setting->bank_account) }}" placeholder="Contoh: 8420194829" required>
+                        <label class="form-label">No. Telepon / WhatsApp Penerima (Untuk Kurir)</label>
+                        <input type="text" name="gift_recipient_phone" class="form-control font-mono" value="{{ old('gift_recipient_phone', $setting->gift_recipient_phone) }}" placeholder="Contoh: 081234567890">
                     </div>
-                    <div class="form-group">
-                        <label class="form-label">Atas Nama Pemilik</label>
-                        <input type="text" name="bank_holder" class="form-control" value="{{ old('bank_holder', $setting->bank_holder) }}" placeholder="Contoh: Adinda Larasati" required>
-                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label class="form-label">Alamat Lengkap Pengiriman Kado</label>
+                    <textarea name="gift_recipient_address" class="form-control" rows="3" placeholder="Contoh: Jl. Mawar No. 12, RT 02/RW 05, Kel. Sukajadi, Kec. Sukajadi, Kota Bandung, Jawa Barat 40162">{{ old('gift_recipient_address', $setting->gift_recipient_address) }}</textarea>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label">Catatan Tambahan / Patokan Rumah (Opsional)</label>
+                    <input type="text" name="gift_notes" class="form-control" value="{{ old('gift_notes', $setting->gift_notes) }}" placeholder="Contoh: Rumah pagar hitam samping Masjid Al-Ikhlas (Titip ke satpam/pos)">
                 </div>
             </div>
         </div>
@@ -1002,27 +1037,352 @@
             </div>
         </div>
 
-        <!-- Musik Latar & Auto Loop -->
+        <!-- Musik Latar & Auto Loop (Support YouTube & MP3) -->
         <div class="panel">
             <div class="panel-header">
-                <h3 class="panel-title">🎶 Alunan Musik Latar (Background Audio)</h3>
+                <div>
+                    <h3 class="panel-title">🎶 Alunan Musik Latar (YouTube &amp; MP3 Background Audio)</h3>
+                    <small style="color: #64748b;">Mendukung link video <strong>YouTube</strong>, link file audio, atau unggah file MP3 sendiri</small>
+                </div>
+                <div>
+                    <span style="background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 0.25rem 0.65rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;">
+                        <span>▶️</span> YouTube Support
+                    </span>
+                </div>
             </div>
             <div class="panel-body">
-                <p style="color: #64748b; font-size: 0.85rem; margin-bottom: 1.25rem;">
-                    Unggah lagu pilihan Anda (MP3 / WAV / M4A) atau cantumkan URL audio langsung. Musik akan otomatis berulang (*auto-replay loop*) saat tamu membuka surat undangan.
-                </p>
-
-                <div class="form-group">
-                    <label class="form-label">Unggah File Audio / Lagu</label>
-                    <input type="file" name="music_file" accept="audio/*" class="form-control">
+                <div style="background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.5rem;">
+                    <strong style="color: #3730a3; font-size: 0.875rem; display: flex; align-items: center; gap: 6px; margin-bottom: 0.35rem;">
+                        <span>💡</span> Cara Kerja Musik YouTube di Undangan Digital:
+                    </strong>
+                    <p style="color: #4338ca; font-size: 0.8rem; margin: 0; line-height: 1.5;">
+                        Browser memblokir musik otomatis sebelum pengguna berinteraksi. Sistem kami menyinkronkan musik YouTube agar <strong>otomatis langsung berputar saat tamu menekan tombol "💌 Buka Undangan"</strong>. Tombol piringan hitam di pojok kanan atas juga tetap bisa digunakan tamu untuk menjeda (Pause) atau memutar kembali musik kapan saja.
+                    </p>
                 </div>
 
-                <div class="form-group">
-                    <label class="form-label">Atau URL File Audio</label>
-                    <input type="url" name="music_url" class="form-control" value="{{ old('music_url', $setting->music_url) }}" placeholder="https://example.com/audio/song.mp3">
+                <!-- Input Link YouTube / URL Audio -->
+                <div class="form-group" style="margin-bottom: 1.25rem;">
+                    <label class="form-label" style="font-weight: 700; display: flex; justify-content: space-between; align-items: center;">
+                        <span>🔴 Link YouTube / URL File Audio (MP3):</span>
+                        <span id="yt-detected-badge" style="display: none; font-size: 0.75rem; color: #059669; font-weight: 600; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 0.15rem 0.5rem; border-radius: 4px;">
+                            ✓ Video YouTube Terdeteksi
+                        </span>
+                    </label>
+                    <div style="position: relative;">
+                        <input type="text" name="music_url" id="inp-music-url" class="form-control" value="{{ old('music_url', $setting->music_url) }}" placeholder="Contoh: https://www.youtube.com/watch?v=kYV3Fw_8Q5U atau https://youtu.be/..." oninput="handleMusicUrlInput(this.value)">
+                    </div>
+                    <small style="color: #64748b; font-size: 0.75rem; display: block; margin-top: 0.35rem;">
+                        Mendukung semua format link YouTube: <code>https://www.youtube.com/watch?v=...</code>, <code>https://youtu.be/...</code>, YouTube Shorts, atau ID video 11 karakter.
+                    </small>
+
+                    <!-- YouTube Live Mini Preview Box -->
+                    <div id="yt-preview-card" style="display: none; margin-top: 0.85rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.85rem; display: none; align-items: center; gap: 1rem;">
+                        <img id="yt-preview-thumb" src="" alt="Thumbnail YouTube" style="width: 80px; height: 50px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1;">
+                        <div style="flex: 1; min-width: 0;">
+                            <div style="font-size: 0.8rem; font-weight: 700; color: #1e293b;" id="yt-preview-id-text">YouTube Video ID: -</div>
+                            <small style="color: #64748b; font-size: 0.725rem;">Musik akan diputar di latar belakang saat tamu membuka surat undangan.</small>
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="clearMusicUrl()" style="font-size: 0.725rem; color: #ef4444;">
+                            🗑️ Hapus
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pilihan Cepat Preset Musik Pernikahan Populer -->
+                <div style="margin-bottom: 1.5rem; border-top: 1px solid #f1f5f9; padding-top: 1.25rem;">
+                    <label class="form-label" style="font-size: 0.825rem; color: #475569; font-weight: 600; margin-bottom: 0.5rem;">
+                        ✨ Pilihan Cepat Lagu Pernikahan Populer (1-Klik):
+                    </label>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.6rem;">
+                        <button type="button" class="btn btn-secondary btn-sm" style="text-align: left; justify-content: flex-start; padding: 0.5rem 0.75rem; font-size: 0.75rem;" onclick="setMusicPreset('https://www.youtube.com/watch?v=kYV3Fw_8Q5U', 'Janji Suci - Kahitna (Piano & Acoustic)')">
+                            🎹 <strong>Janji Suci - Kahitna</strong> <span style="color: #64748b; margin-left: 4px;">(Piano Instrumental)</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" style="text-align: left; justify-content: flex-start; padding: 0.5rem 0.75rem; font-size: 0.75rem;" onclick="setMusicPreset('https://www.youtube.com/watch?v=QgaTQ5-XfMM', 'A Thousand Years - Cello & Piano')">
+                            🎻 <strong>A Thousand Years</strong> <span style="color: #64748b; margin-left: 4px;">(Cello &amp; Piano Cover)</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" style="text-align: left; justify-content: flex-start; padding: 0.5rem 0.75rem; font-size: 0.75rem;" onclick="setMusicPreset('https://www.youtube.com/watch?v=7maJOI3QMu0', 'River Flows In You - Yiruma')">
+                            🎼 <strong>River Flows In You</strong> <span style="color: #64748b; margin-left: 4px;">(Yiruma Romantic)</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" style="text-align: left; justify-content: flex-start; padding: 0.5rem 0.75rem; font-size: 0.75rem;" onclick="setMusicPreset('https://www.youtube.com/watch?v=Ptk_1Dc2iPY', 'Canon in D - Pachelbel')">
+                            👰 <strong>Canon in D</strong> <span style="color: #64748b; margin-left: 4px;">(Classic Royal Wedding)</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" style="text-align: left; justify-content: flex-start; padding: 0.5rem 0.75rem; font-size: 0.75rem;" onclick="setMusicPreset('https://www.youtube.com/watch?v=k1tP_5H_fJ4', 'Akad - Payung Teduh (Jazz Acoustic)')">
+                            🎷 <strong>Akad - Payung Teduh</strong> <span style="color: #64748b; margin-left: 4px;">(Jazz Acoustic Cover)</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" style="text-align: left; justify-content: flex-start; padding: 0.5rem 0.75rem; font-size: 0.75rem;" onclick="setMusicPreset('https://www.youtube.com/watch?v=y83x7MgzWOA', 'Perfect - Ed Sheeran (Violin Cover)')">
+                            🌿 <strong>Perfect - Ed Sheeran</strong> <span style="color: #64748b; margin-left: 4px;">(Violin &amp; Piano Cover)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Unggah File Audio Sendiri (MP3) -->
+                <div style="border-top: 1px solid #f1f5f9; padding-top: 1.25rem;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label" style="display: flex; align-items: center; gap: 6px;">
+                            <span>📤</span> Atau Unggah File Audio Sendiri (MP3 / WAV / M4A):
+                        </label>
+                        <input type="file" name="music_file" accept="audio/*" class="form-control" onchange="previewAudioUpload(event)">
+                        <span class="form-text">File yang diunggah akan otomatis disimpan ke server dan menggantikan link audio sebelumnya.</span>
+                    </div>
                 </div>
             </div>
         </div>
+    </div>
+
+    <!-- TAB 6: MASA AKTIF & AUTO-DELETE -->
+    <div id="tab-sec-masa-aktif" class="setting-tab-content" style="display: none;">
+        
+        <!-- Status Overview Card -->
+        <div class="panel" style="margin-bottom: 1.5rem; border-left: 5px solid {{ $setting->isExpired() ? '#ef4444' : (!$setting->is_active ? '#f59e0b' : '#10b981') }};">
+            <div class="panel-header">
+                <div>
+                    <h3 class="panel-title">⏳ Status Masa Aktif Undangan Klien</h3>
+                    <small style="color: #64748b;">Pantau status live tayang dan sisa waktu aktif undangan digital ini</small>
+                </div>
+                <div>
+                    @if($setting->isExpired())
+                        <span style="background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 0.35rem 0.85rem; border-radius: 9999px; font-weight: 700; font-size: 0.825rem; display: inline-flex; align-items: center; gap: 6px;">
+                            <span style="width: 8px; height: 8px; border-radius: 50%; background: #dc2626;"></span>
+                            ⛔ KEDALUWARSA (EXPIRED)
+                        </span>
+                    @elseif(!$setting->is_active)
+                        <span style="background: #fffbeb; color: #d97706; border: 1px solid #fde68a; padding: 0.35rem 0.85rem; border-radius: 9999px; font-weight: 700; font-size: 0.825rem; display: inline-flex; align-items: center; gap: 6px;">
+                            <span style="width: 8px; height: 8px; border-radius: 50%; background: #d97706;"></span>
+                            ⏸️ NONAKTIF (OFFLINE)
+                        </span>
+                    @else
+                        <span style="background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; padding: 0.35rem 0.85rem; border-radius: 9999px; font-weight: 700; font-size: 0.825rem; display: inline-flex; align-items: center; gap: 6px;">
+                            <span style="width: 8px; height: 8px; border-radius: 50%; background: #059669;"></span>
+                            ✅ AKTIF (ONLINE) — {{ $setting->days_remaining }} Hari Lagi
+                        </span>
+                    @endif
+                </div>
+            </div>
+            <div class="panel-body">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; background: #f8fafc; border-radius: 12px; padding: 1.25rem; border: 1px solid #e2e8f0;">
+                    <div>
+                        <span style="font-size: 0.75rem; color: #64748b; text-transform: uppercase; font-weight: 600;">Tanggal Acara Pernikahan:</span>
+                        <div style="font-size: 1rem; font-weight: 700; color: #1e293b; margin-top: 0.2rem;">
+                            📅 {{ \Carbon\Carbon::parse($setting->wedding_date)->translatedFormat('d F Y') }}
+                        </div>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.75rem; color: #64748b; text-transform: uppercase; font-weight: 600;">Batas Masa Tayang (Expiry Date):</span>
+                        <div style="font-size: 1rem; font-weight: 700; color: {{ $setting->isExpired() ? '#dc2626' : '#1e293b' }}; margin-top: 0.2rem;" id="display-expiry-date">
+                            ⏰ {{ $setting->expires_at ? \Carbon\Carbon::parse($setting->expires_at)->translatedFormat('d F Y') : 'Tidak dibatasi' }}
+                        </div>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.75rem; color: #64748b; text-transform: uppercase; font-weight: 600;">Mode Tindakan Kadaluwarsa:</span>
+                        <div style="font-size: 1rem; font-weight: 700; color: #4f46e5; margin-top: 0.2rem;">
+                            @if(($setting->auto_delete_mode ?? 'deactivate') === 'delete')
+                                🗑️ Hapus Permanen (Auto-Delete)
+                            @elseif(($setting->auto_delete_mode ?? 'deactivate') === 'deactivate')
+                                🔒 Tutup Undangan (Halaman Expired)
+                            @else
+                                ♾️ Aktif Selamanya
+                            @endif
+                        </div>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.75rem; color: #64748b; text-transform: uppercase; font-weight: 600;">Akses Link Publik:</span>
+                        <div style="margin-top: 0.2rem;">
+                            <a href="{{ url('/' . $setting->slug) }}" target="_blank" style="font-size: 0.85rem; color: #4f46e5; font-weight: 600; text-decoration: underline; word-break: break-all;">
+                                /{{ $setting->slug }} ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Konfigurasi Masa Aktif & Auto-Delete -->
+        <div class="panel" style="margin-bottom: 1.5rem;">
+            <div class="panel-header">
+                <div>
+                    <h3 class="panel-title">⚙️ Konfigurasi Kebijakan Masa Aktif & Auto-Delete</h3>
+                    <small style="color: #64748b;">Tentukan apa yang terjadi setelah masa aktif undangan berakhir (tersimpan permanen di database)</small>
+                </div>
+            </div>
+            <div class="panel-body">
+                <!-- Mode Pilihan Tindakan -->
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label class="form-label" style="font-weight: 700; font-size: 0.95rem; margin-bottom: 0.75rem;">
+                        Pilih Tindakan Saat Masa Aktif Berakhir: <span style="color:red;">*</span>
+                    </label>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+                        <!-- Opsi 1: Nonaktifkan / Tampilkan Halaman Expired -->
+                        <label style="border: 2px solid {{ ($setting->auto_delete_mode ?? 'deactivate') === 'deactivate' ? '#4f46e5' : '#e2e8f0' }}; border-radius: 12px; padding: 1.1rem; cursor: pointer; background: {{ ($setting->auto_delete_mode ?? 'deactivate') === 'deactivate' ? '#f5f3ff' : '#fff' }}; transition: all 0.2s;" id="label-mode-deactivate">
+                            <div style="display: flex; align-items: start; gap: 0.75rem;">
+                                <input type="radio" name="auto_delete_mode" value="deactivate" {{ ($setting->auto_delete_mode ?? 'deactivate') === 'deactivate' ? 'checked' : '' }} onchange="updateModeSelection('deactivate')" style="margin-top: 3px;">
+                                <div>
+                                    <div style="font-weight: 700; color: #1e293b; font-size: 0.95rem;">
+                                        🔒 Nonaktifkan Undangan (Direkomendasikan)
+                                    </div>
+                                    <p style="font-size: 0.8rem; color: #64748b; margin: 0.35rem 0 0 0; line-height: 1.4;">
+                                        Link undangan tamu akan menampilkan <strong>halaman pesan kedaluwarsa yang elegan</strong>. Data ucapan dan tamu tetap tersimpan aman di database admin sebagai arsip.
+                                    </p>
+                                </div>
+                            </div>
+                        </label>
+
+                        <!-- Opsi 2: Auto-Delete Permanen -->
+                        <label style="border: 2px solid {{ ($setting->auto_delete_mode ?? 'deactivate') === 'delete' ? '#ef4444' : '#e2e8f0' }}; border-radius: 12px; padding: 1.1rem; cursor: pointer; background: {{ ($setting->auto_delete_mode ?? 'deactivate') === 'delete' ? '#fef2f2' : '#fff' }}; transition: all 0.2s;" id="label-mode-delete">
+                            <div style="display: flex; align-items: start; gap: 0.75rem;">
+                                <input type="radio" name="auto_delete_mode" value="delete" {{ ($setting->auto_delete_mode ?? 'deactivate') === 'delete' ? 'checked' : '' }} onchange="updateModeSelection('delete')" style="margin-top: 3px;">
+                                <div>
+                                    <div style="font-weight: 700; color: #991b1b; font-size: 0.95rem;">
+                                        🗑️ Hapus Permanen (Auto-Delete Total)
+                                    </div>
+                                    <p style="font-size: 0.8rem; color: #64748b; margin: 0.35rem 0 0 0; line-height: 1.4;">
+                                        Data acara klien, daftar tamu, ucapan, dan galeri akan <strong>dihapus permanen</strong> dari database secara otomatis ketika link diakses atau jadwal pembersihan dijalankan.
+                                    </p>
+                                </div>
+                            </div>
+                        </label>
+
+                        <!-- Opsi 3: Tanpa Kedaluwarsa -->
+                        <label style="border: 2px solid {{ ($setting->auto_delete_mode ?? 'deactivate') === 'disabled' ? '#059669' : '#e2e8f0' }}; border-radius: 12px; padding: 1.1rem; cursor: pointer; background: {{ ($setting->auto_delete_mode ?? 'deactivate') === 'disabled' ? '#f0fdf4' : '#fff' }}; transition: all 0.2s;" id="label-mode-disabled">
+                            <div style="display: flex; align-items: start; gap: 0.75rem;">
+                                <input type="radio" name="auto_delete_mode" value="disabled" {{ ($setting->auto_delete_mode ?? 'deactivate') === 'disabled' ? 'checked' : '' }} onchange="updateModeSelection('disabled')" style="margin-top: 3px;">
+                                <div>
+                                    <div style="font-weight: 700; color: #065f46; font-size: 0.95rem;">
+                                        ♾️ Aktif Selamanya (Tanpa Batas Waktu)
+                                    </div>
+                                    <p style="font-size: 0.8rem; color: #64748b; margin: 0.35rem 0 0 0; line-height: 1.4;">
+                                        Undangan tidak akan pernah kedaluwarsa dan akan tetap bisa dibuka kapan saja selamanya.
+                                    </p>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Durasi & Tanggal Expiry -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; border-top: 1px solid #f1f5f9; padding-top: 1.25rem;">
+                    <div class="form-group">
+                        <label class="form-label" style="font-weight: 600;">
+                            Durasi Masa Aktif (Bulan setelah Acara): <span style="color:red;">*</span>
+                        </label>
+                        <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem; flex-wrap: wrap;">
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="setPresetDuration(1)" style="font-size: 0.75rem;">1 Bulan</button>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="setPresetDuration(3)" style="font-size: 0.75rem; background: #e0e7ff; color: #4338ca; border-color: #c7d2fe; font-weight: 700;">3 Bulan (Standar)</button>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="setPresetDuration(6)" style="font-size: 0.75rem;">6 Bulan</button>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="setPresetDuration(12)" style="font-size: 0.75rem;">12 Bulan (1 Thn)</button>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="number" name="active_period_months" id="inp-active-months" class="form-control" style="width: 120px;" min="1" max="36" value="{{ old('active_period_months', $setting->active_period_months ?? 3) }}" required oninput="recalcExpiryFromMonths(this.value)">
+                            <span style="font-size: 0.875rem; color: #475569; font-weight: 500;">Bulan dari tanggal pernikahan</span>
+                        </div>
+                        <small style="color: #64748b; font-size: 0.75rem;">Contoh: Jika acara tanggal 20 Nov 2026 dan diatur 3 bulan, kedaluwarsa jatuh pada 20 Feb 2027.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" style="font-weight: 600;">
+                            Tanggal Kedaluwarsa Pasti (Expires At):
+                        </label>
+                        <input type="date" name="expires_at" id="inp-expires-at" class="form-control" value="{{ old('expires_at', $setting->expires_at ? $setting->expires_at->format('Y-m-d') : '') }}">
+                        <small style="color: #64748b; font-size: 0.75rem;">Bisa Anda ubah bebas secara manual untuk menyesuaikan tanggal penutupan tertentu.</small>
+                    </div>
+                </div>
+
+                <!-- Status Publikasi Manual -->
+                <div style="border-top: 1px solid #f1f5f9; padding-top: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                    <div>
+                        <strong style="color: #1e293b; font-size: 0.9rem; display: block;">Status Tayang Undangan (Publish Status)</strong>
+                        <small style="color: #64748b;">Jika dinonaktifkan secara manual, link undangan akan langsung tertutup meskipun belum melewati tanggal kedaluwarsa.</small>
+                    </div>
+                    <div>
+                        <select name="is_active" class="form-control" style="width: 180px; font-weight: 600;">
+                            <option value="1" {{ old('is_active', $setting->is_active ? '1' : '0') == '1' ? 'selected' : '' }}>🟢 Online (Aktif)</option>
+                            <option value="0" {{ old('is_active', $setting->is_active ? '1' : '0') == '0' ? 'selected' : '' }}>🔴 Offline (Tutup)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🧪 PANEL TESTING INSTAN (LIVE TEST LAB) -->
+        <div class="panel" style="background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); color: #fff; border: 1px solid #3730a3; border-radius: 16px; margin-bottom: 1.5rem; box-shadow: 0 10px 25px -5px rgba(30, 27, 75, 0.4);">
+            <div class="panel-header" style="border-bottom: 1px solid rgba(255,255,255,0.1); background: transparent;">
+                <div style="display: flex; align-items: center; gap: 0.65rem;">
+                    <span style="font-size: 1.4rem;">🧪</span>
+                    <div>
+                        <h3 class="panel-title" style="color: #f8fafc; font-size: 1.05rem;">Pengujian Instan (Live Testing Mode)</h3>
+                        <small style="color: #94a3b8;">Uji coba langsung fitur Auto-Delete dan Halaman Kedaluwarsa tanpa harus menunggu 3 bulan</small>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-body" style="padding: 1.5rem;">
+                <div id="quick-action-alert" style="display: none; padding: 0.85rem 1rem; border-radius: 8px; margin-bottom: 1.25rem; font-size: 0.875rem;"></div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem;">
+                    
+                    <!-- Tombol Test 1: Set Kedaluwarsa ke Kemarin -->
+                    <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                <span style="background: #ef4444; color: #fff; width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold;">1</span>
+                                <strong style="color: #fca5a5; font-size: 0.95rem;">Uji Coba Langsung Expired</strong>
+                            </div>
+                            <p style="font-size: 0.8rem; color: #cbd5e1; line-height: 1.4; margin-bottom: 1rem;">
+                                Mengubah tanggal kedaluwarsa ke <strong>kemarin (1 hari lalu)</strong>. Setelah itu Anda bisa langsung buka link undangan untuk melihat halaman penutupan.
+                            </p>
+                        </div>
+                        <button type="button" onclick="triggerQuickAction('set_expired')" class="btn btn-secondary" style="width: 100%; justify-content: center; background: rgba(239, 68, 68, 0.2); border-color: #ef4444; color: #fca5a5; font-weight: 600;">
+                            <span>⚡</span> Set Expired (Kemarin)
+                        </button>
+                    </div>
+
+                    <!-- Tombol Test 2: Reset Masa Aktif (+3 Bulan) -->
+                    <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                <span style="background: #10b981; color: #fff; width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold;">2</span>
+                                <strong style="color: #6ee7b7; font-size: 0.95rem;">Pulihkan &amp; Reset Aktif</strong>
+                            </div>
+                            <p style="font-size: 0.8rem; color: #cbd5e1; line-height: 1.4; margin-bottom: 1rem;">
+                                Mengembalikan tanggal kedaluwarsa menjadi <strong>3 bulan dari tanggal pernikahan</strong> dan menyalakan kembali status undangan ke Online.
+                            </p>
+                        </div>
+                        <button type="button" onclick="triggerQuickAction('reset_3_months')" class="btn btn-secondary" style="width: 100%; justify-content: center; background: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #6ee7b7; font-weight: 600;">
+                            <span>🔄</span> Reset Masa Aktif (+3 Bulan)
+                        </button>
+                    </div>
+
+                    <!-- Tombol Test 3: Jalankan Auto-Delete Scheduler -->
+                    <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                <span style="background: #6366f1; color: #fff; width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold;">3</span>
+                                <strong style="color: #c7d2fe; font-size: 0.95rem;">Eksekusi Scheduler Cron</strong>
+                            </div>
+                            <p style="font-size: 0.8rem; color: #cbd5e1; line-height: 1.4; margin-bottom: 1rem;">
+                                Menjalankan proses pembersihan seluruh database untuk menghapus / menonaktifkan acara yang telah kedaluwarsa saat ini juga.
+                            </p>
+                        </div>
+                        <button type="button" onclick="triggerQuickAction('run_cleanup')" class="btn btn-secondary" style="width: 100%; justify-content: center; background: rgba(99, 102, 241, 0.25); border-color: #818cf8; color: #c7d2fe; font-weight: 600;">
+                            <span>🧹</span> Jalankan Pembersihan Sekarang
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Petunjuk Scheduler Cron Terminal -->
+                <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(0,0,0,0.25); border-radius: 10px; border: 1px solid rgba(255,255,255,0.08);">
+                    <strong style="font-size: 0.825rem; color: #fbbf24; display: block; margin-bottom: 0.35rem;">💡 Cara Menjalankan Otomatis via Terminal / Cron Server:</strong>
+                    <div style="font-family: monospace; font-size: 0.8rem; background: #090d16; padding: 0.6rem 0.85rem; border-radius: 6px; color: #38bdf8; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                        <code>php artisan events:cleanup</code>
+                        <span style="color: #94a3b8; font-size: 0.7rem;">(Bisa ditambahkan di Cron Job cPanel setiap hari)</span>
+                    </div>
+                    <small style="color: #94a3b8; font-size: 0.75rem;">
+                        Perintah di atas akan memeriksa semua acara klien di database, lalu menghapus atau menonaktifkannya jika sudah lewat dari 3 bulan (atau durasi yang ditentukan).
+                    </small>
+                </div>
+            </div>
+        </div>
+
     </div>
 
     <!-- Floating / Sticky Save Bar -->
@@ -1166,7 +1526,7 @@ document.addEventListener('click', function(e) {
 });
 
 function switchSettingTab(tabName) {
-    const tabs = ['mempelai', 'acara', 'galeri', 'kutipan', 'tema'];
+    const tabs = ['mempelai', 'acara', 'galeri', 'kutipan', 'tema', 'masa-aktif'];
     tabs.forEach(t => {
         const sec = document.getElementById(`tab-sec-${t}`);
         const btn = document.getElementById(`btn-tab-${t}`);
@@ -1474,8 +1834,304 @@ function handleNewGalleryUpload(event) {
     renderAdminGallery();
 }
 
+// Multi-Bank Accounts Management
+let bankAccountsList = @json($setting->bank_accounts_list);
+
+function renderAdminBankAccounts() {
+    const container = document.getElementById('admin-bank-accounts-container');
+    const jsonInput = document.getElementById('inp-bank-accounts-json');
+    if (!container) return;
+
+    container.innerHTML = '';
+
+    if (!bankAccountsList || bankAccountsList.length === 0) {
+        bankAccountsList = [{
+            bank_name: 'BCA',
+            bank_account: '',
+            bank_holder: ''
+        }];
+    }
+
+    if (jsonInput) {
+        jsonInput.value = JSON.stringify(bankAccountsList);
+    }
+
+    const popularBanks = ['BCA', 'Mandiri', 'BRI', 'BNI', 'BSI', 'Bank Jago', 'SeaBank', 'QRIS', 'DANA', 'GoPay', 'ShopeePay', 'OVO'];
+
+    bankAccountsList.forEach((acc, index) => {
+        const card = document.createElement('div');
+        card.className = 'bank-account-item-card';
+        card.style.cssText = "background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.1rem; position: relative; box-shadow: 0 1px 3px rgba(0,0,0,0.03);";
+
+        const chipsHtml = popularBanks.map(b => `
+            <button type="button" onclick="setQuickBankName(${index}, '${b}')" style="font-size: 0.72rem; padding: 0.2rem 0.5rem; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; color: #475569; cursor: pointer; transition: all 0.15s;" onmouseover="this.style.borderColor='#6366f1'; this.style.color='#4f46e5'" onmouseout="this.style.borderColor='#cbd5e1'; this.style.color='#475569'">
+                ${b}
+            </button>
+        `).join('');
+
+        card.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem;">
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="background: #4f46e5; color: #fff; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700;">
+                        ${index + 1}
+                    </span>
+                    <strong style="font-size: 0.9rem; color: #1e293b;">Rekening / E-Wallet #${index + 1}</strong>
+                    ${index === 0 ? '<span style="font-size: 0.7rem; background: #e0e7ff; color: #4338ca; padding: 0.15rem 0.45rem; border-radius: 4px; font-weight: 600;">Utama</span>' : ''}
+                </div>
+                ${bankAccountsList.length > 1 ? `
+                    <button type="button" onclick="removeAdminBankAccount(${index})" class="btn btn-secondary btn-sm" style="color: #ef4444; border-color: #fca5a5; background: #fef2f2; font-size: 0.75rem; padding: 0.25rem 0.6rem;">
+                        🗑️ Hapus
+                    </button>
+                ` : ''}
+            </div>
+
+            <div style="margin-bottom: 0.75rem;">
+                <label style="font-size: 0.72rem; color: #64748b; margin-bottom: 0.35rem; display: block;">Pilihan Cepat Bank / E-Wallet:</label>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
+                    ${chipsHtml}
+                </div>
+            </div>
+
+            <div class="form-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem;">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" style="font-size: 0.78rem;">Nama Bank / E-Wallet <span style="color:#ef4444;">*</span></label>
+                    <input type="text" name="bank_accounts[${index}][bank_name]" id="inp-bank-name-${index}" class="form-control" value="${escapeHtmlAttr(acc.bank_name || '')}" placeholder="Contoh: BCA / Mandiri / QRIS / DANA" oninput="updateBankAccountData(${index}, 'bank_name', this.value)" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" style="font-size: 0.78rem;">Nomor Rekening / No. HP E-Wallet <span style="color:#ef4444;">*</span></label>
+                    <input type="text" name="bank_accounts[${index}][bank_account]" class="form-control font-mono" value="${escapeHtmlAttr(acc.bank_account || '')}" placeholder="Contoh: 8420194829" oninput="updateBankAccountData(${index}, 'bank_account', this.value)" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" style="font-size: 0.78rem;">Atas Nama Pemilik <span style="color:#ef4444;">*</span></label>
+                    <input type="text" name="bank_accounts[${index}][bank_holder]" class="form-control" value="${escapeHtmlAttr(acc.bank_holder || '')}" placeholder="Contoh: Adinda Larasati" oninput="updateBankAccountData(${index}, 'bank_holder', this.value)" required>
+                </div>
+            </div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+function updateBankAccountData(index, field, value) {
+    if (bankAccountsList[index]) {
+        bankAccountsList[index][field] = value;
+        const jsonInput = document.getElementById('inp-bank-accounts-json');
+        if (jsonInput) {
+            jsonInput.value = JSON.stringify(bankAccountsList);
+        }
+    }
+}
+
+function setQuickBankName(index, bankName) {
+    const input = document.getElementById(`inp-bank-name-${index}`);
+    if (input) {
+        input.value = bankName;
+        updateBankAccountData(index, 'bank_name', bankName);
+    }
+}
+
+function addAdminBankAccount() {
+    bankAccountsList.push({
+        bank_name: 'BCA',
+        bank_account: '',
+        bank_holder: ''
+    });
+    renderAdminBankAccounts();
+}
+
+function removeAdminBankAccount(index) {
+    if (bankAccountsList.length <= 1) {
+        alert('Minimal harus memiliki 1 data rekening / e-wallet.');
+        return;
+    }
+    bankAccountsList.splice(index, 1);
+    renderAdminBankAccounts();
+}
+
+function escapeHtmlAttr(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// Auto-Delete & Expiry Helpers
+function updateModeSelection(mode) {
+    const modes = ['deactivate', 'delete', 'disabled'];
+    modes.forEach(m => {
+        const label = document.getElementById(`label-mode-${m}`);
+        if (label) {
+            if (m === mode) {
+                if (m === 'deactivate') {
+                    label.style.borderColor = '#4f46e5';
+                    label.style.background = '#f5f3ff';
+                } else if (m === 'delete') {
+                    label.style.borderColor = '#ef4444';
+                    label.style.background = '#fef2f2';
+                } else {
+                    label.style.borderColor = '#059669';
+                    label.style.background = '#f0fdf4';
+                }
+            } else {
+                label.style.borderColor = '#e2e8f0';
+                label.style.background = '#fff';
+            }
+        }
+    });
+}
+
+function setPresetDuration(months) {
+    const input = document.getElementById('inp-active-months');
+    if (input) {
+        input.value = months;
+        recalcExpiryFromMonths(months);
+    }
+}
+
+function recalcExpiryFromMonths(months) {
+    const weddingDateInput = document.querySelector('input[name="wedding_date"]');
+    const expiryInput = document.getElementById('inp-expires-at');
+    if (!expiryInput) return;
+
+    let base = new Date();
+    if (weddingDateInput && weddingDateInput.value) {
+        base = new Date(weddingDateInput.value);
+    }
+    
+    const m = parseInt(months) || 3;
+    base.setMonth(base.getMonth() + m);
+    
+    const yyyy = base.getFullYear();
+    const mm = String(base.getMonth() + 1).padStart(2, '0');
+    const dd = String(base.getDate()).padStart(2, '0');
+    expiryInput.value = `${yyyy}-${mm}-${dd}`;
+}
+
+async function triggerQuickAction(action) {
+    const eventId = document.querySelector('input[name="event_id"]').value;
+    const alertBox = document.getElementById('quick-action-alert');
+    if (!eventId) return;
+
+    if (alertBox) {
+        alertBox.style.display = 'block';
+        alertBox.style.background = 'rgba(79, 70, 229, 0.2)';
+        alertBox.style.color = '#c7d2fe';
+        alertBox.style.border = '1px solid #6366f1';
+        alertBox.innerHTML = '⏳ Sedang memproses pengujian...';
+    }
+
+    try {
+        const csrfToken = document.querySelector('input[name="_token"]').value;
+        const response = await fetch('{{ route("admin.settings.quick_expiry") }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': csrfToken,
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+                event_id: eventId,
+                action: action
+            })
+        });
+
+        const data = await response.json();
+        if (alertBox) {
+            if (data.success) {
+                alertBox.style.background = 'rgba(16, 185, 129, 0.2)';
+                alertBox.style.color = '#6ee7b7';
+                alertBox.style.border = '1px solid #10b981';
+                alertBox.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+                        <div>
+                            <strong>✓ Berhasil:</strong> ${data.message}
+                        </div>
+                        <a href="{{ url('/' . $setting->slug) }}" target="_blank" class="btn btn-sm btn-primary" style="font-size: 0.75rem; padding: 0.3rem 0.75rem; background: #10b981; border: none; color: #fff;">
+                            👁️ Buka Undangan Klien ↗
+                        </a>
+                    </div>
+                `;
+
+                if (data.expires_at) {
+                    const expInput = document.getElementById('inp-expires-at');
+                    if (expInput) expInput.value = data.expires_at;
+                }
+            } else {
+                alertBox.style.background = 'rgba(239, 68, 68, 0.2)';
+                alertBox.style.color = '#fca5a5';
+                alertBox.style.border = '1px solid #ef4444';
+                alertBox.innerHTML = `⚠️ Gagal: ${data.message || 'Terjadi kesalahan'}`;
+            }
+        }
+    } catch (err) {
+        if (alertBox) {
+            alertBox.style.background = 'rgba(239, 68, 68, 0.2)';
+            alertBox.style.color = '#fca5a5';
+            alertBox.style.border = '1px solid #ef4444';
+            alertBox.innerHTML = `⚠️ Terjadi kendala saat menghubungkan ke server.`;
+        }
+    }
+}
+
+// YouTube Music Helpers in Admin Settings
+function extractYouTubeVideoId(url) {
+    if (!url) return null;
+    url = url.trim();
+    if (/^[a-zA-Z0-9_-]{11}$/.test(url)) return url;
+    const match = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
+    return match ? match[1] : null;
+}
+
+function handleMusicUrlInput(url) {
+    const ytId = extractYouTubeVideoId(url);
+    const badge = document.getElementById('yt-detected-badge');
+    const card = document.getElementById('yt-preview-card');
+    const thumb = document.getElementById('yt-preview-thumb');
+    const idText = document.getElementById('yt-preview-id-text');
+
+    if (ytId) {
+        if (badge) badge.style.display = 'inline-block';
+        if (card) {
+            card.style.display = 'flex';
+            if (thumb) thumb.src = `https://img.youtube.com/vi/${ytId}/mqdefault.jpg`;
+            if (idText) idText.textContent = `YouTube Video ID: ${ytId}`;
+        }
+    } else {
+        if (badge) badge.style.display = 'none';
+        if (card) card.style.display = 'none';
+    }
+}
+
+function setMusicPreset(url, name) {
+    const input = document.getElementById('inp-music-url');
+    if (input) {
+        input.value = url;
+        handleMusicUrlInput(url);
+    }
+}
+
+function clearMusicUrl() {
+    const input = document.getElementById('inp-music-url');
+    if (input) {
+        input.value = '';
+        handleMusicUrlInput('');
+    }
+}
+
+function previewAudioUpload(event) {
+    const file = event.target.files[0];
+    if (file) {
+        const input = document.getElementById('inp-music-url');
+        if (input) {
+            input.value = '';
+            handleMusicUrlInput('');
+        }
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     renderAdminGallery();
+    renderAdminBankAccounts();
+    const currentMusic = document.getElementById('inp-music-url');
+    if (currentMusic && currentMusic.value) {
+        handleMusicUrlInput(currentMusic.value);
+    }
 });
 </script>
 @endsection

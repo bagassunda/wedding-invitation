@@ -56,6 +56,10 @@
                     <span>⚙️</span>
                     <span>Pengaturan Acara</span>
                 </a>
+                <a href="{{ route('admin.password.edit') }}" class="nav-link {{ request()->routeIs('admin.password.*') ? 'active' : '' }}">
+                    <span>🔐</span>
+                    <span>Ganti Password</span>
+                </a>
             </nav>
 
             <div class="sidebar-footer" style="display: flex; flex-direction: column; gap: 0.5rem;">
@@ -90,15 +94,15 @@
                         🗓️ {{ date('d M Y') }}
                     </span>
 
-                    <div style="display: flex; align-items: center; gap: 0.75rem; padding-left: 1rem; border-left: 1px solid #e2e8f0;">
-                        <div style="width: 32px; height: 32px; border-radius: 50%; background: #e0e7ff; color: #4f46e5; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem;">
+                    <a href="{{ route('admin.password.edit') }}" style="display: flex; align-items: center; gap: 0.75rem; padding-left: 1rem; border-left: 1px solid #e2e8f0; text-decoration: none; color: inherit;" title="Klik untuk Pengaturan Profil & Ganti Password">
+                        <div style="width: 32px; height: 32px; border-radius: 50%; background: #e0e7ff; color: #4f46e5; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
                             {{ substr(auth()->user()->name ?? 'A', 0, 1) }}
                         </div>
                         <div style="font-size: 0.85rem; line-height: 1.2;">
                             <strong style="color: #1e293b; display: block;">{{ auth()->user()->name ?? 'Administrator' }}</strong>
                             <span style="color: #64748b; font-size: 0.75rem;">{{ auth()->user()->email ?? 'admin@wedding.com' }}</span>
                         </div>
-                    </div>
+                    </a>
                 </div>
             </header>
 

@@ -40,6 +40,29 @@ class AppServiceProvider extends ServiceProvider
                         'is_active' => true,
                     ]);
                 }
+
+                if (!Schema::hasColumn('event_settings', 'bank_accounts')) {
+                    Schema::table('event_settings', function (Blueprint $table) {
+                        $table->json('bank_accounts')->nullable();
+                    });
+                }
+
+                if (!Schema::hasColumn('event_settings', 'gift_recipient_name')) {
+                    Schema::table('event_settings', function (Blueprint $table) {
+                        $table->string('gift_recipient_name')->nullable();
+                        $table->string('gift_recipient_phone')->nullable();
+                        $table->text('gift_recipient_address')->nullable();
+                        $table->text('gift_notes')->nullable();
+                    });
+                }
+
+                if (!Schema::hasColumn('event_settings', 'auto_delete_mode')) {
+                    Schema::table('event_settings', function (Blueprint $table) {
+                        $table->string('auto_delete_mode', 20)->default('deactivate')->nullable();
+                        $table->integer('active_period_months')->default(3)->nullable();
+                        $table->date('expires_at')->nullable();
+                    });
+                }
             }
 
             if (Schema::hasTable('guests') && !Schema::hasColumn('guests', 'event_id')) {

@@ -358,7 +358,6 @@ Jika Anda merasa proyek ini bermanfaat, membantu kebutuhan Anda, atau ingin mend
 [![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com)
 
 * **PayPal Email**: `bgsprg@gmail.com`
-* **Direct Link**: [paypal.me/bgsprg](https://www.paypal.com)
 
 Terima kasih banyak atas setiap dukungan, apresiasi, dan kebaikan Anda! Semoga berkah dan bermanfaat selalu. 🙏✨
 

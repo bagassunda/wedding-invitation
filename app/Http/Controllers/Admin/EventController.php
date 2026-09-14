@@ -1,0 +1,148 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\EventSetting;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
+class EventController extends Controller
+{
+    /**
+     * Display a listing of wedding client events.
+     */
+    public function index()
+    {
+        $events = EventSetting::withCount(['guests', 'wishes'])->latest()->paginate(10);
+        return view('admin.events.index', compact('events'));
+    }
+
+    /**
+     * Show the form for creating a new client event.
+     */
+    public function create()
+    {
+        return view('admin.events.create');
+    }
+
+    /**
+     * Store a newly created client event in storage.
+     */
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'client_name' => 'required|string|max:255',
+            'slug' => 'required|string|max:100|unique:event_settings,slug',
+            'groom_name' => 'required|string|max:255',
+            'groom_nickname' => 'required|string|max:100',
+            'groom_parents' => 'nullable|string|max:255',
+            'bride_name' => 'required|string|max:255',
+            'bride_nickname' => 'required|string|max:100',
+            'bride_parents' => 'nullable|string|max:255',
+            'wedding_date' => 'required|date',
+            'reception_location' => 'nullable|string|max:255',
+            'bank_name' => 'nullable|string|max:100',
+            'bank_account' => 'nullable|string|max:100',
+            'bank_holder' => 'nullable|string|max:255',
+        ]);
+
+        $count = EventSetting::count() + 1;
+        $clientCode = 'CL-' . str_pad($count, 3, '0', STR_PAD_LEFT);
+
+        $defaultGallery = [
+            [
+                'url' => 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop&q=80',
+                'caption' => 'Momen Sakral'
+            ],
+            [
+                'url' => 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80',
+                'caption' => 'Janji Suci'
+            ],
+            [
+                'url' => 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&auto=format&fit=crop&q=80',
+                'caption' => 'Senyuman Bahagia'
+            ]
+        ];
+
+        $event = EventSetting::create([
+            'client_code' => $clientCode,
+            'client_name' => $validated['client_name'],
+            'slug' => Str::slug($validated['slug']),
+            'is_active' => true,
+            'groom_name' => $validated['groom_name'],
+            'groom_nickname' => $validated['groom_nickname'],
+            'groom_parents' => $validated['groom_parents'] ?? 'Orang Tua Mempelai Pria',
+            'bride_name' => $validated['bride_name'],
+            'bride_nickname' => $validated['bride_nickname'],
+            'bride_parents' => $validated['bride_parents'] ?? 'Orang Tua Mempelai Wanita',
+            'wedding_date' => $validated['wedding_date'],
+            'akad_title' => 'Akad Nikah',
+            'akad_date' => $validated['wedding_date'],
+            'akad_time' => '08:00 - 10:00 WIB',
+            'akad_location' => $validated['reception_location'] ?? 'Ballroom Hotel',
+            'akad_address' => 'Jl. Protokol Utama No. 1',
+            'reception_title' => 'Resepsi Pernikahan',
+            'reception_date' => $validated['wedding_date'],
+            'reception_time' => '11:00 - 14:00 WIB',
+            'reception_location' => $validated['reception_location'] ?? 'Ballroom Hotel',
+            'reception_address' => 'Jl. Protokol Utama No. 1',
+            'bank_name' => $validated['bank_name'] ?? 'BCA',
+            'bank_account' => $validated['bank_account'] ?? '1234567890',
+            'bank_holder' => $validated['bank_holder'] ?? $validated['bride_nickname'],
+            'theme' => 'gold',
+            'animation_effect' => 'petals',
+            'particle_density' => 35,
+            'cover_photo_url' => 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&auto=format&fit=crop&q=80',
+            'cover_overlay' => 50,
+            'gallery_photos' => $defaultGallery,
+        ]);
+
+        return redirect()->route('admin.events.index')->with('success', "Klien acara '{$event->client_name}' berhasil ditambahkan!");
+    }
+
+    /**
+     * Show the form for editing the client event.
+     */
+    public function edit(EventSetting $event)
+    {
+        return view('admin.events.edit', compact('event'));
+    }
+
+    /**
+     * Update the client event in storage.
+     */
+    public function update(Request $request, EventSetting $event)
+    {
+        $validated = $request->validate([
+            'client_name' => 'required|string|max:255',
+            'slug' => 'required|string|max:100|unique:event_settings,slug,' . $event->id,
+            'is_active' => 'required|boolean',
+            'groom_name' => 'required|string|max:255',
+            'groom_nickname' => 'required|string|max:100',
+            'bride_name' => 'required|string|max:255',
+            'bride_nickname' => 'required|string|max:100',
+            'wedding_date' => 'required|date',
+        ]);
+
+        $validated['slug'] = Str::slug($validated['slug']);
+        $event->update($validated);
+
+        return redirect()->route('admin.events.index')->with('success', "Data klien '{$event->client_name}' berhasil diperbarui!");
+    }
+
+    /**
+     * Remove the specified client event from storage.
+     */
+    public function destroy(EventSetting $event)
+    {
+        if (EventSetting::count() <= 1) {
+            return back()->with('error', 'Tidak dapat menghapus acara terakhir.');
+        }
+
+        $name = $event->client_name;
+        $event->delete();
+
+        return redirect()->route('admin.events.index')->with('success', "Acara klien '{$name}' dan seluruh datanya berhasil dihapus!");
+    }
+}

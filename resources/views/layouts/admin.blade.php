@@ -46,12 +46,28 @@
                 </a>
 
                 <span class="menu-label" style="margin-top: 1rem;">Alat Publik</span>
+                <a href="{{ route('pricing') }}" target="_blank" class="nav-link">
+                    <span>🏷️</span>
+                    <span>Web Promosi & Paket Harga</span>
+                </a>
                 <a href="{{ route('generator.index') }}" target="_blank" class="nav-link">
                     <span>✨</span>
                     <span>Studio Generator Link</span>
                 </a>
 
                 <span class="menu-label" style="margin-top: 1rem;">Konfigurasi</span>
+                <a href="{{ route('admin.pricing.index') }}" class="nav-link {{ request()->routeIs('admin.pricing.*') ? 'active' : '' }}">
+                    <span>🏷️</span>
+                    <span>Paket Harga & Promo</span>
+                </a>
+                <a href="{{ route('admin.testimonials.index') }}" class="nav-link {{ request()->routeIs('admin.testimonials.*') ? 'active' : '' }}">
+                    <span>💬</span>
+                    <span>Testimoni Klien</span>
+                </a>
+                <a href="{{ route('admin.whatsapp-template.index') }}" class="nav-link {{ request()->routeIs('admin.whatsapp-template.*') ? 'active' : '' }}">
+                    <span>📋</span>
+                    <span>Template Pesan WA</span>
+                </a>
                 <a href="{{ route('admin.settings.index') }}" class="nav-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
                     <span>⚙️</span>
                     <span>Pengaturan Acara</span>

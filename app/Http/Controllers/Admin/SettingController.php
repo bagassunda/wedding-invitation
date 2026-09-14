@@ -190,7 +190,7 @@ class SettingController extends Controller
             'is_active' => 'nullable|boolean',
             
             // Tema, Efek & Musik
-            'theme' => 'required|in:gold,rose,sage,midnight,emerald,ruby-velvet,sapphire-starlight,cherry-blossom,lavender,peach-sunset,sweet-magenta,terracotta,forest-mist,mocha-latte,classic-ivory,ocean-breeze,monochrome-luxe',
+            'theme' => 'required|in:gold,rose,sage,midnight,emerald,ruby-velvet,sapphire-starlight,cherry-blossom,lavender,peach-sunset,sweet-magenta,terracotta,forest-mist,mocha-latte,classic-ivory,ocean-breeze,monochrome-luxe,platinum-diamond,obsidian-gold,amethyst-vip,baroque-gold,silver',
             'background_type' => 'required|in:preset,custom',
             'custom_bg_url' => 'nullable|string',
             'custom_bg_style' => 'required|in:repeat,cover,contain',

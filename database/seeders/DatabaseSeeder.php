@@ -101,5 +101,11 @@ class DatabaseSeeder extends Seeder
         foreach ($sampleWishes as $wishData) {
             Wish::firstOrCreate(['guest_name' => $wishData['guest_name']], $wishData);
         }
+
+        // 5. Default Pricing Packages
+        \App\Models\PricingPackage::seedDefaultPackages();
+
+        // 6. Default Promo & Promotional Settings
+        \App\Models\PromoSetting::getSettings();
     }
 }

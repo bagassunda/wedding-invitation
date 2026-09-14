@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <title>The Wedding of {{ $setting->groom_nickname }} & {{ $setting->bride_nickname }}</title>
+  <title>The Wedding of {{ $setting->groom_nickname }} &amp; {{ $setting->bride_nickname }}</title>
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   
-  <!-- Google Fonts: Cormorant Garamond, Great Vibes, Plus Jakarta Sans, Cinzel -->
+  <!-- Google Fonts: Cormorant Garamond, Great Vibes, Plus Jakarta Sans, Cinzel, Alex Brush, Philosopher -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Philosopher:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <script>
     tailwind.config = {
@@ -22,6 +22,8 @@
             serif: ['"Cormorant Garamond"', 'serif'],
             display: ['"Cinzel"', 'serif'],
             script: ['"Great Vibes"', 'cursive'],
+            brush: ['"Alex Brush"', 'cursive'],
+            philosopher: ['"Philosopher"', 'sans-serif'],
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
           }
         }
@@ -36,9 +38,9 @@
     ::-webkit-scrollbar-thumb { background: rgba(180, 140, 75, 0.4); border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(180, 140, 75, 0.7); }
 
-    /* Tema Variabel Dinamis */
-    /* Tema Variabel Dinamis */
+    /* Root Tema Variabel Dinamis */
     :root {
+      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #362912 0%, #1a1306 60%, #090703 100%);
       --primary-accent: #c59d3f;
       --primary-gradient: linear-gradient(135deg, #dfba63 0%, #b88d2f 100%);
       --btn-primary-bg: linear-gradient(135deg, #f6df9a 0%, #d4af37 50%, #b8860b 100%);
@@ -54,16 +56,130 @@
       --card-text: #2a241c;
       --card-muted: #6b6357;
       --card-border: rgba(197, 157, 63, 0.28);
+      --card-glass-bg: rgba(253, 251, 247, 0.92);
+      --card-glass-subtle: rgba(247, 241, 227, 0.8);
+      --input-glass-bg: rgba(255, 255, 255, 0.95);
       --cover-text-accent: #fce79f;
       --cover-border-accent: rgba(245, 223, 154, 0.45);
       --cover-glow: rgba(197, 157, 63, 0.45);
       --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 C35 15 45 15 55 10 C50 20 50 30 58 35 C48 35 45 45 45 55 C40 45 30 45 30 55 C30 45 20 45 15 55 C15 45 12 35 2 35 C10 30 10 20 5 10 C15 15 25 15 30 5 Z M30 20 C33 25 38 25 40 22 C38 28 38 32 42 35 C38 35 36 38 36 42 C33 38 30 38 30 42 C30 38 27 38 24 42 C24 38 22 35 18 35 C22 32 22 28 20 22 C22 25 27 25 30 20 Z' fill='%23c59d3f' fill-opacity='0.07' fill-rule='evenodd'/%3E%3C/svg%3E");
     }
 
-    /* ================= 17 TEMA EKSKLUSIF DENGAN MOTIF BUNGA KEMBANG ROMANTIS ================= */
-    
-    /* 1. Royal Gold Luxury (Klasik Emas & Motif Bunga Mawar Damask Emas) */
+    /* ================= 💎 PLATINUM SULTAN VIP FLAGSHIP EDITIONS (4 TEMA) ================= */
+
+    /* 1. Platinum Diamond VIP */
+    body.theme-platinum-diamond {
+      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #1e1b4b 0%, #0c0f24 55%, #030712 100%);
+      --primary-accent: #818cf8;
+      --primary-gradient: linear-gradient(135deg, #ffffff 0%, #c7d2fe 40%, #818cf8 80%, #6366f1 100%);
+      --btn-primary-bg: linear-gradient(135deg, #ffffff 0%, #e0e7ff 50%, #818cf8 100%);
+      --btn-primary-text: #0f172a;
+      --btn-primary-glow: 0 10px 30px -2px rgba(129, 140, 248, 0.7);
+      --btn-primary-border: rgba(255, 255, 255, 0.85);
+      --btn-secondary-bg: rgba(224, 231, 255, 0.15);
+      --btn-secondary-text: #e0e7ff;
+      --btn-secondary-border: rgba(199, 210, 254, 0.5);
+      --btn-secondary-hover: rgba(224, 231, 255, 0.28);
+      --card-bg: #0a0e1a;
+      --card-subtle: #131b30;
+      --card-text: #f8fafc;
+      --card-muted: #94a3b8;
+      --card-border: rgba(165, 180, 252, 0.45);
+      --card-glass-bg: rgba(11, 15, 26, 0.85);
+      --card-glass-subtle: rgba(19, 27, 48, 0.72);
+      --input-glass-bg: rgba(11, 15, 26, 0.88);
+      --cover-text-accent: #e0e7ff;
+      --cover-border-accent: rgba(199, 210, 254, 0.6);
+      --cover-glow: rgba(129, 140, 248, 0.65);
+      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='68' height='68' viewBox='0 0 68 68' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23a5b4fc' fill-opacity='0.16' stroke='%23c7d2fe' stroke-width='0.75' stroke-opacity='0.25'%3E%3Cpolygon points='34,14 44,34 34,54 24,34' /%3E%3Cpolygon points='34,22 40,34 34,46 28,34' fill='%23ffffff' fill-opacity='0.2'/%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='62' cy='6' r='2.5'/%3E%3Ccircle cx='6' cy='62' r='2.5'/%3E%3Ccircle cx='62' cy='62' r='2.5'/%3E%3Cpath d='M34 2 L34 10 M34 58 L34 66 M2 34 L10 34 M58 34 L66 34' stroke-width='0.8' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* 2. Obsidian Gold Sultan VIP */
+    body.theme-obsidian-gold {
+      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #2a1b02 0%, #120a00 50%, #030303 100%);
+      --primary-accent: #fbbf24;
+      --primary-gradient: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #b45309 100%);
+      --btn-primary-bg: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #b45309 100%);
+      --btn-primary-text: #050505;
+      --btn-primary-glow: 0 10px 32px -2px rgba(245, 158, 11, 0.75);
+      --btn-primary-border: rgba(254, 240, 138, 0.7);
+      --btn-secondary-bg: rgba(245, 158, 11, 0.15);
+      --btn-secondary-text: #fbbf24;
+      --btn-secondary-border: rgba(245, 158, 11, 0.5);
+      --btn-secondary-hover: rgba(245, 158, 11, 0.28);
+      --card-bg: #070709;
+      --card-subtle: #14120a;
+      --card-text: #fefce8;
+      --card-muted: #d97706;
+      --card-border: rgba(245, 158, 11, 0.5);
+      --card-glass-bg: rgba(7, 7, 9, 0.9);
+      --card-glass-subtle: rgba(20, 18, 10, 0.78);
+      --input-glass-bg: rgba(7, 7, 9, 0.92);
+      --cover-text-accent: #fef08a;
+      --cover-border-accent: rgba(251, 191, 36, 0.6);
+      --cover-glow: rgba(245, 158, 11, 0.7);
+      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fbbf24' fill-opacity='0.16' stroke='%23f59e0b' stroke-width='0.8' stroke-opacity='0.22'%3E%3Ccircle cx='36' cy='36' r='4'/%3E%3Cpath d='M36 16 C40 24 50 24 54 18 C50 28 60 32 54 38 C60 44 50 48 54 58 C44 52 40 52 36 60 C32 52 28 52 18 58 C22 48 12 44 18 38 C12 32 22 28 18 18 C22 24 32 24 36 16 Z'/%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3Ccircle cx='64' cy='8' r='3'/%3E%3Ccircle cx='8' cy='64' r='3'/%3E%3Ccircle cx='64' cy='64' r='3'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* 3. Imperial Amethyst Velvet VIP */
+    body.theme-amethyst-vip {
+      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #2e0854 0%, #150327 55%, #05010a 100%);
+      --primary-accent: #c084fc;
+      --primary-gradient: linear-gradient(135deg, #f3e8ff 0%, #c084fc 40%, #9333ea 80%, #581c87 100%);
+      --btn-primary-bg: linear-gradient(135deg, #f3e8ff 0%, #c084fc 50%, #7e22ce 100%);
+      --btn-primary-text: #1a052e;
+      --btn-primary-glow: 0 10px 28px -2px rgba(192, 132, 252, 0.65);
+      --btn-primary-border: rgba(243, 232, 255, 0.65);
+      --btn-secondary-bg: rgba(192, 132, 252, 0.15);
+      --btn-secondary-text: #c084fc;
+      --btn-secondary-border: rgba(192, 132, 252, 0.45);
+      --btn-secondary-hover: rgba(192, 132, 252, 0.28);
+      --card-bg: #11071c;
+      --card-subtle: #210e37;
+      --card-text: #faf5ff;
+      --card-muted: #d8b4fe;
+      --card-border: rgba(192, 132, 252, 0.45);
+      --card-glass-bg: rgba(17, 7, 28, 0.88);
+      --card-glass-subtle: rgba(33, 14, 55, 0.72);
+      --input-glass-bg: rgba(17, 7, 28, 0.9);
+      --cover-text-accent: #f3e8ff;
+      --cover-border-accent: rgba(192, 132, 252, 0.55);
+      --cover-glow: rgba(147, 51, 234, 0.65);
+      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='68' height='68' viewBox='0 0 68 68' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c084fc' fill-opacity='0.15' stroke='%23c084fc' stroke-width='0.8' stroke-opacity='0.2'%3E%3Ccircle cx='34' cy='34' r='4.5'/%3E%3Cpath d='M34 18 C39 25 47 25 50 20 C46 29 54 34 50 38 C54 42 46 47 50 56 C42 51 38 51 34 58 C30 51 26 51 18 56 C22 47 14 42 18 38 C14 34 22 29 18 20 C21 25 29 25 34 18 Z'/%3E%3Ccircle cx='6' cy='6' r='2'/%3E%3Ccircle cx='62' cy='6' r='2'/%3E%3Ccircle cx='6' cy='62' r='2'/%3E%3Ccircle cx='62' cy='62' r='2'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* 4. Grand Palace Baroque Gold VIP */
+    body.theme-baroque-gold {
+      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #3d2406 0%, #1c1002 55%, #070401 100%);
+      --primary-accent: #f59e0b;
+      --primary-gradient: linear-gradient(135deg, #fef3c7 0%, #f59e0b 50%, #92400e 100%);
+      --btn-primary-bg: linear-gradient(135deg, #fef3c7 0%, #d97706 50%, #78350f 100%);
+      --btn-primary-text: #1c1003;
+      --btn-primary-glow: 0 10px 30px -2px rgba(217, 119, 6, 0.7);
+      --btn-primary-border: rgba(254, 243, 199, 0.7);
+      --btn-secondary-bg: rgba(245, 158, 11, 0.15);
+      --btn-secondary-text: #f59e0b;
+      --btn-secondary-border: rgba(245, 158, 11, 0.45);
+      --btn-secondary-hover: rgba(245, 158, 11, 0.25);
+      --card-bg: #140d05;
+      --card-subtle: #26190b;
+      --card-text: #fffbeb;
+      --card-muted: #fcd34d;
+      --card-border: rgba(245, 158, 11, 0.45);
+      --card-glass-bg: rgba(20, 13, 5, 0.9);
+      --card-glass-subtle: rgba(38, 25, 11, 0.75);
+      --input-glass-bg: rgba(20, 13, 5, 0.92);
+      --cover-text-accent: #fef3c7;
+      --cover-border-accent: rgba(245, 158, 11, 0.55);
+      --cover-glow: rgba(217, 119, 6, 0.65);
+      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='70' height='70' viewBox='0 0 70 70' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23f59e0b' fill-opacity='0.16' stroke='%23f59e0b' stroke-width='0.8' stroke-opacity='0.22'%3E%3Ccircle cx='35' cy='35' r='5'/%3E%3Cpath d='M35 15 C40 25 50 25 55 18 C50 30 60 35 55 42 C60 48 50 52 55 62 C45 55 40 55 35 65 C30 55 25 55 15 62 C20 52 10 48 15 42 C10 35 20 30 15 18 C20 25 30 25 35 15 Z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* ================= 👑 GOLD ROYAL LUXURY (11 TEMA) ================= */
+
+    /* 5. Royal Gold Luxury (#1 Best Seller) */
     body.theme-gold {
+      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #362912 0%, #1a1306 60%, #090703 100%);
       --primary-accent: #c59d3f;
       --primary-gradient: linear-gradient(135deg, #f5df9a 0%, #c59d3f 50%, #9a721c 100%);
       --btn-primary-bg: linear-gradient(135deg, #f6df9a 0%, #d4af37 50%, #b8860b 100%);
@@ -74,19 +190,23 @@
       --btn-secondary-text: #9a721c;
       --btn-secondary-border: rgba(197, 157, 63, 0.4);
       --btn-secondary-hover: rgba(197, 157, 63, 0.22);
-      --card-bg: #fdfcf9;
-      --card-subtle: #f8f3e8;
+      --card-bg: #fdfbf7;
+      --card-subtle: #f7f1e3;
       --card-text: #282115;
       --card-muted: #736754;
       --card-border: rgba(197, 157, 63, 0.35);
+      --card-glass-bg: rgba(253, 251, 247, 0.92);
+      --card-glass-subtle: rgba(247, 241, 227, 0.8);
+      --input-glass-bg: rgba(255, 255, 255, 0.95);
       --cover-text-accent: #fce79f;
       --cover-border-accent: rgba(245, 223, 154, 0.45);
       --cover-glow: rgba(197, 157, 63, 0.45);
       --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='70' height='70' viewBox='0 0 70 70' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c59d3f' fill-opacity='0.12' stroke='%23c59d3f' stroke-width='0.7' stroke-opacity='0.18'%3E%3Ccircle cx='35' cy='35' r='4.5'/%3E%3Cpath d='M35 18 C39 25 46 25 49 20 C46 28 53 32 52 35 C53 38 46 42 49 50 C46 45 39 45 35 52 C31 45 24 45 21 50 C24 42 17 38 18 35 C17 32 24 28 21 20 C24 25 31 25 35 18 Z'/%3E%3Ccircle cx='5' cy='5' r='3.5'/%3E%3Ccircle cx='65' cy='5' r='3.5'/%3E%3Ccircle cx='5' cy='65' r='3.5'/%3E%3Ccircle cx='65' cy='65' r='3.5'/%3E%3Cpath d='M5 12 Q12 12 12 5 M65 12 Q58 12 58 5 M5 58 Q12 58 12 65 M65 58 Q58 58 58 65' fill='none' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E");
     }
 
-    /* 2. Midnight Royal (Malam Gelap Sultan & Motif Bunga Melati Malam Stardust) */
+    /* 6. Midnight Royal */
     body.theme-midnight {
+      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #131c36 0%, #0a0e1c 60%, #030408 100%);
       --primary-accent: #e6c35c;
       --primary-gradient: linear-gradient(135deg, #ffe18c 0%, #d4af37 50%, #9e7d1b 100%);
       --btn-primary-bg: linear-gradient(135deg, #ffe082 0%, #d4af37 50%, #a67c00 100%);
@@ -101,15 +221,19 @@
       --card-subtle: #171d2c;
       --card-text: #f1f4f9;
       --card-muted: #94a1b8;
-      --card-border: rgba(230, 195, 92, 0.35);
+      --card-border: rgba(230, 195, 92, 0.38);
+      --card-glass-bg: rgba(15, 18, 27, 0.88);
+      --card-glass-subtle: rgba(23, 29, 44, 0.72);
+      --input-glass-bg: rgba(15, 18, 27, 0.9);
       --cover-text-accent: #ffe18c;
       --cover-border-accent: rgba(230, 195, 92, 0.45);
       --cover-glow: rgba(230, 195, 92, 0.5);
       --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23e6c35c' fill-opacity='0.14' stroke='%23e6c35c' stroke-width='0.7' stroke-opacity='0.18'%3E%3Ccircle cx='36' cy='36' r='3.5'/%3E%3Cpath d='M36 20 C38 27 45 27 48 24 C45 30 52 33 52 36 C52 39 45 42 48 48 C45 45 38 45 36 52 C34 45 27 45 24 48 C27 42 20 39 20 36 C20 33 27 30 24 24 C27 27 34 27 36 20 Z'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Ccircle cx='60' cy='12' r='2'/%3E%3Ccircle cx='12' cy='60' r='2'/%3E%3Ccircle cx='60' cy='60' r='2'/%3E%3Cpath d='M0 36 L8 36 M64 36 L72 36 M36 0 L36 8 M36 64 L36 72' stroke-width='0.8' fill='none'/%3E%3C/g%3E%3C/svg%3E");
     }
 
-    /* 3. Emerald Grandeur (Zamrud Kerajaan & Motif Bunga Teratai Arabesque) */
+    /* 7. Emerald Grandeur */
     body.theme-emerald {
+      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #083421 0%, #041d13 60%, #010a06 100%);
       --primary-accent: #34d399;
       --primary-gradient: linear-gradient(135deg, #6ee7b7 0%, #10b981 50%, #047857 100%);
       --btn-primary-bg: linear-gradient(135deg, #34d399 0%, #059669 50%, #064e3b 100%);
@@ -120,19 +244,23 @@
       --btn-secondary-text: #34d399;
       --btn-secondary-border: rgba(52, 211, 153, 0.45);
       --btn-secondary-hover: rgba(52, 211, 153, 0.25);
-      --card-bg: #0a1813;
-      --card-subtle: #122c22;
+      --card-bg: #091812;
+      --card-subtle: #122b20;
       --card-text: #f0fdf4;
       --card-muted: #86efac;
-      --card-border: rgba(52, 211, 153, 0.35);
+      --card-border: rgba(52, 211, 153, 0.38);
+      --card-glass-bg: rgba(9, 24, 18, 0.88);
+      --card-glass-subtle: rgba(18, 43, 32, 0.72);
+      --input-glass-bg: rgba(9, 24, 18, 0.9);
       --cover-text-accent: #6ee7b7;
       --cover-border-accent: rgba(52, 211, 153, 0.4);
       --cover-glow: rgba(16, 185, 129, 0.5);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%2334d399' fill-opacity='0.12' stroke='%2334d399' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 16 C35 24 44 24 48 20 C44 28 52 32 48 36 C52 40 44 44 48 52 C40 48 35 48 32 56 C29 48 24 48 16 52 C20 44 12 40 16 36 C12 32 20 28 16 20 C24 24 29 24 32 16 Z'/%3E%3Cpath d='M32 4 L32 12 M32 52 L32 60 M4 32 L12 32 M52 32 L60 32' fill='none' stroke-width='0.9'/%3E%3Ccircle cx='8' cy='8' r='2.5'/%3E%3Ccircle cx='56' cy='8' r='2.5'/%3E%3Ccircle cx='8' cy='56' r='2.5'/%3E%3Ccircle cx='56' cy='56' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%2334d399' fill-opacity='0.12' stroke='%2334d399' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 16 C35 24 44 24 48 20 C44 28 52 32 48 36 C52 40 44 44 48 52 C40 48 35 48 32 56 C29 48 24 48 16 52 C20 44 12 40 16 36 C12 32 20 28 16 20 C24 24 29 24 32 16 Z'/%3E%3Ccircle cx='8' cy='8' r='2.5'/%3E%3Ccircle cx='56' cy='8' r='2.5'/%3E%3Ccircle cx='8' cy='56' r='2.5'/%3E%3Ccircle cx='56' cy='56' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
     }
 
-    /* 4. Ruby Velvet (Merah Marun Beludru & Motif Buket Mawar Victorian) */
+    /* 8. Ruby Velvet */
     body.theme-ruby-velvet {
+      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #3b0a17 0%, #1e050c 60%, #0a0104 100%);
       --primary-accent: #fb7185;
       --primary-gradient: linear-gradient(135deg, #fda4af 0%, #e11d48 50%, #881337 100%);
       --btn-primary-bg: linear-gradient(135deg, #fb7185 0%, #e11d48 50%, #9f1239 100%);
@@ -143,203 +271,189 @@
       --btn-secondary-text: #fb7185;
       --btn-secondary-border: rgba(251, 113, 133, 0.45);
       --btn-secondary-hover: rgba(251, 113, 133, 0.25);
-      --card-bg: #18090f;
-      --card-subtle: #2d111c;
+      --card-bg: #190910;
+      --card-subtle: #2e111d;
       --card-text: #fff1f2;
       --card-muted: #fda4af;
-      --card-border: rgba(251, 113, 133, 0.35);
+      --card-border: rgba(251, 113, 133, 0.38);
+      --card-glass-bg: rgba(25, 9, 16, 0.88);
+      --card-glass-subtle: rgba(46, 17, 29, 0.72);
+      --input-glass-bg: rgba(25, 9, 16, 0.9);
       --cover-text-accent: #fda4af;
       --cover-border-accent: rgba(251, 113, 133, 0.4);
-      --cover-glow: rgba(225, 29, 72, 0.5);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='68' height='68' viewBox='0 0 68 68' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fb7185' fill-opacity='0.13' stroke='%23fb7185' stroke-width='0.75' stroke-opacity='0.19'%3E%3Ccircle cx='34' cy='34' r='4.5'/%3E%3Cpath d='M34 18 C39 25 47 25 50 20 C46 29 54 34 50 38 C54 42 46 47 50 56 C42 51 38 51 34 58 C30 51 26 51 18 56 C22 47 14 42 18 38 C14 34 22 29 18 20 C21 25 29 25 34 18 Z'/%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='62' cy='6' r='3'/%3E%3Ccircle cx='6' cy='62' r='3'/%3E%3Ccircle cx='62' cy='62' r='3'/%3E%3Cpath d='M6 14 Q14 14 14 6 M62 14 Q54 14 54 6 M6 54 Q14 54 14 62 M62 54 Q54 54 54 62' fill='none' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E");
+      --cover-glow: rgba(225, 29, 72, 0.55);
+      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fb7185' fill-opacity='0.12' stroke='%23fb7185' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 16 C35 24 44 24 48 20 C44 28 52 32 48 36 C52 40 44 44 48 52 C40 48 35 48 32 56 C29 48 24 48 16 52 C20 44 12 40 16 36 C12 32 20 28 16 20 C24 24 29 24 32 16 Z'/%3E%3C/g%3E%3C/svg%3E");
     }
 
-    /* 5. Celestial Sapphire (Biru Safir Langit & Motif Bunga Lily Kosmik) */
+    /* 9. Celestial Sapphire */
     body.theme-sapphire-starlight {
-      --primary-accent: #38bdf8;
-      --primary-gradient: linear-gradient(135deg, #7dd3fc 0%, #0284c7 50%, #0369a1 100%);
-      --btn-primary-bg: linear-gradient(135deg, #38bdf8 0%, #0284c7 50%, #075985 100%);
+      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #0e2344 0%, #071325 60%, #02060d 100%);
+      --primary-accent: #60a5fa;
+      --primary-gradient: linear-gradient(135deg, #93c5fd 0%, #3b82f6 50%, #1e40af 100%);
+      --btn-primary-bg: linear-gradient(135deg, #60a5fa 0%, #2563eb 50%, #1e3a8a 100%);
       --btn-primary-text: #ffffff;
-      --btn-primary-glow: 0 8px 24px -3px rgba(2, 132, 199, 0.6);
-      --btn-primary-border: rgba(125, 211, 252, 0.5);
-      --btn-secondary-bg: rgba(56, 189, 248, 0.15);
-      --btn-secondary-text: #38bdf8;
-      --btn-secondary-border: rgba(56, 189, 248, 0.45);
-      --btn-secondary-hover: rgba(56, 189, 248, 0.25);
-      --card-bg: #091322;
-      --card-subtle: #12243d;
-      --card-text: #f0f9ff;
+      --btn-primary-glow: 0 8px 24px -3px rgba(59, 130, 246, 0.6);
+      --btn-primary-border: rgba(147, 197, 253, 0.5);
+      --btn-secondary-bg: rgba(96, 165, 250, 0.15);
+      --btn-secondary-text: #60a5fa;
+      --btn-secondary-border: rgba(96, 165, 250, 0.45);
+      --btn-secondary-hover: rgba(96, 165, 250, 0.25);
+      --card-bg: #0b1329;
+      --card-subtle: #14234c;
+      --card-text: #f0f6ff;
       --card-muted: #93c5fd;
-      --card-border: rgba(56, 189, 248, 0.35);
-      --cover-text-accent: #7dd3fc;
-      --cover-border-accent: rgba(56, 189, 248, 0.4);
-      --cover-glow: rgba(2, 132, 199, 0.5);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%2338bdf8' fill-opacity='0.13' stroke='%2338bdf8' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 16 C35 24 44 24 48 20 C44 28 52 32 48 36 C52 40 44 44 48 52 C40 48 35 48 32 56 C29 48 24 48 16 52 C20 44 12 40 16 36 C12 32 20 28 16 20 C24 24 29 24 32 16 Z'/%3E%3Ccircle cx='8' cy='8' r='2.5'/%3E%3Ccircle cx='56' cy='8' r='2.5'/%3E%3Ccircle cx='8' cy='56' r='2.5'/%3E%3Ccircle cx='56' cy='56' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+      --card-border: rgba(96, 165, 250, 0.38);
+      --card-glass-bg: rgba(11, 19, 41, 0.88);
+      --card-glass-subtle: rgba(20, 35, 76, 0.72);
+      --input-glass-bg: rgba(11, 19, 41, 0.9);
+      --cover-text-accent: #bfdbfe;
+      --cover-border-accent: rgba(96, 165, 250, 0.4);
+      --cover-glow: rgba(59, 130, 246, 0.55);
+      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%2360a5fa' fill-opacity='0.12' stroke='%2360a5fa' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 16 C35 24 44 24 48 20 C44 28 52 32 48 36 C52 40 44 44 48 52 C40 48 35 48 32 56 C29 48 24 48 16 52 C20 44 12 40 16 36 C12 32 20 28 16 20 C24 24 29 24 32 16 Z'/%3E%3C/g%3E%3C/svg%3E");
     }
 
-    /* 6. Rose Velvet (Mawar Romantis & Motif Bunga Mawar Renda Mekar) */
-    body.theme-rose {
-      --primary-accent: #db2777;
-      --primary-gradient: linear-gradient(135deg, #fbcfe8 0%, #db2777 50%, #9d174d 100%);
-      --btn-primary-bg: linear-gradient(135deg, #f472b6 0%, #db2777 50%, #9d174d 100%);
-      --btn-primary-text: #ffffff;
-      --btn-primary-glow: 0 8px 24px -3px rgba(219, 39, 119, 0.55);
-      --btn-primary-border: rgba(251, 207, 232, 0.5);
-      --btn-secondary-bg: rgba(219, 39, 119, 0.1);
-      --btn-secondary-text: #db2777;
-      --btn-secondary-border: rgba(219, 39, 119, 0.4);
-      --btn-secondary-hover: rgba(219, 39, 119, 0.2);
-      --card-bg: #fffafd;
-      --card-subtle: #fbeaf0;
-      --card-text: #381c25;
-      --card-muted: #78535f;
-      --card-border: rgba(201, 110, 133, 0.35);
-      --cover-text-accent: #fbcfe8;
-      --cover-border-accent: rgba(244, 114, 182, 0.4);
-      --cover-glow: rgba(219, 39, 119, 0.45);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23db2777' fill-opacity='0.12' stroke='%23db2777' stroke-width='0.75' stroke-opacity='0.17'%3E%3Ccircle cx='32' cy='32' r='4.5'/%3E%3Cpath d='M32 16 C36 24 45 24 48 18 C45 27 54 31 50 36 C54 41 45 45 48 54 C40 48 36 48 32 56 C28 48 24 48 16 54 C19 45 10 41 14 36 C10 31 19 27 16 18 C19 24 28 24 32 16 Z'/%3E%3Ccircle cx='6' cy='6' r='3.5'/%3E%3Ccircle cx='58' cy='6' r='3.5'/%3E%3Ccircle cx='6' cy='58' r='3.5'/%3E%3Ccircle cx='58' cy='58' r='3.5'/%3E%3Cpath d='M6 14 Q14 14 14 6 M58 14 Q50 14 50 6 M6 50 Q14 50 14 58 M58 50 Q50 50 50 58' fill='none' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E");
+    /* 10. Rose Velvet & Rose Gold */
+    body.theme-rose,
+    body.theme-rose-gold {
+      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #381922 0%, #1e0b12 60%, #0a0306 100%);
+      --primary-accent: #b76e79;
+      --primary-gradient: linear-gradient(135deg, #e8b4b8 0%, #b76e79 50%, #85424d 100%);
+      --btn-primary-bg: linear-gradient(135deg, #f3ccd0 0%, #b76e79 50%, #85424d 100%);
+      --btn-primary-text: #2d1519;
+      --btn-primary-glow: 0 8px 24px -3px rgba(183, 110, 121, 0.55);
+      --btn-primary-border: rgba(255, 255, 255, 0.5);
+      --btn-secondary-bg: rgba(183, 110, 121, 0.12);
+      --btn-secondary-text: #85424d;
+      --btn-secondary-border: rgba(183, 110, 121, 0.4);
+      --btn-secondary-hover: rgba(183, 110, 121, 0.22);
+      --card-bg: #fffcfc;
+      --card-subtle: #fcf1f3;
+      --card-text: #332023;
+      --card-muted: #7d5b60;
+      --card-border: rgba(183, 110, 121, 0.35);
+      --card-glass-bg: rgba(255, 252, 252, 0.92);
+      --card-glass-subtle: rgba(252, 241, 243, 0.8);
+      --input-glass-bg: rgba(255, 255, 255, 0.95);
+      --cover-text-accent: #fae4e6;
+      --cover-border-accent: rgba(232, 180, 184, 0.4);
+      --cover-glow: rgba(183, 110, 121, 0.45);
+      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23b76e79' fill-opacity='0.12' stroke='%23b76e79' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 45 16 C42 25 51 29 46 34 C51 39 42 43 45 52 C37 46 34 46 30 54 C26 46 23 46 15 52 C18 43 9 39 14 34 C9 29 18 25 15 16 C18 22 26 22 30 14 Z'/%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='54' cy='6' r='2.5'/%3E%3Ccircle cx='6' cy='54' r='2.5'/%3E%3Ccircle cx='54' cy='54' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
     }
 
-    /* 7. Sakura Blossom (Kelopak Bunga Sakura Mekar & Bunga Musim Semi) */
+    /* 11. Sakura Romance */
     body.theme-cherry-blossom {
+      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #361426 0%, #1d0914 60%, #080205 100%);
       --primary-accent: #ec4899;
-      --primary-gradient: linear-gradient(135deg, #fbcfe8 0%, #ec4899 50%, #be185d 100%);
-      --btn-primary-bg: linear-gradient(135deg, #fb7185 0%, #ec4899 50%, #be185d 100%);
+      --primary-gradient: linear-gradient(135deg, #fbcfe8 0%, #ec4899 50%, #9d174d 100%);
+      --btn-primary-bg: linear-gradient(135deg, #fce7f3 0%, #ec4899 50%, #be185d 100%);
       --btn-primary-text: #ffffff;
       --btn-primary-glow: 0 8px 24px -3px rgba(236, 72, 153, 0.55);
-      --btn-primary-border: rgba(254, 205, 211, 0.5);
-      --btn-secondary-bg: rgba(236, 72, 153, 0.1);
+      --btn-primary-border: rgba(251, 207, 232, 0.5);
+      --btn-secondary-bg: rgba(236, 72, 153, 0.12);
       --btn-secondary-text: #ec4899;
       --btn-secondary-border: rgba(236, 72, 153, 0.4);
-      --btn-secondary-hover: rgba(236, 72, 153, 0.2);
-      --card-bg: #fff6f9;
-      --card-subtle: #fae4ed;
-      --card-text: #3d1b2a;
-      --card-muted: #854562;
-      --card-border: rgba(236, 72, 153, 0.3);
-      --cover-text-accent: #fed7e2;
+      --btn-secondary-hover: rgba(236, 72, 153, 0.22);
+      --card-bg: #fffbfd;
+      --card-subtle: #faedf4;
+      --card-text: #331422;
+      --card-muted: #82506b;
+      --card-border: rgba(236, 72, 153, 0.35);
+      --card-glass-bg: rgba(255, 251, 253, 0.92);
+      --card-glass-subtle: rgba(250, 237, 244, 0.8);
+      --input-glass-bg: rgba(255, 255, 255, 0.95);
+      --cover-text-accent: #fce7f3;
       --cover-border-accent: rgba(236, 72, 153, 0.4);
-      --cover-glow: rgba(236, 72, 153, 0.45);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ec4899' fill-opacity='0.13' stroke='%23ec4899' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 18 C33 10 42 8 41 16 C41 20 37 24 32 28 C27 24 23 20 23 16 C22 8 31 10 32 18 Z'/%3E%3Cpath d='M18 32 C10 33 8 24 16 25 C20 25 24 29 28 34 C24 39 20 43 16 43 C8 44 10 35 18 32 Z'/%3E%3Cpath d='M32 46 C31 54 22 56 23 48 C23 44 27 40 32 36 C37 40 41 44 41 48 C42 56 33 54 32 46 Z'/%3E%3Cpath d='M46 32 C54 31 56 40 48 39 C44 39 40 35 36 30 C40 25 44 21 48 21 C56 20 54 29 46 32 Z'/%3E%3Ccircle cx='8' cy='8' r='2.5'/%3E%3Ccircle cx='56' cy='8' r='2.5'/%3E%3Ccircle cx='8' cy='56' r='2.5'/%3E%3Ccircle cx='56' cy='56' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+      --cover-glow: rgba(236, 72, 153, 0.5);
+      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ec4899' fill-opacity='0.12' stroke='%23ec4899' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='3.5'/%3E%3Cpath d='M32 18 C35 25 43 25 46 20 C43 28 50 32 46 36 C50 40 43 44 46 51 C39 46 35 46 32 53 C29 46 25 46 18 51 C21 44 14 40 18 36 C14 32 21 28 18 20 C21 25 29 25 32 18 Z'/%3E%3Ccircle cx='8' cy='8' r='2'/%3E%3Ccircle cx='56' cy='8' r='2'/%3E%3Ccircle cx='8' cy='56' r='2'/%3E%3Ccircle cx='56' cy='56' r='2'/%3E%3C/g%3E%3C/svg%3E");
     }
 
-    /* 8. Lavender Romance (Ungu Lavender & Motif Bunga Lavender Provence) */
-    body.theme-lavender {
-      --primary-accent: #9333ea;
-      --primary-gradient: linear-gradient(135deg, #d8b4fe 0%, #9333ea 50%, #6b21a8 100%);
-      --btn-primary-bg: linear-gradient(135deg, #a855f7 0%, #9333ea 50%, #6b21a8 100%);
+    /* 12. Lavender Dream */
+    body.theme-lavender,
+    body.theme-lilac {
+      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #2a113d 0%, #150820 60%, #060209 100%);
+      --primary-accent: #a855f7;
+      --primary-gradient: linear-gradient(135deg, #e9d5ff 0%, #a855f7 50%, #6b21a8 100%);
+      --btn-primary-bg: linear-gradient(135deg, #f3e8ff 0%, #a855f7 50%, #7e22ce 100%);
       --btn-primary-text: #ffffff;
-      --btn-primary-glow: 0 8px 24px -3px rgba(147, 51, 234, 0.55);
-      --btn-primary-border: rgba(216, 180, 254, 0.5);
-      --btn-secondary-bg: rgba(147, 51, 234, 0.1);
-      --btn-secondary-text: #9333ea;
-      --btn-secondary-border: rgba(147, 51, 234, 0.4);
-      --btn-secondary-hover: rgba(147, 51, 234, 0.2);
-      --card-bg: #faf7ff;
-      --card-subtle: #f1e6ff;
-      --card-text: #28143d;
-      --card-muted: #6b4291;
-      --card-border: rgba(147, 51, 234, 0.3);
-      --cover-text-accent: #e9d5ff;
+      --btn-primary-glow: 0 8px 24px -3px rgba(168, 85, 247, 0.55);
+      --btn-primary-border: rgba(233, 213, 255, 0.5);
+      --btn-secondary-bg: rgba(168, 85, 247, 0.12);
+      --btn-secondary-text: #a855f7;
+      --btn-secondary-border: rgba(168, 85, 247, 0.4);
+      --btn-secondary-hover: rgba(168, 85, 247, 0.22);
+      --card-bg: #fefcff;
+      --card-subtle: #f7eefa;
+      --card-text: #2c1737;
+      --card-muted: #755283;
+      --card-border: rgba(168, 85, 247, 0.35);
+      --card-glass-bg: rgba(254, 252, 255, 0.92);
+      --card-glass-subtle: rgba(247, 238, 250, 0.8);
+      --input-glass-bg: rgba(255, 255, 255, 0.95);
+      --cover-text-accent: #f3e8ff;
       --cover-border-accent: rgba(168, 85, 247, 0.4);
-      --cover-glow: rgba(147, 51, 234, 0.45);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%239333ea' fill-opacity='0.13' stroke='%239333ea' stroke-width='0.8' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='3.5'/%3E%3Cpath d='M30 14 Q36 22 36 30 Q36 38 30 46 Q24 38 24 30 Q24 22 30 14 Z'/%3E%3Cpath d='M14 30 Q22 36 30 36 Q38 36 46 30 Q38 24 30 24 Q22 24 14 30 Z'/%3E%3Ccircle cx='8' cy='8' r='2.5'/%3E%3Ccircle cx='52' cy='8' r='2.5'/%3E%3Ccircle cx='8' cy='52' r='2.5'/%3E%3Ccircle cx='52' cy='52' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+      --cover-glow: rgba(168, 85, 247, 0.5);
+      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23a855f7' fill-opacity='0.12' stroke='%23a855f7' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 45 16 C42 25 51 29 46 34 C51 39 42 43 45 52 C37 46 34 46 30 54 C26 46 23 46 15 52 C18 43 9 39 14 34 C9 29 18 25 15 16 C18 22 26 22 30 14 Z'/%3E%3C/g%3E%3C/svg%3E");
     }
 
-    /* 9. Peach Sunset (Senja Romantis & Motif Bunga Dahlia Bohemian) */
-    body.theme-peach-sunset {
-      --primary-accent: #ea580c;
-      --primary-gradient: linear-gradient(135deg, #fed7aa 0%, #ea580c 50%, #9a3412 100%);
-      --btn-primary-bg: linear-gradient(135deg, #fb923c 0%, #ea580c 50%, #9a3412 100%);
+    /* 13. Peach Sunset & Champagne */
+    body.theme-peach-sunset,
+    body.theme-champagne {
+      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #3c1a0c 0%, #1e0c05 60%, #090301 100%);
+      --primary-accent: #f97316;
+      --primary-gradient: linear-gradient(135deg, #fed7aa 0%, #f97316 50%, #9a3412 100%);
+      --btn-primary-bg: linear-gradient(135deg, #ffedd5 0%, #f97316 50%, #c2410c 100%);
       --btn-primary-text: #ffffff;
-      --btn-primary-glow: 0 8px 24px -3px rgba(234, 88, 12, 0.55);
+      --btn-primary-glow: 0 8px 24px -3px rgba(249, 115, 22, 0.55);
       --btn-primary-border: rgba(254, 215, 170, 0.5);
-      --btn-secondary-bg: rgba(234, 88, 12, 0.1);
-      --btn-secondary-text: #ea580c;
-      --btn-secondary-border: rgba(234, 88, 12, 0.4);
-      --btn-secondary-hover: rgba(234, 88, 12, 0.2);
-      --card-bg: #fffaf5;
-      --card-subtle: #fbeee0;
-      --card-text: #3c1f11;
-      --card-muted: #7c4f36;
-      --card-border: rgba(234, 88, 12, 0.3);
+      --btn-secondary-bg: rgba(249, 115, 22, 0.12);
+      --btn-secondary-text: #f97316;
+      --btn-secondary-border: rgba(249, 115, 22, 0.4);
+      --btn-secondary-hover: rgba(249, 115, 22, 0.22);
+      --card-bg: #fffdfa;
+      --card-subtle: #fdf1e6;
+      --card-text: #381d11;
+      --card-muted: #84523a;
+      --card-border: rgba(249, 115, 22, 0.35);
+      --card-glass-bg: rgba(255, 253, 250, 0.92);
+      --card-glass-subtle: rgba(253, 241, 230, 0.8);
+      --input-glass-bg: rgba(255, 255, 255, 0.95);
       --cover-text-accent: #fed7aa;
-      --cover-border-accent: rgba(251, 146, 60, 0.4);
-      --cover-glow: rgba(234, 88, 12, 0.45);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ea580c' fill-opacity='0.12' stroke='%23ea580c' stroke-width='0.8' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 16 C36 24 45 24 48 18 C45 27 54 31 50 36 C54 41 45 45 48 54 C40 48 36 48 32 56 C28 48 24 48 16 54 C19 45 10 41 14 36 C10 31 19 27 16 18 C19 24 28 24 32 16 Z'/%3E%3Ccircle cx='8' cy='8' r='2.5'/%3E%3Ccircle cx='56' cy='8' r='2.5'/%3E%3Ccircle cx='8' cy='56' r='2.5'/%3E%3Ccircle cx='56' cy='56' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+      --cover-border-accent: rgba(249, 115, 22, 0.4);
+      --cover-glow: rgba(249, 115, 22, 0.5);
+      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23f97316' fill-opacity='0.12' stroke='%23f97316' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 45 16 C42 25 51 29 46 34 C51 39 42 43 45 52 C37 46 34 46 30 54 C26 46 23 46 15 52 C18 43 9 39 14 34 C9 29 18 25 15 16 C18 22 26 22 30 14 Z'/%3E%3C/g%3E%3C/svg%3E");
     }
 
-    /* 10. Sweet Magenta (Anggrek Kasih & Motif Bunga Anggrek Tropis) */
-    body.theme-sweet-magenta {
-      --primary-accent: #c026d3;
-      --primary-gradient: linear-gradient(135deg, #f0abfc 0%, #c026d3 50%, #86198f 100%);
-      --btn-primary-bg: linear-gradient(135deg, #e879f9 0%, #c026d3 50%, #86198f 100%);
+    /* 14. Orchid Magenta & Burgundy */
+    body.theme-sweet-magenta,
+    body.theme-burgundy {
+      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #370c36 0%, #1d051c 60%, #090108 100%);
+      --primary-accent: #d946ef;
+      --primary-gradient: linear-gradient(135deg, #f5d0fe 0%, #d946ef 50%, #86198f 100%);
+      --btn-primary-bg: linear-gradient(135deg, #fae8ff 0%, #d946ef 50%, #a21caf 100%);
       --btn-primary-text: #ffffff;
-      --btn-primary-glow: 0 8px 24px -3px rgba(192, 38, 211, 0.55);
-      --btn-primary-border: rgba(240, 171, 252, 0.5);
-      --btn-secondary-bg: rgba(192, 38, 211, 0.1);
-      --btn-secondary-text: #c026d3;
-      --btn-secondary-border: rgba(192, 38, 211, 0.4);
-      --btn-secondary-hover: rgba(192, 38, 211, 0.2);
-      --card-bg: #fdf8ff;
-      --card-subtle: #f8e5fc;
-      --card-text: #35113d;
-      --card-muted: #733e7e;
-      --card-border: rgba(192, 38, 211, 0.3);
-      --cover-text-accent: #f5d0fe;
-      --cover-border-accent: rgba(232, 121, 249, 0.4);
-      --cover-glow: rgba(192, 38, 211, 0.45);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c026d3' fill-opacity='0.13' stroke='%23c026d3' stroke-width='0.8' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 16 C37 24 46 24 50 18 C46 28 56 32 51 37 C56 42 46 46 50 56 C41 50 37 50 32 58 C27 50 23 50 14 56 C18 46 8 42 13 37 C8 32 18 28 14 18 C18 24 27 24 32 16 Z'/%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3Ccircle cx='56' cy='8' r='3'/%3E%3Ccircle cx='8' cy='56' r='3'/%3E%3Ccircle cx='56' cy='56' r='3'/%3E%3C/g%3E%3C/svg%3E");
+      --btn-primary-glow: 0 8px 24px -3px rgba(217, 70, 239, 0.55);
+      --btn-primary-border: rgba(245, 208, 254, 0.5);
+      --btn-secondary-bg: rgba(217, 70, 239, 0.12);
+      --btn-secondary-text: #d946ef;
+      --btn-secondary-border: rgba(217, 70, 239, 0.4);
+      --btn-secondary-hover: rgba(217, 70, 239, 0.22);
+      --card-bg: #fffcfd;
+      --card-subtle: #faeefb;
+      --card-text: #330f32;
+      --card-muted: #7f3b7c;
+      --card-border: rgba(217, 70, 239, 0.35);
+      --card-glass-bg: rgba(255, 252, 253, 0.92);
+      --card-glass-subtle: rgba(250, 238, 251, 0.8);
+      --input-glass-bg: rgba(255, 255, 255, 0.95);
+      --cover-text-accent: #fae8ff;
+      --cover-border-accent: rgba(217, 70, 239, 0.4);
+      --cover-glow: rgba(217, 70, 239, 0.5);
+      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d946ef' fill-opacity='0.12' stroke='%23d946ef' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 45 16 C42 25 51 29 46 34 C51 39 42 43 45 52 C37 46 34 46 30 54 C26 46 23 46 15 52 C18 43 9 39 14 34 C9 29 18 25 15 16 C18 22 26 22 30 14 Z'/%3E%3C/g%3E%3C/svg%3E");
     }
 
-    /* 11. Botanical Sage (Hijau Zaitun & Motif Bunga Peony & Daun Eukaliptus) */
-    body.theme-sage {
-      --primary-accent: #436650;
-      --primary-gradient: linear-gradient(135deg, #a3c9b3 0%, #587965 50%, #2f4436 100%);
-      --btn-primary-bg: linear-gradient(135deg, #628c74 0%, #436650 50%, #273d30 100%);
-      --btn-primary-text: #ffffff;
-      --btn-primary-glow: 0 8px 24px -3px rgba(67, 102, 80, 0.55);
-      --btn-primary-border: rgba(190, 220, 203, 0.5);
-      --btn-secondary-bg: rgba(67, 102, 80, 0.1);
-      --btn-secondary-text: #436650;
-      --btn-secondary-border: rgba(67, 102, 80, 0.4);
-      --btn-secondary-hover: rgba(67, 102, 80, 0.2);
-      --card-bg: #f9fbf9;
-      --card-subtle: #ebf3ed;
-      --card-text: #1d2b21;
-      --card-muted: #576b5c;
-      --card-border: rgba(88, 121, 101, 0.3);
-      --cover-text-accent: #d1e7dd;
-      --cover-border-accent: rgba(98, 140, 116, 0.4);
-      --cover-glow: rgba(67, 102, 80, 0.45);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23436650' fill-opacity='0.12' stroke='%23436650' stroke-width='0.8' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 14 C36 24 46 24 49 18 C46 28 56 32 50 37 C56 42 46 46 49 56 C39 50 36 50 32 60 C28 50 25 50 15 56 C18 46 8 42 14 37 C8 32 18 28 15 18 C18 24 28 24 32 14 Z'/%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='58' cy='6' r='2.5'/%3E%3Ccircle cx='6' cy='58' r='2.5'/%3E%3Ccircle cx='58' cy='58' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* 12. Rustic Terracotta (Bata Hangat & Motif Bunga Daisy Matahari) */
-    body.theme-terracotta {
-      --primary-accent: #c2593f;
-      --primary-gradient: linear-gradient(135deg, #e78d77 0%, #c2593f 50%, #8c321c 100%);
-      --btn-primary-bg: linear-gradient(135deg, #e07a5f 0%, #c2593f 50%, #8c321c 100%);
-      --btn-primary-text: #ffffff;
-      --btn-primary-glow: 0 8px 24px -3px rgba(194, 89, 63, 0.55);
-      --btn-primary-border: rgba(231, 141, 119, 0.5);
-      --btn-secondary-bg: rgba(194, 89, 63, 0.1);
-      --btn-secondary-text: #c2593f;
-      --btn-secondary-border: rgba(194, 89, 63, 0.4);
-      --btn-secondary-hover: rgba(194, 89, 63, 0.2);
-      --card-bg: #fdfaf7;
-      --card-subtle: #f8ebe0;
-      --card-text: #3a1e16;
-      --card-muted: #7a5247;
-      --card-border: rgba(194, 89, 63, 0.3);
-      --cover-text-accent: #fed7aa;
-      --cover-border-accent: rgba(224, 122, 95, 0.4);
-      --cover-glow: rgba(194, 89, 63, 0.45);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c2593f' fill-opacity='0.13' stroke='%23c2593f' stroke-width='0.8' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 45 16 C42 25 51 29 46 34 C51 39 42 43 45 52 C37 46 34 46 30 54 C26 46 23 46 15 52 C18 43 9 39 14 34 C9 29 18 25 15 16 C18 22 26 22 30 14 Z'/%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='54' cy='6' r='2.5'/%3E%3Ccircle cx='6' cy='54' r='2.5'/%3E%3Ccircle cx='54' cy='54' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* 13. Deep Forest & Gold (Hutan Pinus & Motif Bunga Melati Hutan & Pakis) */
+    /* 15. Deep Forest & Pine */
     body.theme-forest-mist {
+      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #082819 0%, #04160d 60%, #010804 100%);
       --primary-accent: #4ade80;
       --primary-gradient: linear-gradient(135deg, #86efac 0%, #16a34a 50%, #14532d 100%);
       --btn-primary-bg: linear-gradient(135deg, #4ade80 0%, #16a34a 50%, #14532d 100%);
@@ -350,43 +464,53 @@
       --btn-secondary-text: #4ade80;
       --btn-secondary-border: rgba(74, 222, 128, 0.45);
       --btn-secondary-hover: rgba(74, 222, 128, 0.25);
-      --card-bg: #091711;
-      --card-subtle: #132a20;
+      --card-bg: #081710;
+      --card-subtle: #112b1e;
       --card-text: #f2fbf5;
       --card-muted: #86efac;
-      --card-border: rgba(74, 222, 128, 0.35);
+      --card-border: rgba(74, 222, 128, 0.38);
+      --card-glass-bg: rgba(8, 23, 16, 0.88);
+      --card-glass-subtle: rgba(17, 43, 30, 0.72);
+      --input-glass-bg: rgba(8, 23, 16, 0.9);
       --cover-text-accent: #86efac;
       --cover-border-accent: rgba(74, 222, 128, 0.4);
       --cover-glow: rgba(22, 163, 74, 0.5);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%234ade80' fill-opacity='0.13' stroke='%234ade80' stroke-width='0.8' stroke-opacity='0.19'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 14 C36 24 46 24 50 18 C46 28 56 32 50 37 C56 42 46 46 50 56 C40 50 36 50 32 60 C28 50 24 50 14 56 C18 46 8 42 14 37 C8 32 18 28 14 18 C18 24 28 24 32 14 Z'/%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3Ccircle cx='56' cy='8' r='3'/%3E%3Ccircle cx='8' cy='56' r='3'/%3E%3Ccircle cx='56' cy='56' r='3'/%3E%3C/g%3E%3C/svg%3E");
+      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%234ade80' fill-opacity='0.13' stroke='%234ade80' stroke-width='0.8' stroke-opacity='0.19'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 14 C36 24 46 24 50 18 C46 28 56 32 50 37 C56 42 46 46 50 56 C40 50 36 50 32 60 C28 50 24 50 14 56 C18 46 8 42 14 37 C8 32 18 28 14 18 C18 24 28 24 32 14 Z'/%3E%3C/g%3E%3C/svg%3E");
     }
 
-    /* 14. Mocha Latte (Kopi Hangat Vintage & Motif Bunga Camellia & Sulur Kopi) */
-    body.theme-mocha-latte {
-      --primary-accent: #8d5b3b;
-      --primary-gradient: linear-gradient(135deg, #caa082 0%, #8d5b3b 50%, #59361e 100%);
-      --btn-primary-bg: linear-gradient(135deg, #b08968 0%, #8d5b3b 50%, #59361e 100%);
-      --btn-primary-text: #ffffff;
-      --btn-primary-glow: 0 8px 24px -3px rgba(141, 91, 59, 0.55);
-      --btn-primary-border: rgba(202, 160, 130, 0.5);
-      --btn-secondary-bg: rgba(141, 91, 59, 0.1);
-      --btn-secondary-text: #8d5b3b;
-      --btn-secondary-border: rgba(141, 91, 59, 0.4);
-      --btn-secondary-hover: rgba(141, 91, 59, 0.2);
-      --card-bg: #fcfaf7;
-      --card-subtle: #f4ece2;
-      --card-text: #2e1c12;
-      --card-muted: #6b4e3f;
-      --card-border: rgba(141, 91, 59, 0.3);
-      --cover-text-accent: #e6ccb2;
-      --cover-border-accent: rgba(176, 137, 104, 0.4);
-      --cover-glow: rgba(141, 91, 59, 0.45);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%238d5b3b' fill-opacity='0.12' stroke='%238d5b3b' stroke-width='0.8' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 46 16 C42 25 52 29 47 34 C52 39 42 43 46 52 C38 46 34 46 30 54 C26 46 22 46 14 52 C18 43 8 39 13 34 C8 29 18 25 14 16 C18 22 26 22 30 14 Z'/%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='54' cy='6' r='2.5'/%3E%3Ccircle cx='6' cy='54' r='2.5'/%3E%3Ccircle cx='54' cy='54' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+    /* ================= 🥈 SILVER EDITION (7 TEMA) ================= */
+
+    /* 16. Silver Monochrome Luxury */
+    body.theme-silver {
+      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #1e2633 0%, #0f141d 60%, #05070a 100%);
+      --primary-accent: #94a3b8;
+      --primary-gradient: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 50%, #64748b 100%);
+      --btn-primary-bg: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 50%, #94a3b8 100%);
+      --btn-primary-text: #0f172a;
+      --btn-primary-glow: 0 8px 24px -3px rgba(148, 163, 184, 0.5);
+      --btn-primary-border: rgba(255, 255, 255, 0.7);
+      --btn-secondary-bg: rgba(148, 163, 184, 0.12);
+      --btn-secondary-text: #475569;
+      --btn-secondary-border: rgba(148, 163, 184, 0.4);
+      --btn-secondary-hover: rgba(148, 163, 184, 0.22);
+      --card-bg: #f8fafc;
+      --card-subtle: #edf2f7;
+      --card-text: #1e293b;
+      --card-muted: #64748b;
+      --card-border: rgba(148, 163, 184, 0.35);
+      --card-glass-bg: rgba(248, 250, 252, 0.92);
+      --card-glass-subtle: rgba(237, 242, 247, 0.8);
+      --input-glass-bg: rgba(255, 255, 255, 0.95);
+      --cover-text-accent: #f1f5f9;
+      --cover-border-accent: rgba(203, 213, 225, 0.5);
+      --cover-glow: rgba(148, 163, 184, 0.45);
+      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%2394a3b8' fill-opacity='0.12' stroke='%2394a3b8' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 45 16 C42 25 51 29 46 34 C51 39 42 43 45 52 C37 46 34 46 30 54 C26 46 23 46 15 52 C18 43 9 39 14 34 C9 29 18 25 15 16 C18 22 26 22 30 14 Z'/%3E%3C/g%3E%3C/svg%3E");
     }
 
-    /* 15. Pure Minimalist Ivory (Putih Gading & Motif Bunga Magnolia Line-Art) */
+    /* 17. Pure Minimalist Ivory */
     body.theme-classic-ivory {
-      --primary-accent: #967439;
+      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #2a251b 0%, #15120c 60%, #060504 100%);
+      --primary-accent: #a3824c;
       --primary-gradient: linear-gradient(135deg, #eadfc9 0%, #b39050 50%, #70552b 100%);
       --btn-primary-bg: linear-gradient(135deg, #f2ebd9 0%, #c9a764 50%, #967439 100%);
       --btn-primary-text: #1f1d18;
@@ -397,18 +521,50 @@
       --btn-secondary-border: rgba(150, 116, 57, 0.35);
       --btn-secondary-hover: rgba(150, 116, 57, 0.2);
       --card-bg: #ffffff;
-      --card-subtle: #f8f5ee;
+      --card-subtle: #f7f4ec;
       --card-text: #1f1e1c;
       --card-muted: #5c5953;
-      --card-border: rgba(163, 130, 76, 0.3);
+      --card-border: rgba(163, 130, 76, 0.32);
+      --card-glass-bg: rgba(255, 255, 255, 0.94);
+      --card-glass-subtle: rgba(247, 244, 236, 0.8);
+      --input-glass-bg: rgba(255, 255, 255, 0.96);
       --cover-text-accent: #f8f4eb;
       --cover-border-accent: rgba(201, 167, 100, 0.4);
       --cover-glow: rgba(179, 144, 80, 0.4);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23a3824c' fill-opacity='0.11' stroke='%23a3824c' stroke-width='0.8' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 16 C36 24 45 24 48 18 C45 27 54 31 50 36 C54 41 45 45 48 54 C40 48 36 48 32 56 C28 48 24 48 16 54 C19 45 10 41 14 36 C10 31 19 27 16 18 C19 24 28 24 32 16 Z'/%3E%3Ccircle cx='8' cy='8' r='2.5'/%3E%3Ccircle cx='56' cy='8' r='2.5'/%3E%3Ccircle cx='8' cy='56' r='2.5'/%3E%3Ccircle cx='56' cy='56' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23a3824c' fill-opacity='0.11' stroke='%23a3824c' stroke-width='0.8' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 16 C36 24 45 24 48 18 C45 27 54 31 50 36 C54 41 45 45 48 54 C40 48 36 48 32 56 C28 48 24 48 16 54 C19 45 10 41 14 36 C10 31 19 27 16 18 C19 24 28 24 32 16 Z'/%3E%3C/g%3E%3C/svg%3E");
     }
 
-    /* 16. Ocean Pearl Azure (Biru Samudra Pesisir & Motif Bunga Kamboja & Teratai Pantai) */
-    body.theme-ocean-breeze {
+    /* 18. Botanical Sage */
+    body.theme-sage {
+      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #182a1f 0%, #0c1710 60%, #040805 100%);
+      --primary-accent: #587965;
+      --primary-gradient: linear-gradient(135deg, #9ab5a3 0%, #587965 50%, #365040 100%);
+      --btn-primary-bg: linear-gradient(135deg, #b8cebf 0%, #587965 50%, #365040 100%);
+      --btn-primary-text: #ffffff;
+      --btn-primary-glow: 0 8px 24px -3px rgba(88, 121, 101, 0.55);
+      --btn-primary-border: rgba(200, 225, 210, 0.5);
+      --btn-secondary-bg: rgba(88, 121, 101, 0.12);
+      --btn-secondary-text: #587965;
+      --btn-secondary-border: rgba(88, 121, 101, 0.4);
+      --btn-secondary-hover: rgba(88, 121, 101, 0.22);
+      --card-bg: #fafcfa;
+      --card-subtle: #eff5f1;
+      --card-text: #212e26;
+      --card-muted: #576d5f;
+      --card-border: rgba(88, 121, 101, 0.32);
+      --card-glass-bg: rgba(250, 252, 250, 0.92);
+      --card-glass-subtle: rgba(239, 245, 241, 0.8);
+      --input-glass-bg: rgba(255, 255, 255, 0.95);
+      --cover-text-accent: #dbeae0;
+      --cover-border-accent: rgba(154, 181, 163, 0.4);
+      --cover-glow: rgba(88, 121, 101, 0.45);
+      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23587965' fill-opacity='0.12' stroke='%23587965' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 45 16 C42 25 51 29 46 34 C51 39 42 43 45 52 C37 46 34 46 30 54 C26 46 23 46 15 52 C18 43 9 39 14 34 C9 29 18 25 15 16 C18 22 26 22 30 14 Z'/%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='54' cy='6' r='2.5'/%3E%3Ccircle cx='6' cy='54' r='2.5'/%3E%3Ccircle cx='54' cy='54' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* 19. Ocean Pearl Azure & Dusty Blue */
+    body.theme-ocean-breeze,
+    body.theme-dusty-blue {
+      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #0c2b3d 0%, #051620 60%, #02070c 100%);
       --primary-accent: #0284c7;
       --primary-gradient: linear-gradient(135deg, #7dd3fc 0%, #0284c7 50%, #0369a1 100%);
       --btn-primary-bg: linear-gradient(135deg, #38bdf8 0%, #0284c7 50%, #0369a1 100%);
@@ -423,15 +579,73 @@
       --card-subtle: #e3f3fe;
       --card-text: #102a3a;
       --card-muted: #446b85;
-      --card-border: rgba(2, 132, 199, 0.3);
+      --card-border: rgba(2, 132, 199, 0.32);
+      --card-glass-bg: rgba(246, 251, 254, 0.92);
+      --card-glass-subtle: rgba(227, 243, 254, 0.8);
+      --input-glass-bg: rgba(255, 255, 255, 0.95);
       --cover-text-accent: #bae6fd;
       --cover-border-accent: rgba(56, 189, 248, 0.4);
       --cover-glow: rgba(2, 132, 199, 0.45);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%230284c7' fill-opacity='0.13' stroke='%230284c7' stroke-width='0.85' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 16 C36 24 45 24 48 18 C45 27 54 31 50 36 C54 41 45 45 48 54 C40 48 36 48 32 56 C28 48 24 48 16 54 C19 45 10 41 14 36 C10 31 19 27 16 18 C19 24 28 24 32 16 Z'/%3E%3Ccircle cx='8' cy='8' r='2.5'/%3E%3Ccircle cx='56' cy='8' r='2.5'/%3E%3Ccircle cx='8' cy='56' r='2.5'/%3E%3Ccircle cx='56' cy='56' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%230284c7' fill-opacity='0.13' stroke='%230284c7' stroke-width='0.85' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 16 C36 24 45 24 48 18 C45 27 54 31 50 36 C54 41 45 45 48 54 C40 48 36 48 32 56 C28 48 24 48 16 54 C19 45 10 41 14 36 C10 31 19 27 16 18 C19 24 28 24 32 16 Z'/%3E%3C/g%3E%3C/svg%3E");
     }
 
-    /* 17. Monochrome Haute Couture (Hitam Putih Modern & Motif Bunga Lotus Art Deco) */
+    /* 20. Vintage Mocha Latte */
+    body.theme-mocha-latte {
+      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #2c1a10 0%, #170c06 60%, #070302 100%);
+      --primary-accent: #8d5b3b;
+      --primary-gradient: linear-gradient(135deg, #caa082 0%, #8d5b3b 50%, #59361e 100%);
+      --btn-primary-bg: linear-gradient(135deg, #b08968 0%, #8d5b3b 50%, #59361e 100%);
+      --btn-primary-text: #ffffff;
+      --btn-primary-glow: 0 8px 24px -3px rgba(141, 91, 59, 0.55);
+      --btn-primary-border: rgba(202, 160, 130, 0.5);
+      --btn-secondary-bg: rgba(141, 91, 59, 0.1);
+      --btn-secondary-text: #8d5b3b;
+      --btn-secondary-border: rgba(141, 91, 59, 0.4);
+      --btn-secondary-hover: rgba(141, 91, 59, 0.2);
+      --card-bg: #fcfaf7;
+      --card-subtle: #f4ece2;
+      --card-text: #2e1c12;
+      --card-muted: #6b4e3f;
+      --card-border: rgba(141, 91, 59, 0.32);
+      --card-glass-bg: rgba(252, 250, 247, 0.92);
+      --card-glass-subtle: rgba(244, 236, 226, 0.8);
+      --input-glass-bg: rgba(255, 255, 255, 0.95);
+      --cover-text-accent: #e6ccb2;
+      --cover-border-accent: rgba(176, 137, 104, 0.4);
+      --cover-glow: rgba(141, 91, 59, 0.45);
+      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%238d5b3b' fill-opacity='0.12' stroke='%238d5b3b' stroke-width='0.8' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 46 16 C42 25 52 29 47 34 C52 39 42 43 46 52 C38 46 34 46 30 54 C26 46 22 46 14 52 C18 43 8 39 13 34 C8 29 18 25 14 16 C18 22 26 22 30 14 Z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* 21. Rustic Terracotta */
+    body.theme-terracotta {
+      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #36150b 0%, #1b0904 60%, #080301 100%);
+      --primary-accent: #c2593f;
+      --primary-gradient: linear-gradient(135deg, #e78d77 0%, #c2593f 50%, #8c321c 100%);
+      --btn-primary-bg: linear-gradient(135deg, #e07a5f 0%, #c2593f 50%, #8c321c 100%);
+      --btn-primary-text: #ffffff;
+      --btn-primary-glow: 0 8px 24px -3px rgba(194, 89, 63, 0.55);
+      --btn-primary-border: rgba(231, 141, 119, 0.5);
+      --btn-secondary-bg: rgba(194, 89, 63, 0.1);
+      --btn-secondary-text: #c2593f;
+      --btn-secondary-border: rgba(194, 89, 63, 0.4);
+      --btn-secondary-hover: rgba(194, 89, 63, 0.2);
+      --card-bg: #fdfaf7;
+      --card-subtle: #f8ebe0;
+      --card-text: #3a1e16;
+      --card-muted: #7a5247;
+      --card-border: rgba(194, 89, 63, 0.32);
+      --card-glass-bg: rgba(253, 250, 247, 0.92);
+      --card-glass-subtle: rgba(248, 235, 224, 0.8);
+      --input-glass-bg: rgba(255, 255, 255, 0.95);
+      --cover-text-accent: #fed7aa;
+      --cover-border-accent: rgba(224, 122, 95, 0.4);
+      --cover-glow: rgba(194, 89, 63, 0.45);
+      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c2593f' fill-opacity='0.13' stroke='%23c2593f' stroke-width='0.8' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 45 16 C42 25 51 29 46 34 C51 39 42 43 45 52 C37 46 34 46 30 54 C26 46 23 46 15 52 C18 43 9 39 14 34 C9 29 18 25 15 16 C18 22 26 22 30 14 Z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* 22. Monochrome Noir Haute Couture */
     body.theme-monochrome-luxe {
+      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #232328 0%, #111114 60%, #050506 100%);
       --primary-accent: #f4f4f5;
       --primary-gradient: linear-gradient(135deg, #ffffff 0%, #e4e4e7 50%, #71717a 100%);
       --btn-primary-bg: linear-gradient(135deg, #ffffff 0%, #e4e4e7 50%, #a1a1aa 100%);
@@ -446,11 +660,14 @@
       --card-subtle: #1e1e22;
       --card-text: #fafafa;
       --card-muted: #a1a1aa;
-      --card-border: rgba(228, 228, 231, 0.3);
+      --card-border: rgba(228, 228, 231, 0.32);
+      --card-glass-bg: rgba(18, 18, 20, 0.9);
+      --card-glass-subtle: rgba(30, 30, 34, 0.75);
+      --input-glass-bg: rgba(18, 18, 20, 0.92);
       --cover-text-accent: #ffffff;
       --cover-border-accent: rgba(255, 255, 255, 0.4);
       --cover-glow: rgba(255, 255, 255, 0.4);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.15' stroke='%23ffffff' stroke-width='0.75' stroke-opacity='0.2'%3E%3Ccircle cx='28' cy='28' r='3.5'/%3E%3Cpath d='M28 14 C32 21 40 21 43 16 C40 24 49 27 45 32 C49 37 40 41 43 49 C35 43 32 43 28 50 C24 43 21 43 13 49 C16 41 7 37 11 32 C7 27 16 24 13 16 C16 21 24 21 28 14 Z'/%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='50' cy='6' r='2.5'/%3E%3Ccircle cx='6' cy='50' r='2.5'/%3E%3Ccircle cx='50' cy='50' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.15' stroke='%23ffffff' stroke-width='0.75' stroke-opacity='0.2'%3E%3Ccircle cx='28' cy='28' r='3.5'/%3E%3Cpath d='M28 14 C32 21 40 21 43 16 C40 24 49 27 45 32 C49 37 40 41 43 49 C35 43 32 43 28 50 C24 43 21 43 13 49 C16 41 7 37 11 32 C7 27 16 24 13 16 C16 21 24 21 28 14 Z'/%3E%3C/g%3E%3C/svg%3E");
     }
 
     @php
@@ -461,43 +678,16 @@
       $rawBgOpacity = (int)($setting->custom_bg_opacity ?? 50);
       $bgOpacityPercent = $rawBgOpacity <= 10 ? 50 : $rawBgOpacity;
       $customBgOpacity = $bgOpacityPercent / 100;
-      $isDarkTheme = in_array($setting->theme ?? 'gold', ['midnight', 'emerald', 'ruby-velvet', 'sapphire-starlight', 'forest-mist', 'monochrome-luxe']);
+      $isDarkTheme = in_array($setting->theme ?? 'gold', ['midnight', 'emerald', 'ruby-velvet', 'sapphire-starlight', 'forest-mist', 'monochrome-luxe', 'platinum-diamond', 'obsidian-gold', 'amethyst-vip', 'baroque-gold']);
       $tintColor = $isDarkTheme ? '15, 18, 27' : '255, 255, 255';
     @endphp
 
+    /* Desktop Outer Frame Ambient Background */
     body {
-      background-color: #0c0a09;
-      background-image: var(--theme-bg-pattern);
-      background-repeat: repeat;
-      background-size: 64px 64px;
+      background: var(--theme-outer-bg, radial-gradient(circle at center, rgba(30, 24, 18, 0.8) 0%, rgba(10, 8, 7, 0.98) 100%));
+      background-attachment: fixed;
+      background-size: cover;
     }
-
-    @if($isCustomBg)
-      @if($customBgStyle === 'cover')
-        body {
-          background-image: linear-gradient(rgba({{ $tintColor }}, {{ max(0.35, 1 - $customBgOpacity) }}), rgba({{ $tintColor }}, {{ max(0.35, 1 - $customBgOpacity) }})), url('{{ $customBgUrl }}') !important;
-          background-size: cover !important;
-          background-position: center !important;
-          background-repeat: no-repeat !important;
-          background-attachment: fixed !important;
-        }
-      @elseif($customBgStyle === 'contain')
-        body {
-          background-image: linear-gradient(rgba({{ $tintColor }}, {{ max(0.35, 1 - $customBgOpacity) }}), rgba({{ $tintColor }}, {{ max(0.35, 1 - $customBgOpacity) }})), url('{{ $customBgUrl }}') !important;
-          background-size: contain !important;
-          background-position: center !important;
-          background-repeat: no-repeat !important;
-          background-attachment: fixed !important;
-        }
-      @else
-        body {
-          background-image: linear-gradient(rgba({{ $tintColor }}, {{ max(0.25, 1 - $customBgOpacity) }}), rgba({{ $tintColor }}, {{ max(0.25, 1 - $customBgOpacity) }})), url('{{ $customBgUrl }}') !important;
-          background-repeat: repeat !important;
-          background-size: 70px auto !important;
-          background-attachment: fixed !important;
-        }
-      @endif
-    @endif
 
     .invitation-theme-target {
       color: var(--card-text);
@@ -505,41 +695,32 @@
       position: relative;
     }
 
+    /* Wedding-Invitation Luxury Glass Card */
     .card-luxury {
       border: 1px solid var(--card-border);
-      background: {{ $isDarkTheme ? 'rgba(15, 23, 42, 0.75)' : 'rgba(255, 255, 255, 0.82)' }};
+      background: var(--card-glass-bg, {{ $isDarkTheme ? 'rgba(15, 23, 42, 0.78)' : 'rgba(255, 255, 255, 0.88)' }});
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 10px 30px -5px {{ $isDarkTheme ? 'rgba(0, 0, 0, 0.55)' : 'rgba(0, 0, 0, 0.06)' }},
-                  inset 0 1px 0 rgba(255, 255, 255, {{ $isDarkTheme ? '0.08' : '0.7' }});
+      box-shadow: 0 12px 35px -5px {{ $isDarkTheme ? 'rgba(0, 0, 0, 0.65)' : 'rgba(0, 0, 0, 0.08)' }},
+                  inset 0 1px 0 rgba(255, 255, 255, {{ $isDarkTheme ? '0.1' : '0.8' }});
       border-radius: 1.5rem;
       position: relative;
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .card-luxury:hover {
-      box-shadow: 0 14px 35px -4px {{ $isDarkTheme ? 'rgba(0, 0, 0, 0.65)' : 'rgba(0, 0, 0, 0.09)' }},
-                  inset 0 1px 0 rgba(255, 255, 255, {{ $isDarkTheme ? '0.12' : '0.85' }});
+      box-shadow: 0 16px 40px -4px {{ $isDarkTheme ? 'rgba(0, 0, 0, 0.75)' : 'rgba(0, 0, 0, 0.12)' }},
+                  inset 0 1px 0 rgba(255, 255, 255, {{ $isDarkTheme ? '0.15' : '0.95' }});
     }
 
     .card-luxury-subtle {
       border: 1px solid var(--card-border);
-      background: {{ $isDarkTheme ? 'rgba(20, 29, 47, 0.6)' : 'rgba(255, 255, 255, 0.65)' }};
+      background: var(--card-glass-subtle, {{ $isDarkTheme ? 'rgba(20, 29, 47, 0.65)' : 'rgba(255, 255, 255, 0.7)' }});
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 4px 18px -2px {{ $isDarkTheme ? 'rgba(0, 0, 0, 0.35)' : 'rgba(0, 0, 0, 0.04)' }};
+      box-shadow: 0 6px 20px -2px {{ $isDarkTheme ? 'rgba(0, 0, 0, 0.4)' : 'rgba(0, 0, 0, 0.05)' }};
       border-radius: 1.25rem;
       position: relative;
       transition: all 0.25s ease;
-    }
-
-    .ornament-border {
-      border: 1px solid var(--card-border);
-      background: {{ $isDarkTheme ? 'rgba(15, 23, 42, 0.75)' : 'rgba(255, 255, 255, 0.82)' }};
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      position: relative;
-      box-shadow: 0 8px 30px -4px {{ $isDarkTheme ? 'rgba(0, 0, 0, 0.5)' : 'rgba(0, 0, 0, 0.06)' }};
-      border-radius: 1.25rem;
     }
 
     .ornament-divider {
@@ -547,23 +728,23 @@
       align-items: center;
       justify-content: center;
       gap: 0.75rem;
-      opacity: 0.75;
-      margin: 0.5rem auto;
+      opacity: 0.85;
+      margin: 0.75rem auto;
     }
     .ornament-divider::before,
     .ornament-divider::after {
       content: "";
       height: 1px;
-      width: 28px;
+      width: 32px;
       background: linear-gradient(to right, transparent, var(--primary-accent), transparent);
     }
 
     .input-luxury {
       width: 100%;
-      background: {{ $isDarkTheme ? 'rgba(10, 15, 29, 0.65)' : 'rgba(255, 255, 255, 0.85)' }};
+      background: {{ $isDarkTheme ? 'rgba(10, 15, 29, 0.7)' : 'rgba(255, 255, 255, 0.9)' }};
       border: 1px solid var(--card-border);
       border-radius: 0.875rem;
-      padding: 0.65rem 0.875rem;
+      padding: 0.7rem 0.95rem;
       font-size: 0.8125rem;
       color: var(--card-text);
       transition: all 0.2s ease;
@@ -572,22 +753,22 @@
     .input-luxury:focus {
       border-color: var(--primary-accent);
       box-shadow: 0 0 0 3px {{ $isDarkTheme ? 'rgba(212, 175, 55, 0.25)' : 'rgba(197, 157, 63, 0.2)' }};
-      background: {{ $isDarkTheme ? 'rgba(15, 23, 42, 0.9)' : 'rgba(255, 255, 255, 0.98)' }};
+      background: {{ $isDarkTheme ? 'rgba(15, 23, 42, 0.95)' : 'rgba(255, 255, 255, 0.98)' }};
     }
 
     .wish-bubble {
       border: 1px solid var(--card-border);
-      background: {{ $isDarkTheme ? 'rgba(15, 23, 42, 0.65)' : 'rgba(255, 255, 255, 0.75)' }};
+      background: {{ $isDarkTheme ? 'rgba(15, 23, 42, 0.7)' : 'rgba(255, 255, 255, 0.82)' }};
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border-radius: 1.125rem;
-      padding: 0.875rem 1rem;
-      box-shadow: 0 3px 12px {{ $isDarkTheme ? 'rgba(0, 0, 0, 0.25)' : 'rgba(0, 0, 0, 0.03)' }};
+      border-radius: 1.25rem;
+      padding: 0.95rem 1.1rem;
+      box-shadow: 0 4px 14px {{ $isDarkTheme ? 'rgba(0, 0, 0, 0.3)' : 'rgba(0, 0, 0, 0.04)' }};
       transition: all 0.25s ease;
     }
     .wish-avatar {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 9999px;
       background: var(--primary-gradient);
       color: #fff;
@@ -595,13 +776,13 @@
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 0.8125rem;
+      font-size: 0.875rem;
       flex-shrink: 0;
       box-shadow: 0 2px 8px -1px var(--btn-primary-glow);
     }
 
     .paper-texture {
-      background-image: radial-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 0);
+      background-image: radial-gradient(rgba(0, 0, 0, 0.025) 1px, transparent 0);
       background-size: 14px 14px;
     }
 
@@ -609,15 +790,15 @@
       transform: translateY(-100%);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.85s cubic-bezier(0.77, 0, 0.175, 1);
+      transition: all 0.95s cubic-bezier(0.77, 0, 0.175, 1);
     }
 
-    /* ================= BUTTON COMPONENTS WITH THEME COHESION ================= */
+    /* Button Styling */
     .btn-theme-primary {
       background: var(--btn-primary-bg) !important;
       color: var(--btn-primary-text) !important;
       border: 1px solid var(--btn-primary-border);
-      box-shadow: var(--btn-primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      box-shadow: var(--btn-primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       font-weight: 600;
       letter-spacing: 0.04em;
       transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -628,11 +809,10 @@
     .btn-theme-primary:hover {
       filter: brightness(1.08);
       transform: translateY(-1.5px);
-      box-shadow: var(--btn-primary-glow), 0 10px 25px -4px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      box-shadow: var(--btn-primary-glow), 0 10px 25px -4px rgba(0, 0, 0, 0.45);
     }
     .btn-theme-primary:active {
       transform: translateY(0) scale(0.98);
-      filter: brightness(0.95);
     }
 
     .btn-theme-secondary {
@@ -649,16 +829,12 @@
       border-color: var(--primary-accent);
       transform: translateY(-1px);
     }
-    .btn-theme-secondary:active {
-      transform: translateY(0) scale(0.98);
-    }
 
-    /* Shimmer & Glow Animation on Cover Button */
     .btn-theme-cover {
       background: var(--btn-primary-bg) !important;
       color: var(--btn-primary-text) !important;
       border: 1px solid var(--btn-primary-border);
-      box-shadow: var(--btn-primary-glow), 0 12px 30px -5px rgba(0, 0, 0, 0.7);
+      box-shadow: var(--btn-primary-glow), 0 14px 35px -5px rgba(0, 0, 0, 0.7);
       position: relative;
       overflow: hidden;
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -672,17 +848,14 @@
       left: -60%;
       width: 40%;
       height: 200%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
       transform: rotate(25deg);
-      animation: button-shimmer 4s infinite;
+      animation: button-shimmer 3.8s infinite;
     }
     .btn-theme-cover:hover {
-      filter: brightness(1.1);
-      transform: translateY(-2px) scale(1.01);
-      box-shadow: 0 0 35px 2px var(--cover-glow), var(--btn-primary-glow);
-    }
-    .btn-theme-cover:active {
-      transform: translateY(0) scale(0.97);
+      filter: brightness(1.12);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 38px 3px var(--cover-glow), var(--btn-primary-glow);
     }
 
     @keyframes button-shimmer {
@@ -691,41 +864,93 @@
     }
     @keyframes pulse-cover-glow {
       0%, 100% { box-shadow: var(--btn-primary-glow), 0 10px 25px -4px rgba(0, 0, 0, 0.6); }
-      50% { box-shadow: 0 0 30px 4px var(--cover-glow), 0 10px 25px -4px rgba(0, 0, 0, 0.6); }
+      50% { box-shadow: 0 0 32px 4px var(--cover-glow), 0 10px 25px -4px rgba(0, 0, 0, 0.6); }
     }
 
-    .floating-audio-btn {
-      background: rgba(15, 17, 23, 0.85);
-      color: var(--primary-accent);
-      border: 1px solid var(--btn-primary-border);
-      box-shadow: var(--btn-primary-glow);
-      backdrop-filter: blur(12px);
-      transition: all 0.3s ease;
+    /* Wedding-Invitation Floating Vinyl Disc Player */
+    .vinyl-disc {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #2a2a2a 20%, #111111 22%, #222222 40%, #0d0d0d 42%, #282828 60%, #111 62%, #181818 100%);
+      border: 2px solid rgba(255, 215, 0, 0.4);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.6), 0 0 12px var(--cover-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
       cursor: pointer;
+      transition: all 0.3s ease;
     }
-    .floating-audio-btn:hover {
-      transform: scale(1.08);
+    .vinyl-disc::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: var(--primary-gradient);
+      box-shadow: inset 0 0 3px rgba(0,0,0,0.8);
+    }
+    .vinyl-disc.is-spinning {
+      animation: spin-vinyl 4s linear infinite;
+      border-color: var(--primary-accent);
       box-shadow: 0 0 20px var(--cover-glow);
     }
-    .floating-audio-btn.is-playing {
-      border-color: var(--primary-accent);
-      animation: audio-pulse 2.2s infinite ease-in-out;
-    }
-    .floating-audio-btn.is-playing #floating-music-icon {
-      display: inline-block;
-      animation: audio-disc-spin 3.5s linear infinite;
-    }
-    @keyframes audio-pulse {
-      0%, 100% { box-shadow: var(--btn-primary-glow); }
-      50% { box-shadow: 0 0 24px var(--cover-glow), 0 0 10px var(--primary-accent); }
-    }
-    @keyframes audio-disc-spin {
+    @keyframes spin-vinyl {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
+
+    /* Love Story Timeline Connector */
+    .timeline-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 19px;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent, var(--primary-accent), transparent);
+    }
+
+    /* Desktop Corner Floral Ornaments */
+    .corner-flourish {
+      position: fixed;
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0.35;
+      width: 140px;
+      height: 140px;
+      filter: drop-shadow(0 0 8px var(--cover-glow));
+    }
   </style>
 </head>
-<body class="theme-{{ $setting->theme ?? 'gold' }} bg-stone-950 text-stone-200 font-sans min-h-screen flex items-center justify-center overflow-x-hidden select-none p-0 sm:p-4">
+<body class="theme-{{ $setting->theme ?? 'gold' }} text-stone-200 font-sans min-h-screen flex items-center justify-center overflow-x-hidden select-none p-0 sm:p-4">
+
+  <!-- ================= DESKTOP AMBIENT CORNER ORNAMENTS (WEDDING-INVITATION LUXURY FRAMING) ================= -->
+  <div class="hidden lg:block">
+    <!-- Top-Left Corner -->
+    <svg class="corner-flourish top-4 left-4" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 0 L0 50 Q0 20 20 20 L50 20 Q10 20 10 10 L10 0 Z" fill="var(--primary-accent)" fill-opacity="0.6"/>
+      <path d="M5 5 Q35 15 50 45 Q65 15 95 5 Q65 35 45 50 Q65 65 95 95 Q65 75 50 45 Q35 75 5 95 Q25 65 45 50 Q25 35 5 5 Z" fill="var(--primary-accent)" fill-opacity="0.3"/>
+      <circle cx="20" cy="20" r="4" fill="var(--primary-accent)"/>
+    </svg>
+    <!-- Top-Right Corner -->
+    <svg class="corner-flourish top-4 right-4 transform rotate-90" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 0 L0 50 Q0 20 20 20 L50 20 Q10 20 10 10 L10 0 Z" fill="var(--primary-accent)" fill-opacity="0.6"/>
+      <path d="M5 5 Q35 15 50 45 Q65 15 95 5 Q65 35 45 50 Q65 65 95 95 Q65 75 50 45 Q35 75 5 95 Q25 65 45 50 Q25 35 5 5 Z" fill="var(--primary-accent)" fill-opacity="0.3"/>
+      <circle cx="20" cy="20" r="4" fill="var(--primary-accent)"/>
+    </svg>
+    <!-- Bottom-Left Corner -->
+    <svg class="corner-flourish bottom-4 left-4 transform -rotate-90" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 0 L0 50 Q0 20 20 20 L50 20 Q10 20 10 10 L10 0 Z" fill="var(--primary-accent)" fill-opacity="0.6"/>
+      <path d="M5 5 Q35 15 50 45 Q65 15 95 5 Q65 35 45 50 Q65 65 95 95 Q65 75 50 45 Q35 75 5 95 Q25 65 45 50 Q25 35 5 5 Z" fill="var(--primary-accent)" fill-opacity="0.3"/>
+      <circle cx="20" cy="20" r="4" fill="var(--primary-accent)"/>
+    </svg>
+    <!-- Bottom-Right Corner -->
+    <svg class="corner-flourish bottom-4 right-4 transform rotate-180" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 0 L0 50 Q0 20 20 20 L50 20 Q10 20 10 10 L10 0 Z" fill="var(--primary-accent)" fill-opacity="0.6"/>
+      <path d="M5 5 Q35 15 50 45 Q65 15 95 5 Q65 35 45 50 Q65 65 95 95 Q65 75 50 45 Q35 75 5 95 Q25 65 45 50 Q25 35 5 5 Z" fill="var(--primary-accent)" fill-opacity="0.3"/>
+      <circle cx="20" cy="20" r="4" fill="var(--primary-accent)"/>
+    </svg>
+  </div>
 
   <!-- Audio Player (Auto Replay / Loop) -->
   <audio id="bg-audio-player" loop preload="auto" class="hidden" @if($setting->music_url && !str_contains($setting->music_url, 'youtu')) src="{{ $setting->music_url }}" @endif></audio>
@@ -735,20 +960,20 @@
     <div id="yt-bg-player"></div>
   </div>
 
-  <!-- WORKSPACE INVITATION WRAPPER -->
-  <main class="relative w-full max-w-[430px] h-screen sm:h-[95vh] sm:max-h-[850px] sm:rounded-[36px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)] border-0 sm:border border-stone-700/60 overflow-hidden flex flex-col z-20">
+  <!-- ================= MAIN INVITATION FRAME (CENTERED MOBILE CANVAS) ================= -->
+  <main class="relative w-full max-w-[450px] h-screen sm:h-[95vh] sm:max-h-[880px] sm:rounded-[40px] border-0 sm:border border-white/20 overflow-hidden flex flex-col z-20" style="box-shadow: 0 25px 80px -10px rgba(0,0,0,0.95), 0 0 45px var(--cover-glow);">
 
-    <!-- Tombol Mengambang Kontrol Audio -->
+    <!-- FLOATING VINYL DISC MUSIC PLAYER (TOP-RIGHT) -->
     <div class="absolute top-4 right-4 z-50 flex items-center gap-2">
-      <button onclick="toggleBackgroundAudio(event)" id="floating-music-btn" class="w-10 h-10 rounded-full floating-audio-btn flex items-center justify-center backdrop-blur active:scale-95 transition" title="Putar Musik">
-        <span id="floating-music-icon">🔇</span>
+      <button onclick="toggleBackgroundAudio(event)" id="floating-music-btn" class="vinyl-disc group active:scale-95 transition" title="Putar / Jeda Musik">
+        <span id="music-note-icon" class="absolute -top-1 -right-1 text-xs opacity-0 group-hover:opacity-100 transition">🎵</span>
       </button>
     </div>
 
-    <!-- CANVAS 2D MULTI-EFEK MELAYANG -->
+    <!-- CANVAS 2D PARTICLE & FLORAL EFFECTS -->
     <canvas id="fx-canvas" class="absolute inset-0 pointer-events-none z-30 w-full h-full"></canvas>
 
-    <!-- ================= DEDICATED FIXED BACKGROUND LAYER (ISIAN UNDANGAN) ================= -->
+    <!-- ================= FIXED BACKGROUND LAYER ================= -->
     <div id="invitation-bg-layer" class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
       @if($isCustomBg)
         @if($customBgStyle === 'cover')
@@ -767,64 +992,66 @@
         <div class="w-full h-full" style="background-color: var(--card-bg); background-image: var(--theme-bg-pattern); background-size: 64px 64px; background-repeat: repeat;"></div>
       @endif
       <!-- Subtle Paper Grain Overlay -->
-      <div class="absolute inset-0 paper-texture opacity-25 pointer-events-none"></div>
+      <div class="absolute inset-0 paper-texture opacity-30 pointer-events-none"></div>
     </div>
 
-    <!-- ================= COVER SAMPUL DEPAN UNDANGAN ================= -->
-    <div id="invitation-cover" class="absolute inset-0 z-40 flex flex-col justify-between items-center p-6 text-center text-stone-100 transition-all duration-700 overflow-hidden">
+    <!-- ================= 💌 COVER / ENVELOPE OPENING SCREEN ================= -->
+    <div id="invitation-cover" class="absolute inset-0 z-40 flex flex-col justify-between items-center p-6 sm:p-8 text-center text-stone-100 transition-all duration-700 overflow-hidden">
       
-      <!-- FOTO FULL BLEED SAMPUL -->
+      <!-- FOTO SAMPUL FULL BLEED -->
       <img id="live-cover-photo" src="{{ !empty($setting->cover_photo_url) ? (str_starts_with($setting->cover_photo_url, 'http') ? $setting->cover_photo_url : asset($setting->cover_photo_url)) : '' }}" alt="Foto Pasangan Sampul" class="absolute inset-0 w-full h-full object-cover object-center z-0 transition duration-700">
       
-      <!-- OVERLAY GRADIEN GELAP -->
+      <!-- OVERLAY GRADIEN GELAP ELEGAN -->
       @php
         $factor = ($setting->cover_overlay ?? 50) / 100;
       @endphp
-      <div id="cover-gradient-overlay" class="absolute inset-0 z-10 pointer-events-none transition-all duration-300" style="background: linear-gradient(to bottom, rgba(0,0,0,{{ $factor * 1.25 }}) 0%, rgba(0,0,0,{{ $factor * 0.7 }}) 50%, rgba(0,0,0,{{ $factor * 1.35 }}) 100%);"></div>
+      <div id="cover-gradient-overlay" class="absolute inset-0 z-10 pointer-events-none transition-all duration-300" style="background: linear-gradient(to bottom, rgba(0,0,0,{{ $factor * 1.35 }}) 0%, rgba(0,0,0,{{ $factor * 0.7 }}) 45%, rgba(0,0,0,{{ $factor * 1.45 }}) 100%);"></div>
       
-      <!-- Watermark Floral Motif & Paper Texture Overlay -->
-      <div class="absolute inset-0 z-10 pointer-events-none opacity-30" style="background-image: {{ $isCustomBg ? 'url(\'' . $customBgUrl . '\')' : 'var(--theme-bg-pattern)' }}; background-size: {{ $isCustomBg && $customBgStyle === 'cover' ? 'cover' : '64px 64px' }}; background-repeat: {{ $isCustomBg && $customBgStyle === 'cover' ? 'no-repeat' : 'repeat' }};"></div>
-      <div class="absolute inset-0 paper-texture opacity-20 z-10 pointer-events-none"></div>
-      <div class="absolute inset-3 rounded-[28px] z-10 pointer-events-none shadow-inner" style="border: 1px solid var(--cover-border-accent);"></div>
+      <!-- Watermark Motif & Gold Inner Border -->
+      <div class="absolute inset-0 z-10 pointer-events-none opacity-25" style="background-image: {{ $isCustomBg ? 'url(\'' . $customBgUrl . '\')' : 'var(--theme-bg-pattern)' }}; background-size: {{ $isCustomBg && $customBgStyle === 'cover' ? 'cover' : '64px 64px' }}; background-repeat: {{ $isCustomBg && $customBgStyle === 'cover' ? 'no-repeat' : 'repeat' }};"></div>
+      <div class="absolute inset-3 sm:inset-4 rounded-[32px] z-10 pointer-events-none shadow-inner" style="border: 1px solid var(--cover-border-accent);"></div>
 
       <!-- KONTEN SAMPUL -->
-      <div class="relative z-20 w-full h-full flex flex-col justify-between items-center py-2">
+      <div class="relative z-20 w-full h-full flex flex-col justify-between items-center py-3">
         
-        <!-- Ornamen Atas -->
-        <div class="space-y-1.5 pt-2">
-          <div class="flex items-center justify-center gap-2 text-xs drop-shadow" style="color: var(--cover-text-accent);">
-            <span>🌸</span>
-            <span class="text-[10px] font-display tracking-[0.35em] uppercase text-stone-200">The Wedding Of</span>
-            <span>🌸</span>
+        <!-- Header Atas: Monogram & Badge -->
+        <div class="space-y-2 pt-2">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-full border border-amber-300/40 bg-black/40 backdrop-blur-md shadow-lg text-lg">
+            💍
           </div>
-          <div class="w-20 h-[1px] mx-auto" style="background: linear-gradient(to right, transparent, var(--cover-text-accent), transparent);"></div>
+          <div class="flex items-center justify-center gap-2 drop-shadow">
+            <span class="text-[11px] font-display font-semibold tracking-[0.35em] uppercase text-stone-200">The Wedding Of</span>
+          </div>
+          <div class="w-16 h-[1px] mx-auto" style="background: linear-gradient(to right, transparent, var(--cover-text-accent), transparent);"></div>
         </div>
 
-        <!-- Tengah: Nama Pengantin & Nama Tamu -->
-        <div class="space-y-4 my-auto w-full px-2">
-          <div class="space-y-1">
-            <div class="text-4xl sm:text-5xl font-script leading-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]" style="color: var(--cover-text-accent); text-shadow: 0 4px 20px var(--cover-glow), 0 2px 6px rgba(0,0,0,0.9);">
+        <!-- Tengah: Nama Mempelai Cursive Kaligrafi & Kartu Tamu -->
+        <div class="space-y-5 my-auto w-full px-2">
+          <div class="space-y-1.5">
+            <div class="text-4xl sm:text-5xl font-script leading-tight" style="color: var(--cover-text-accent); text-shadow: 0 4px 22px var(--cover-glow), 0 2px 8px rgba(0,0,0,0.9);">
               <span>{{ $setting->groom_nickname }}</span>
               <span class="block text-2xl font-serif opacity-90 my-0.5">&amp;</span>
               <span>{{ $setting->bride_nickname }}</span>
             </div>
-            <p id="cover-sub-date" class="text-[11px] uppercase tracking-[0.25em] text-stone-300 font-display drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-              {{ \Carbon\Carbon::parse($setting->wedding_date)->format('d . m . Y') }}
-            </p>
+            <div class="inline-block px-4 py-1 rounded-full bg-black/40 backdrop-blur-sm border border-white/20">
+              <p id="cover-sub-date" class="text-[11px] uppercase tracking-[0.25em] text-stone-200 font-display">
+                {{ \Carbon\Carbon::parse($setting->wedding_date)->translatedFormat('l, d F Y') }}
+              </p>
+            </div>
           </div>
 
-          <!-- Kartu Tamu Glassmorphism Elegan -->
-          <div class="pt-2">
-            <p class="text-[9px] tracking-widest uppercase text-stone-300/80 mb-1.5 drop-shadow">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
-            <div class="inline-block px-5 py-2.5 rounded-2xl bg-black/60 backdrop-blur-md shadow-2xl" style="border: 1px solid var(--cover-border-accent); box-shadow: 0 4px 20px -2px var(--cover-glow);">
-              <span class="font-medium text-xs sm:text-sm text-stone-100 tracking-wide drop-shadow">{{ $guestName }}</span>
+          <!-- Kartu Tamu Glassmorphism Ultra-Clean -->
+          <div class="pt-2 max-w-[320px] mx-auto">
+            <p class="text-[10px] tracking-[0.2em] uppercase text-stone-300/80 mb-1.5 drop-shadow font-sans">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+            <div class="px-5 py-2.5 rounded-2xl bg-black/60 backdrop-blur-md shadow-2xl border" style="border-color: var(--cover-border-accent); box-shadow: 0 6px 25px -3px var(--cover-glow);">
+              <span class="font-semibold text-xs sm:text-sm text-stone-100 tracking-wide drop-shadow">{{ $guestName }}</span>
             </div>
           </div>
         </div>
 
         <!-- Bawah: Tombol Buka Undangan -->
-        <div class="w-full space-y-2 pb-1">
-          <button onclick="bukaUndangan()" class="btn-theme-cover w-full py-3.5 px-6 rounded-full font-semibold text-xs tracking-widest uppercase flex items-center justify-center gap-2 font-display">
+        <div class="w-full space-y-2 pb-2">
+          <button onclick="bukaUndangan()" class="btn-theme-cover w-full py-4 px-6 rounded-full font-semibold text-xs tracking-widest uppercase flex items-center justify-center gap-2 font-display">
             <span>💌</span> Buka Undangan
           </button>
           <p class="text-[10px] text-stone-300/80 italic drop-shadow">Sentuh untuk membuka lembaran undangan</p>
@@ -834,50 +1061,56 @@
 
     </div>
 
-    <!-- ================= ISI UTAMA UNDANGAN (SCROLLABLE) ================= -->
-    <div id="invitation-body" class="relative z-10 w-full h-full overflow-y-auto invitation-theme-target bg-transparent scroll-smooth">
+    <!-- ================= 📜 ISI UTAMA UNDANGAN ================= -->
+    <div id="invitation-body" class="relative z-10 w-full h-full overflow-y-auto invitation-theme-target bg-transparent scroll-smooth pb-10">
       
-      <!-- HERO SECTION -->
-      <section class="min-h-[460px] flex flex-col items-center justify-center text-center p-6 border-b border-stone-200/20 relative">
-        <div class="w-16 h-16 rounded-full border border-amber-500/30 flex items-center justify-center mb-4 text-xl shadow-inner bg-white/20 backdrop-blur">
-          💍
+      <!-- 1. HERO SECTION -->
+      <section id="hero" class="min-h-[500px] flex flex-col items-center justify-center text-center p-6 sm:p-8 border-b border-stone-200/20 relative">
+        <!-- Monogram Wreath Emblem -->
+        <div class="relative mb-4 flex items-center justify-center">
+          <div class="w-20 h-20 rounded-full border border-amber-500/30 flex items-center justify-center shadow-lg bg-white/20 backdrop-blur-md">
+            <span class="text-2xl font-serif font-bold tracking-tighter" style="color: var(--primary-accent);">
+              {{ mb_substr($setting->groom_nickname, 0, 1) }}&amp;{{ mb_substr($setting->bride_nickname, 0, 1) }}
+            </span>
+          </div>
         </div>
-        <p class="text-[11px] uppercase tracking-[0.3em] font-display opacity-75">Walimatul 'Ursy</p>
+
+        <p class="text-[11px] uppercase tracking-[0.35em] font-display opacity-80 mb-1">Walimatul 'Ursy</p>
         
-        <h1 class="text-4xl sm:text-5xl font-script mt-2 mb-3" style="color: var(--primary-accent);">
+        <h1 class="text-4xl sm:text-5xl font-script my-2" style="color: var(--primary-accent); text-shadow: 0 2px 12px var(--cover-glow);">
           <span>{{ $setting->groom_nickname }}</span> &amp; <span>{{ $setting->bride_nickname }}</span>
         </h1>
 
-        <div class="text-[11px] tracking-widest uppercase py-2 px-6 card-luxury-subtle font-display my-2 inline-block">
+        <div class="text-[11px] tracking-widest uppercase py-2 px-6 card-luxury-subtle font-display my-3 inline-block">
           <span>{{ \Carbon\Carbon::parse($setting->wedding_date)->translatedFormat('l, d F Y') }}</span>
         </div>
 
-        <!-- Countdown Timer -->
-        <div class="mt-7 grid grid-cols-4 gap-2 w-full max-w-[290px]">
-          <div class="p-2.5 rounded-2xl border border-stone-400/20 bg-black/5 backdrop-blur text-center shadow-sm">
-            <span id="timer-hari" class="block text-lg font-serif font-bold" style="color: var(--primary-accent);">00</span>
+        <!-- Live Countdown Timer -->
+        <div class="mt-6 grid grid-cols-4 gap-2 w-full max-w-[320px]">
+          <div class="p-3 rounded-2xl border border-stone-400/20 bg-black/10 backdrop-blur text-center shadow-sm">
+            <span id="timer-hari" class="block text-xl font-serif font-bold" style="color: var(--primary-accent);">00</span>
             <span class="text-[9px] uppercase tracking-wider opacity-70">Hari</span>
           </div>
-          <div class="p-2.5 rounded-2xl border border-stone-400/20 bg-black/5 backdrop-blur text-center shadow-sm">
-            <span id="timer-jam" class="block text-lg font-serif font-bold" style="color: var(--primary-accent);">00</span>
+          <div class="p-3 rounded-2xl border border-stone-400/20 bg-black/10 backdrop-blur text-center shadow-sm">
+            <span id="timer-jam" class="block text-xl font-serif font-bold" style="color: var(--primary-accent);">00</span>
             <span class="text-[9px] uppercase tracking-wider opacity-70">Jam</span>
           </div>
-          <div class="p-2.5 rounded-2xl border border-stone-400/20 bg-black/5 backdrop-blur text-center shadow-sm">
-            <span id="timer-menit" class="block text-lg font-serif font-bold" style="color: var(--primary-accent);">00</span>
+          <div class="p-3 rounded-2xl border border-stone-400/20 bg-black/10 backdrop-blur text-center shadow-sm">
+            <span id="timer-menit" class="block text-xl font-serif font-bold" style="color: var(--primary-accent);">00</span>
             <span class="text-[9px] uppercase tracking-wider opacity-70">Menit</span>
           </div>
-          <div class="p-2.5 rounded-2xl border border-stone-400/20 bg-black/5 backdrop-blur text-center shadow-sm">
-            <span id="timer-detik" class="block text-lg font-serif font-bold" style="color: var(--primary-accent);">00</span>
+          <div class="p-3 rounded-2xl border border-stone-400/20 bg-black/10 backdrop-blur text-center shadow-sm">
+            <span id="timer-detik" class="block text-xl font-serif font-bold" style="color: var(--primary-accent);">00</span>
             <span class="text-[9px] uppercase tracking-wider opacity-70">Detik</span>
           </div>
         </div>
       </section>
 
-      <!-- KUTIPAN SUCI -->
+      <!-- 2. KUTIPAN SUCI / AYAT SUCI -->
       @if($setting->quote)
       <section class="p-6 text-center">
         <div class="p-6 card-luxury space-y-3 relative overflow-hidden">
-          <div class="w-8 h-8 mx-auto rounded-full bg-stone-500/10 flex items-center justify-center text-sm shadow-inner" style="color: var(--primary-accent);">
+          <div class="w-9 h-9 mx-auto rounded-full bg-stone-500/10 flex items-center justify-center text-sm shadow-inner" style="color: var(--primary-accent);">
             ❦
           </div>
           <p class="text-xs sm:text-sm font-serif italic leading-relaxed opacity-95 px-2">
@@ -894,24 +1127,24 @@
       </section>
       @endif
 
-      <!-- PASANGAN MEMPELAI -->
-      <section class="p-6 space-y-5">
+      <!-- 3. PASANGAN MEMPELAI (BRIDE & GROOM) -->
+      <section id="mempelai" class="p-6 space-y-5">
         <div class="text-center space-y-1">
           <div class="text-[11px] font-display tracking-[0.25em] uppercase opacity-75">Bride &amp; Groom</div>
-          <h2 class="text-xl font-serif font-semibold tracking-wide" style="color: var(--primary-accent);">Mempelai Bahagia</h2>
+          <h2 class="text-2xl font-serif font-semibold tracking-wide" style="color: var(--primary-accent);">Mempelai Bahagia</h2>
           <p class="text-xs opacity-75">Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan</p>
         </div>
 
         <!-- Mempelai Wanita -->
-        <div class="p-6 card-luxury text-center space-y-3 relative">
-          <div class="w-20 h-20 mx-auto rounded-full p-1 shadow-lg bg-white/40 flex items-center justify-center ring-2 ring-amber-400/30">
-            <div class="w-full h-full rounded-full bg-stone-100 flex items-center justify-center text-3xl shadow-inner">
+        <div class="p-6 card-luxury text-center space-y-3.5 relative">
+          <div class="w-24 h-24 mx-auto rounded-full p-1.5 shadow-xl bg-white/40 flex items-center justify-center ring-2" style="border-color: var(--primary-accent);">
+            <div class="w-full h-full rounded-full bg-stone-100 flex items-center justify-center text-4xl shadow-inner">
               👰
             </div>
           </div>
           <div class="space-y-1">
-            <h3 class="text-xl font-serif font-bold tracking-wide" style="color: var(--primary-accent);">{{ $setting->bride_name }}</h3>
-            <p class="text-[11px] opacity-75 font-medium">{{ $setting->bride_child_order ?? 'Putri dari' }}</p>
+            <h3 class="text-2xl font-serif font-bold tracking-wide" style="color: var(--primary-accent);">{{ $setting->bride_name }}</h3>
+            <p class="text-[11px] opacity-75 font-medium">{{ $setting->bride_child_order ?? 'Putri tercinta dari' }}</p>
             <p class="text-xs font-semibold">{{ $setting->bride_parents }}</p>
           </div>
         </div>
@@ -919,67 +1152,70 @@
         <div class="text-center text-3xl font-script py-1" style="color: var(--primary-accent);">&amp;</div>
 
         <!-- Mempelai Pria -->
-        <div class="p-6 card-luxury text-center space-y-3 relative">
-          <div class="w-20 h-20 mx-auto rounded-full p-1 shadow-lg bg-white/40 flex items-center justify-center ring-2 ring-amber-400/30">
-            <div class="w-full h-full rounded-full bg-stone-100 flex items-center justify-center text-3xl shadow-inner">
+        <div class="p-6 card-luxury text-center space-y-3.5 relative">
+          <div class="w-24 h-24 mx-auto rounded-full p-1.5 shadow-xl bg-white/40 flex items-center justify-center ring-2" style="border-color: var(--primary-accent);">
+            <div class="w-full h-full rounded-full bg-stone-100 flex items-center justify-center text-4xl shadow-inner">
               🤵
             </div>
           </div>
           <div class="space-y-1">
-            <h3 class="text-xl font-serif font-bold tracking-wide" style="color: var(--primary-accent);">{{ $setting->groom_name }}</h3>
-            <p class="text-[11px] opacity-75 font-medium">{{ $setting->groom_child_order ?? 'Putra dari' }}</p>
+            <h3 class="text-2xl font-serif font-bold tracking-wide" style="color: var(--primary-accent);">{{ $setting->groom_name }}</h3>
+            <p class="text-[11px] opacity-75 font-medium">{{ $setting->groom_child_order ?? 'Putra tercinta dari' }}</p>
             <p class="text-xs font-semibold">{{ $setting->groom_parents }}</p>
           </div>
         </div>
       </section>
 
-      <!-- RANGKAIAN ACARA -->
-      <section class="p-6 space-y-4">
+      <!-- 4. RANGKAIAN ACARA (SAVE THE DATE) -->
+      <section id="acara" class="p-6 space-y-4">
         <div class="text-center space-y-1">
           <div class="text-[11px] font-display tracking-[0.25em] uppercase opacity-75">Save The Date</div>
-          <h2 class="text-xl font-serif font-semibold tracking-wide" style="color: var(--primary-accent);">Rangkaian Acara</h2>
+          <h2 class="text-2xl font-serif font-semibold tracking-wide" style="color: var(--primary-accent);">Rangkaian Acara</h2>
           <p class="text-xs opacity-75">Insya Allah akan diselenggarakan pada:</p>
         </div>
 
-        <!-- Card Akad -->
-        <div class="p-5 card-luxury space-y-3 relative">
+        <!-- Card Akad Nikah -->
+        <div class="p-6 card-luxury space-y-3 relative">
           <div class="flex justify-between items-center border-b border-stone-400/20 pb-2.5">
             <span class="font-serif font-bold text-lg" style="color: var(--primary-accent);">{{ $setting->akad_title }}</span>
             <span class="text-[10px] px-3 py-0.5 rounded-full font-semibold border border-current bg-amber-500/10" style="color: var(--primary-accent);">Sakral</span>
           </div>
-          <div class="text-xs space-y-2 opacity-95 pt-0.5">
+          <div class="text-xs space-y-2.5 opacity-95 pt-0.5">
             <div class="flex items-center gap-2.5">
-              <span class="text-sm">🗓️</span> <span class="font-medium">{{ \Carbon\Carbon::parse($setting->akad_date)->translatedFormat('l, d F Y') }}</span>
+              <span class="text-base">🗓️</span> <span class="font-medium">{{ \Carbon\Carbon::parse($setting->akad_date)->translatedFormat('l, d F Y') }}</span>
             </div>
             <div class="flex items-center gap-2.5">
-              <span class="text-sm">⏰</span> <span>{{ $setting->akad_time }}</span>
+              <span class="text-base">⏰</span> <span>{{ $setting->akad_time }}</span>
             </div>
             <div class="flex items-start gap-2.5">
-              <span class="text-sm">🏛️</span> <span>{{ $setting->akad_location }}</span>
+              <span class="text-base">🏛️</span> <span>{{ $setting->akad_location }}</span>
             </div>
+            @if(!empty($setting->akad_address))
+            <p class="text-[11px] opacity-75 pl-6">{{ $setting->akad_address }}</p>
+            @endif
           </div>
         </div>
 
-        <!-- Card Resepsi -->
-        <div class="p-5 card-luxury space-y-3 relative">
+        <!-- Card Resepsi Pernikahan -->
+        <div class="p-6 card-luxury space-y-3 relative">
           <div class="flex justify-between items-center border-b border-stone-400/20 pb-2.5">
             <span class="font-serif font-bold text-lg" style="color: var(--primary-accent);">{{ $setting->reception_title }}</span>
             <span class="text-[10px] px-3 py-0.5 rounded-full font-semibold border border-current bg-amber-500/10" style="color: var(--primary-accent);">Perayaan</span>
           </div>
-          <div class="text-xs space-y-2 opacity-95 pt-0.5">
+          <div class="text-xs space-y-2.5 opacity-95 pt-0.5">
             <div class="flex items-center gap-2.5">
-              <span class="text-sm">🗓️</span> <span class="font-medium">{{ \Carbon\Carbon::parse($setting->reception_date)->translatedFormat('l, d F Y') }}</span>
+              <span class="text-base">🗓️</span> <span class="font-medium">{{ \Carbon\Carbon::parse($setting->reception_date)->translatedFormat('l, d F Y') }}</span>
             </div>
             <div class="flex items-center gap-2.5">
-              <span class="text-sm">⏰</span> <span>{{ $setting->reception_time }}</span>
+              <span class="text-base">⏰</span> <span>{{ $setting->reception_time }}</span>
             </div>
             <div class="flex items-start gap-2.5">
-              <span class="text-sm">🏛️</span> <span>{{ $setting->reception_location }}</span>
+              <span class="text-base">🏛️</span> <span>{{ $setting->reception_location }}</span>
             </div>
           </div>
         </div>
 
-        <!-- Lokasi & Peta -->
+        <!-- Lokasi Peta & Tombol Interaktif -->
         <div class="p-6 card-luxury text-center space-y-3 relative">
           <div class="w-10 h-10 mx-auto rounded-full bg-stone-500/10 flex items-center justify-center text-lg shadow-inner" style="color: var(--primary-accent);">
             🏛️
@@ -989,31 +1225,100 @@
             {{ $setting->reception_address }}
           </p>
           <div class="pt-2 flex flex-col gap-2.5">
-            <button onclick="simpanKeKalender()" class="btn-theme-secondary w-full py-2.5 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 shadow-sm">
+            <button onclick="simpanKeKalender()" class="btn-theme-secondary w-full py-3 rounded-xl text-xs font-medium flex items-center justify-center gap-2 shadow-sm">
               <span>📅</span> Tambahkan ke Kalender (.ics)
             </button>
-            <button onclick="bukaPetunjukMaps('{{ urlencode($setting->reception_location . ' ' . $setting->reception_address) }}', '{{ $setting->maps_url }}')" class="btn-theme-primary w-full py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 shadow">
+            <button onclick="bukaPetunjukMaps('{{ urlencode($setting->reception_location . ' ' . $setting->reception_address) }}', '{{ $setting->maps_url }}')" class="btn-theme-primary w-full py-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 shadow">
               <span>📍</span> Buka Petunjuk Google Maps
             </button>
           </div>
         </div>
       </section>
 
-      <!-- GALERI FOTO -->
+      <!-- 5. LOVE STORY (KISAH PERJALANAN CINTA) -->
+      <section id="kisah" class="p-6 space-y-5">
+        <div class="text-center space-y-1">
+          <div class="text-[11px] font-display tracking-[0.25em] uppercase opacity-75">Love Story</div>
+          <h2 class="text-2xl font-serif font-semibold tracking-wide" style="color: var(--primary-accent);">Kisah Cinta Kami</h2>
+          <p class="text-xs opacity-75">Untaian cerita perjalanan kasih hingga menuju pelaminan</p>
+        </div>
+
+        <div class="relative pl-8 space-y-5">
+          <div class="timeline-line"></div>
+
+          <!-- Step 1 -->
+          <div class="relative card-luxury p-4 space-y-1">
+            <div class="absolute -left-[39px] top-4 w-7 h-7 rounded-full bg-stone-900 border-2 border-amber-400 flex items-center justify-center text-xs shadow">
+              💫
+            </div>
+            <div class="flex items-center justify-between">
+              <h4 class="font-serif font-bold text-sm" style="color: var(--primary-accent);">Pertama Bertemu</h4>
+              <span class="text-[10px] font-mono opacity-60">Awal Kisah</span>
+            </div>
+            <p class="text-[11px] opacity-80 leading-relaxed">
+              Takdir mempertemukan kami di sebuah momen sederhana yang tak pernah terduga, membuka pintu perkenalan dan percakapan manis pertama.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="relative card-luxury p-4 space-y-1">
+            <div class="absolute -left-[39px] top-4 w-7 h-7 rounded-full bg-stone-900 border-2 border-amber-400 flex items-center justify-center text-xs shadow">
+              💖
+            </div>
+            <div class="flex items-center justify-between">
+              <h4 class="font-serif font-bold text-sm" style="color: var(--primary-accent);">Menjalin Komitmen</h4>
+              <span class="text-[10px] font-mono opacity-60">Perjalanan</span>
+            </div>
+            <p class="text-[11px] opacity-80 leading-relaxed">
+              Saling memahami, mendukung dalam suka dan duka, serta meyakini bahwa hati kami ditakdirkan untuk melangkah bersama.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="relative card-luxury p-4 space-y-1">
+            <div class="absolute -left-[39px] top-4 w-7 h-7 rounded-full bg-stone-900 border-2 border-amber-400 flex items-center justify-center text-xs shadow">
+              💍
+            </div>
+            <div class="flex items-center justify-between">
+              <h4 class="font-serif font-bold text-sm" style="color: var(--primary-accent);">Hari Lamaran</h4>
+              <span class="text-[10px] font-mono opacity-60">Khitbah</span>
+            </div>
+            <p class="text-[11px] opacity-80 leading-relaxed">
+              Dengan restu kedua orang tua dan keluarga besar, ikatan suci lamaran diresmikan sebagai wujud keseriusan cinta kami.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="relative card-luxury p-4 space-y-1">
+            <div class="absolute -left-[39px] top-4 w-7 h-7 rounded-full bg-stone-900 border-2 border-amber-400 flex items-center justify-center text-xs shadow">
+              👰
+            </div>
+            <div class="flex items-center justify-between">
+              <h4 class="font-serif font-bold text-sm" style="color: var(--primary-accent);">Menuju Pelaminan</h4>
+              <span class="text-[10px] font-mono opacity-60">Hari Bahagia</span>
+            </div>
+            <p class="text-[11px] opacity-80 leading-relaxed">
+              Memulai lembaran ibadah terpanjang seumur hidup, membangun keluarga yang sakinah, mawaddah, wa rahmah.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. GALERI FOTO (GALLERY & LIGHTBOX) -->
       @if(!empty($setting->gallery_photos) && count($setting->gallery_photos) > 0)
-      <section class="p-6 space-y-4">
+      <section id="galeri" class="p-6 space-y-4">
         <div class="text-center space-y-1">
           <div class="text-[11px] font-display tracking-[0.25em] uppercase opacity-75">Our Memories</div>
-          <h2 class="text-xl font-serif font-semibold tracking-wide" style="color: var(--primary-accent);">Galeri Momen Bahagia</h2>
+          <h2 class="text-2xl font-serif font-semibold tracking-wide" style="color: var(--primary-accent);">Galeri Momen Bahagia</h2>
           <p class="text-xs opacity-75">Potret perjalanan cinta dan kebersamaan kami</p>
         </div>
 
-        <!-- Container Grid Foto -->
+        <!-- Grid Foto Masonry / Aesthetic -->
         <div class="grid grid-cols-2 gap-2.5">
           @foreach($setting->gallery_photos as $idx => $photo)
             <div onclick="openLightboxIndex({{ $idx }})" class="group relative rounded-2xl overflow-hidden border border-stone-400/25 bg-black/10 cursor-pointer shadow-sm hover:shadow-md transition duration-300 {{ ($idx % 3 === 0 && count($setting->gallery_photos) > 2) ? 'col-span-2 aspect-[16/10]' : 'aspect-square' }}">
               <img src="{{ $photo['url'] }}" alt="{{ $photo['caption'] ?? '' }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-2.5">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-3">
                 <span class="text-[10px] text-white font-medium truncate drop-shadow">{{ $photo['caption'] ?? '' }}</span>
               </div>
             </div>
@@ -1023,21 +1328,21 @@
       </section>
       @endif
 
-      <!-- DIGITAL GIFT / AMPLOP CASHLESS & KADO FISIK -->
+      <!-- 7. DIGITAL GIFT / AMPLOP CASHLESS & KADO FISIK -->
       @php
         $bankAccounts = $setting->bank_accounts_list;
         $hasGiftAddress = !empty(trim($setting->gift_recipient_address ?? ''));
         $hasAnyGift = (!empty($bankAccounts) && count($bankAccounts) > 0) || $hasGiftAddress;
       @endphp
       @if($hasAnyGift)
-      <section class="p-6 space-y-3.5">
+      <section id="kado" class="p-6 space-y-4">
         <div class="text-center space-y-1">
           <div class="text-[11px] font-display tracking-[0.25em] uppercase opacity-75">Wedding Gift</div>
-          <h2 class="text-xl font-serif font-semibold tracking-wide" style="color: var(--primary-accent);">Tanda Kasih</h2>
+          <h2 class="text-2xl font-serif font-semibold tracking-wide" style="color: var(--primary-accent);">Tanda Kasih</h2>
           <p class="text-xs opacity-75">Bagi keluarga dan sahabat yang ingin memberikan tanda kasih &amp; kado:</p>
         </div>
 
-        <div class="space-y-3">
+        <div class="space-y-3.5">
           <!-- 1. Rekening Bank & E-Wallet (Amplop Cashless) -->
           @foreach($bankAccounts as $idx => $acc)
             @php
@@ -1053,7 +1358,7 @@
                 </div>
                 <span class="text-[10px] px-2.5 py-0.5 rounded-full font-mono font-medium border border-current opacity-80" style="color: var(--primary-accent);">AMPLOP CASHLESS</span>
               </div>
-              <div class="p-3 rounded-xl bg-black/10 border border-stone-400/20 backdrop-blur">
+              <div class="p-3.5 rounded-xl bg-black/10 border border-stone-400/20 backdrop-blur">
                 <span class="text-[9px] uppercase tracking-wider block opacity-70 mb-0.5">Nomor Rekening / No. E-Wallet:</span>
                 <span class="font-mono text-lg font-bold tracking-wider block select-all">{{ $bNorek }}</span>
               </div>
@@ -1069,7 +1374,7 @@
             </div>
           @endforeach
 
-          <!-- 2. Kartu Pengiriman Kado Fisik (Jika Alamat Diisi) -->
+          <!-- 2. Kartu Pengiriman Kado Fisik -->
           @if($hasGiftAddress)
             @php
               $recName = $setting->gift_recipient_name ?? ($setting->bride_nickname . ' / ' . $setting->groom_nickname);
@@ -1136,11 +1441,11 @@
       </section>
       @endif
 
-      <!-- UCAPAN & KONFIRMASI KEHADIRAN (RSVP) -->
-      <section class="p-6 space-y-4">
+      <!-- 8. RSVP & UCAPAN TAMU (GUESTBOOK & DOA RESTU) -->
+      <section id="ucapan" class="p-6 space-y-4">
         <div class="text-center space-y-1">
           <div class="text-[11px] font-display tracking-[0.25em] uppercase opacity-75">RSVP &amp; Wishes</div>
-          <h2 class="text-xl font-serif font-semibold tracking-wide" style="color: var(--primary-accent);">Konfirmasi Kehadiran &amp; Doa</h2>
+          <h2 class="text-2xl font-serif font-semibold tracking-wide" style="color: var(--primary-accent);">Konfirmasi Kehadiran &amp; Doa</h2>
           <p class="text-xs opacity-75">Mohon konfirmasi kehadiran Bapak/Ibu/Saudara/i dan berikan doa restu</p>
         </div>
 
@@ -1241,7 +1546,7 @@
                   </div>
                   <span class="text-[10px] opacity-60 flex-shrink-0">{{ $wish->created_at->diffForHumans() }}</span>
                 </div>
-                <p class="opacity-90 leading-relaxed text-[11px] pl-[42px]">{{ $wish->message }}</p>
+                <p class="opacity-90 leading-relaxed text-[11px] pl-[46px]">{{ $wish->message }}</p>
               </div>
             @empty
               <div id="no-wishes-msg" class="p-6 text-center card-luxury-subtle space-y-1">
@@ -1254,21 +1559,26 @@
         </div>
       </section>
 
-      <!-- FOOTER UNDANGAN -->
-      <footer class="p-8 text-center border-t border-stone-300/20 bg-black/5 space-y-2">
+      <!-- 9. PROTOKOL & DOA PENUTUP -->
+      <footer class="p-8 text-center border-t border-stone-300/20 bg-black/10 space-y-3">
+        <div class="w-12 h-12 mx-auto rounded-full border border-amber-500/30 flex items-center justify-center text-xl shadow-inner bg-white/10 backdrop-blur">
+          🕊️
+        </div>
         <div class="text-3xl font-script" style="color: var(--primary-accent);">
           <span>{{ $setting->groom_nickname }}</span> &amp; <span>{{ $setting->bride_nickname }}</span>
         </div>
-        <p class="text-[11px] opacity-75">Merupakan kehormatan & kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.</p>
+        <p class="text-[11px] opacity-80 max-w-[320px] mx-auto leading-relaxed">
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+        </p>
         
-        <div class="pt-4 flex items-center justify-center gap-4 text-[10px] opacity-40">
-          <span>Copyright © 2026 Wedding-Invitation. All Rights Reserved</span>
+        <div class="pt-4 flex items-center justify-center gap-4 text-[10px] opacity-50 font-sans">
+          <span>Copyright &copy; 2026 Wedding-Invitation. All Rights Reserved</span>
         </div>
       </footer>
 
     </div>
 
-    <!-- LIGHTBOX MODAL PERBESAR & GESER FOTO (SLIDER) -->
+    <!-- ================= 📸 LIGHTBOX MODAL PERBESAR FOTO ================= -->
     <div id="gallery-lightbox" class="absolute inset-0 z-50 bg-black/95 backdrop-blur-md hidden flex-col items-center justify-between p-4 sm:p-6 transition-all select-none">
       
       <!-- Top Bar: Counter & Close Button -->
@@ -1283,17 +1593,14 @@
 
       <!-- Main Slider Area with Nav Buttons -->
       <div class="relative w-full flex-1 flex items-center justify-center my-auto overflow-hidden" id="lightbox-touch-area">
-        <!-- Tombol Prev -->
         <button onclick="prevLightboxImage()" class="absolute left-2 sm:left-4 z-20 w-10 h-10 rounded-full bg-black/50 text-white border border-white/20 flex items-center justify-center hover:bg-black/80 active:scale-90 transition backdrop-blur text-xl shadow-lg" title="Foto Sebelumnya">
           ❮
         </button>
 
-        <!-- Container Gambar -->
         <div class="max-w-full max-h-[75vh] flex items-center justify-center p-1">
           <img id="lightbox-img" src="" alt="Foto Galeri" class="max-w-full max-h-[72vh] object-contain rounded-2xl shadow-2xl transition-all duration-300 transform">
         </div>
 
-        <!-- Tombol Next -->
         <button onclick="nextLightboxImage()" class="absolute right-2 sm:right-4 z-20 w-10 h-10 rounded-full bg-black/50 text-white border border-white/20 flex items-center justify-center hover:bg-black/80 active:scale-90 transition backdrop-blur text-xl shadow-lg" title="Foto Selanjutnya">
           ❯
         </button>
@@ -1302,7 +1609,7 @@
       <!-- Bottom Bar: Caption & Gesture Helper -->
       <div class="w-full text-center pb-2 z-10 space-y-1">
         <p id="lightbox-caption" class="text-stone-200 text-xs sm:text-sm font-medium tracking-wide drop-shadow"></p>
-        <p class="text-[10px] text-stone-400/80 italic">👈 Geser layar atau gunakan tombol panah untuk foto lainnya 👉</p>
+        <p class="text-[10px] text-stone-400/80 italic">👈 Geser layar atau sentuh panah untuk foto lainnya 👉</p>
       </div>
     </div>
 
@@ -1313,7 +1620,7 @@
     Notifikasi
   </div>
 
-  <!-- SCRIPT ENGINE -->
+  <!-- ================= ⚙️ SCRIPT ENGINE ================= -->
   <script>
     const weddingConfig = {
       targetDate: "{{ $setting->wedding_date }}T08:00:00",
@@ -1365,7 +1672,17 @@
       document.getElementById('invitation-body').scrollTop = 0;
     }
 
-    /* Audio Engine (Supports YouTube IFrame Player API, HTML5 Audio, & WebAudio Synth) */
+    /* Scroll To Specific Section */
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      const container = document.getElementById('invitation-body');
+      if (el && container) {
+        const top = el.offsetTop - 20;
+        container.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    }
+
+    /* Audio Engine (Supports YouTube IFrame API, HTML5 Audio & WebAudio Synth) */
     const rawMusicUrl = @json($setting->music_url ?? '');
     const audioPlayer = document.getElementById('bg-audio-player');
     let isAudioPlaying = false;
@@ -1374,7 +1691,6 @@
     let masterGainNode = null;
     const melodyNotes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 659.25, 587.33];
 
-    // YouTube Video ID Extractor (Supports watch, short link, shorts, embed, or direct ID)
     function extractYouTubeVideoId(url) {
       if (!url) return null;
       url = url.trim();
@@ -1388,7 +1704,6 @@
     let ytPlayerReady = false;
     let pendingAudioPlay = false;
 
-    // Asynchronously load YouTube IFrame API if YouTube URL is detected
     if (ytVideoId) {
       const tag = document.createElement('script');
       tag.src = "https://www.youtube.com/iframe_api";
@@ -1435,31 +1750,30 @@
               }
             },
             'onError': function(event) {
-              console.warn("YouTube player error/restriction, falling back to synth:", event);
+              console.warn("YouTube player restriction, fallback to synth:", event);
               startSynthMusic();
             }
           }
         });
       } catch(e) {
-        console.warn("YouTube player initialization error:", e);
+        console.warn("YouTube player init error:", e);
       }
     };
 
     function updateAudioUI(playing) {
       isAudioPlaying = playing;
       const floatBtn = document.getElementById('floating-music-btn');
-      const floatIcon = document.getElementById('floating-music-icon');
+      const musicNote = document.getElementById('music-note-icon');
       
-      if (floatIcon) {
-        floatIcon.textContent = playing ? '🎵' : '🔇';
-      }
       if (floatBtn) {
         if (playing) {
-          floatBtn.classList.add('is-playing');
-          floatBtn.setAttribute('title', 'Jeda Musik (Pause)');
+          floatBtn.classList.add('is-spinning');
+          floatBtn.setAttribute('title', 'Jeda Musik');
+          if (musicNote) musicNote.classList.remove('opacity-0');
         } else {
-          floatBtn.classList.remove('is-playing');
-          floatBtn.setAttribute('title', 'Putar Musik (Play)');
+          floatBtn.classList.remove('is-spinning');
+          floatBtn.setAttribute('title', 'Putar Musik');
+          if (musicNote) musicNote.classList.add('opacity-0');
         }
       }
     }
@@ -1506,7 +1820,6 @@
         let step = 0;
         if (synthInterval) clearInterval(synthInterval);
         
-        // Play first note right away
         const firstNote = melodyNotes[0];
         playSynthTone(firstNote, 2.2);
         playSynthTone(firstNote * 0.5, 3.0);
@@ -1548,10 +1861,8 @@
     }
 
     function startAudioPlayback() {
-      // Ensure any synth is clean before starting
       stopSynthMusic();
 
-      // Priority 1: YouTube Iframe Player
       if (ytVideoId) {
         if (ytPlayerReady && ytPlayer && ytPlayer.playVideo) {
           try {
@@ -1559,18 +1870,16 @@
             updateAudioUI(true);
             pendingAudioPlay = false;
           } catch(e) {
-            console.warn("YouTube play exception, fallback to synth:", e);
+            console.warn("YouTube play error, fallback:", e);
             startSynthMusic();
           }
         } else {
-          // Flag pending play when YouTube IFrame API finishes loading
           pendingAudioPlay = true;
           updateAudioUI(true);
         }
         return;
       }
 
-      // Priority 2: Standard HTML5 Audio (Uploaded MP3 or Direct Audio URL)
       const audioSrc = audioPlayer ? audioPlayer.getAttribute('src') : null;
       if (audioSrc && audioSrc.trim() !== '') {
         const playPromise = audioPlayer.play();
@@ -1578,7 +1887,7 @@
           playPromise.then(() => {
             updateAudioUI(true);
           }).catch((err) => {
-            console.warn("HTML5 audio playback blocked/failed, falling back to WebAudio synth:", err);
+            console.warn("HTML5 audio playback failed, fallback:", err);
             startSynthMusic();
           });
         } else {
@@ -1587,40 +1896,31 @@
         return;
       }
 
-      // Priority 3: Fallback to harmonious Web Audio synth melody
       startSynthMusic();
     }
 
     function pauseAudioPlayback() {
       pendingAudioPlay = false;
 
-      // 1. Pause YouTube Player
       if (ytVideoId && ytPlayer && ytPlayerReady && ytPlayer.pauseVideo) {
         try {
           ytPlayer.pauseVideo();
         } catch (e) {}
       }
 
-      // 2. Pause HTML5 Audio Element
       if (audioPlayer) {
         try {
           audioPlayer.pause();
         } catch (e) {}
       }
 
-      // 3. Stop and silence Web Audio Synth
       stopSynthMusic();
-
-      // 4. Update UI state to paused
       updateAudioUI(false);
     }
 
     function toggleBackgroundAudio(e) {
-      if (e) {
-        e.stopPropagation();
-      }
+      if (e) e.stopPropagation();
 
-      // Check real playing state across YouTube, HTML5 audio and synth
       const isYtPlaying = ytVideoId && ytPlayer && ytPlayerReady && ytPlayer.getPlayerState && ytPlayer.getPlayerState() === YT.PlayerState.PLAYING;
       const isHtmlAudioPlaying = audioPlayer && !audioPlayer.paused && audioPlayer.currentTime > 0;
       const isSynthPlaying = synthInterval !== null || (audioCtx && audioCtx.state === 'running' && isAudioPlaying);
@@ -1638,11 +1938,8 @@
       audioPlayer.addEventListener('play', () => updateAudioUI(true));
       audioPlayer.addEventListener('pause', () => updateAudioUI(false));
       audioPlayer.addEventListener('ended', () => {
-        if (audioPlayer.loop) {
-          audioPlayer.play();
-        } else {
-          updateAudioUI(false);
-        }
+        if (audioPlayer.loop) audioPlayer.play();
+        else updateAudioUI(false);
       });
     }
 
@@ -1890,7 +2187,7 @@
       initParticles();
     });
 
-    /* Lightbox Modal Slider & Gesture Engine */
+    /* Lightbox Modal Slider */
     const galleryItems = @json($setting->gallery_photos ?? []);
     let currentLightboxIdx = 0;
     let touchStartX = 0;
@@ -1943,21 +2240,15 @@
       lightbox.classList.remove('flex');
     }
 
-    // Keyboard navigation (ArrowLeft, ArrowRight, Escape)
     document.addEventListener('keydown', (e) => {
       const lightbox = document.getElementById('gallery-lightbox');
       if (lightbox && !lightbox.classList.contains('hidden')) {
-        if (e.key === 'ArrowLeft') {
-          prevLightboxImage();
-        } else if (e.key === 'ArrowRight') {
-          nextLightboxImage();
-        } else if (e.key === 'Escape') {
-          closeLightbox();
-        }
+        if (e.key === 'ArrowLeft') prevLightboxImage();
+        else if (e.key === 'ArrowRight') nextLightboxImage();
+        else if (e.key === 'Escape') closeLightbox();
       }
     });
 
-    // Touch / Swipe Gestures on Mobile
     const touchArea = document.getElementById('lightbox-touch-area');
     if (touchArea) {
       touchArea.addEventListener('touchstart', (e) => {
@@ -1971,15 +2262,9 @@
         const diffX = touchEndX - touchStartX;
         const diffY = touchEndY - touchStartY;
 
-        // Validasi geser horizontal
         if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY)) {
-          if (diffX > 0) {
-            // Geser ke kanan -> Foto sebelumnya
-            prevLightboxImage();
-          } else {
-            // Geser ke kiri -> Foto berikutnya
-            nextLightboxImage();
-          }
+          if (diffX > 0) prevLightboxImage();
+          else nextLightboxImage();
         }
       }, { passive: true });
     }
@@ -2117,7 +2402,7 @@
               </div>
               <span class="text-[10px] opacity-60 flex-shrink-0">Baru saja</span>
             </div>
-            <p class="opacity-90 leading-relaxed text-[11px] pl-[42px]">${escapeHtml(data.wish.message)}</p>
+            <p class="opacity-90 leading-relaxed text-[11px] pl-[46px]">${escapeHtml(data.wish.message)}</p>
           `;
           container.insertBefore(item, container.firstChild);
           inpPesan.value = '';

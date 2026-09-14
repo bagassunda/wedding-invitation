@@ -8,8 +8,10 @@ use App\Http\Controllers\Admin\GuestController;
 use App\Http\Controllers\Admin\WishController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\PasswordController;
-
+use App\Http\Controllers\Admin\PricingController;
 use App\Http\Controllers\Admin\EventController;
+use App\Http\Controllers\Admin\TestimonialController;
+use App\Http\Controllers\Admin\WhatsappTemplateController;
 use App\Http\Controllers\GuestGeneratorController;
 
 /*
@@ -85,11 +87,39 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('password', [PasswordController::class, 'edit'])->name('password.edit');
     Route::put('password', [PasswordController::class, 'update'])->name('password.update');
     Route::put('profile', [PasswordController::class, 'updateProfile'])->name('profile.update');
+
+    // Manajemen Paket Harga & Halaman Promosi
+    Route::get('pricing', [PricingController::class, 'index'])->name('pricing.index');
+    Route::post('pricing/settings', [PricingController::class, 'updateSettings'])->name('pricing.settings');
+    Route::post('pricing/packages', [PricingController::class, 'storePackage'])->name('pricing.packages.store');
+    Route::put('pricing/packages/{package}', [PricingController::class, 'updatePackage'])->name('pricing.packages.update');
+    Route::delete('pricing/packages/{package}', [PricingController::class, 'destroyPackage'])->name('pricing.packages.destroy');
+
+    // Moderasi Testimoni & Ulasan Klien
+    Route::get('testimonials', [TestimonialController::class, 'index'])->name('testimonials.index');
+    Route::post('testimonials', [TestimonialController::class, 'store'])->name('testimonials.store');
+    Route::put('testimonials/{testimonial}', [TestimonialController::class, 'update'])->name('testimonials.update');
+    Route::delete('testimonials/{testimonial}', [TestimonialController::class, 'destroy'])->name('testimonials.destroy');
+    Route::patch('testimonials/{testimonial}/toggle-approval', [TestimonialController::class, 'toggleApproval'])->name('testimonials.toggle_approval');
+    Route::patch('testimonials/{testimonial}/toggle-featured', [TestimonialController::class, 'toggleFeatured'])->name('testimonials.toggle_featured');
+
+    // Template Pesan WhatsApp Pemesanan (Khusus Admin)
+    Route::get('whatsapp-template', [WhatsappTemplateController::class, 'index'])->name('whatsapp-template.index');
+    Route::post('whatsapp-template', [WhatsappTemplateController::class, 'update'])->name('whatsapp-template.update');
+    Route::post('whatsapp-template/reset', [WhatsappTemplateController::class, 'reset'])->name('whatsapp-template.reset');
 });
+
+// Halaman Promosi, Pricelist & Paket Harga Undangan Digital
+Route::get('/pricing', [InvitationController::class, 'pricing'])->name('pricing');
+Route::post('/pricing/testimonial', [InvitationController::class, 'submitTestimonial'])->name('pricing.testimonial');
+Route::get('/harga', [InvitationController::class, 'pricing'])->name('pricing.harga');
+Route::get('/promo', [InvitationController::class, 'pricing'])->name('pricing.promo');
+Route::get('/paket', [InvitationController::class, 'pricing'])->name('pricing.paket');
 
 // Halaman Utama Undangan Pengunjung (Publik) & Undangan Khusus Acara via Slug
 Route::get('/', [InvitationController::class, 'index'])->name('invitation.index');
 Route::post('/wish', [InvitationController::class, 'sendWish'])->name('invitation.wish');
-Route::get('/{slug}', [InvitationController::class, 'index'])->name('invitation.slug')->where('slug', '^(?!admin|generator|login|logout|api|_debugbar).*$');
-Route::post('/{slug}/wish', [InvitationController::class, 'sendWish'])->name('invitation.slug.wish')->where('slug', '^(?!admin|generator|login|logout|api|_debugbar).*$');
+Route::get('/{slug}', [InvitationController::class, 'index'])->name('invitation.slug')->where('slug', '^(?!admin|generator|login|logout|pricing|harga|promo|paket|api|_debugbar).*$');
+Route::post('/{slug}/wish', [InvitationController::class, 'sendWish'])->name('invitation.slug.wish')->where('slug', '^(?!admin|generator|login|logout|pricing|harga|promo|paket|api|_debugbar).*$');
+
 

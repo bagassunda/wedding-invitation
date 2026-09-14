@@ -5,10 +5,76 @@ namespace App\Http\Controllers;
 use App\Models\EventSetting;
 use App\Models\Guest;
 use App\Models\Wish;
+use App\Models\PricingPackage;
+use App\Models\PromoSetting;
+use App\Models\Testimonial;
 use Illuminate\Http\Request;
 
 class InvitationController extends Controller
 {
+    /**
+     * Show the promotional & pricing landing page for wedding invitations.
+     */
+    public function pricing()
+    {
+        $defaultEvent = EventSetting::where('is_active', true)->first() ?? EventSetting::getSettings();
+        $packages = PricingPackage::getActivePackages();
+        $promoSettings = PromoSetting::getSettings();
+
+        // Hitung dinamis pasangan berbahagia dari total klien terdaftar di database
+        $totalEvents = EventSetting::count();
+        $happyCouplesCount = $totalEvents >= 500 ? $totalEvents : (500 + $totalEvents);
+
+        // Ambil ulasan/testimoni positif yang telah disetujui oleh admin
+        $testimonials = Testimonial::getApproved();
+
+        // Template formulir pemesanan WhatsApp
+        $orderTemplate = $promoSettings->getOrderTemplate();
+
+        return view('pricing', compact(
+            'defaultEvent', 
+            'packages', 
+            'promoSettings', 
+            'happyCouplesCount', 
+            'testimonials',
+            'orderTemplate'
+        ));
+    }
+
+    /**
+     * Store a testimonial / review submitted by a client.
+     */
+    public function submitTestimonial(Request $request)
+    {
+        $validated = $request->validate([
+            'names' => 'required|string|max:255',
+            'wedding_city' => 'nullable|string|max:255',
+            'package_used' => 'nullable|string|max:100',
+            'rating' => 'required|integer|min:1|max:5',
+            'message' => 'required|string|max:1000',
+        ]);
+
+        $testimonial = Testimonial::create([
+            'names' => $validated['names'],
+            'wedding_city' => $validated['wedding_city'] ?? 'Indonesia',
+            'package_used' => $validated['package_used'] ?? 'Gold Royal',
+            'rating' => (int)$validated['rating'],
+            'message' => $validated['message'],
+            'is_approved' => false, // Menunggu persetujuan moderasi admin
+            'is_featured' => false,
+        ]);
+
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Terima kasih atas ulasan dan cerita bahagia Anda! Testimoni Anda sedang ditinjau oleh tim kami untuk ditampilkan.',
+                'testimonial' => $testimonial,
+            ]);
+        }
+
+        return back()->with('success', 'Terima kasih atas ulasan dan cerita bahagia Anda! Testimoni Anda sedang ditinjau oleh admin untuk ditampilkan.');
+    }
+
     /**
      * Show the aesthetic wedding invitation.
      */
@@ -16,6 +82,11 @@ class InvitationController extends Controller
     {
         $eventSlug = $slug ?? $request->input('event');
         $setting = EventSetting::getSettings($eventSlug);
+
+        // Dukungan Live Preview tema secara dinamis via query param ?theme=
+        if ($request->filled('theme')) {
+            $setting->theme = $request->input('theme');
+        }
 
         // Cek apakah acara / link undangan sudah kedaluwarsa (Expired)
         if ($setting->isExpired()) {

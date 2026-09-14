@@ -506,8 +506,8 @@
         <div class="panel">
             <div class="panel-header">
                 <div>
-                    <h3 class="panel-title">🎨 Katalog Tema Eksklusif & Romantis (17 Pilihan)</h3>
-                    <small style="color: #64748b;">Pilih tema sesuai kepribadian pasangan — mulai dari minimalis, floral romantis, hingga edisi sultan berkelas</small>
+                    <h3 class="panel-title">🎨 Katalog Tema Eksklusif & Romantis (22 Pilihan dalam 3 Tingkatan Edisi)</h3>
+                    <small style="color: #64748b;">Pilih tema sesuai tingkatan paket klien — mulai dari Silver Minimalist, Gold Royal Best Seller, hingga Platinum Sultan VIP</small>
                 </div>
             </div>
             <div class="panel-body">
@@ -515,7 +515,61 @@
 
                 @php
                 $themeCatalog = [
-                    '👑 Edisi Premium & Royal Velvet (Sultan Bangsawan)' => [
+                    '💎 Edisi Platinum Sultan VIP (Kemewahan Tingkat Tinggi & Eksklusif)' => [
+                        [
+                            'key' => 'platinum-diamond',
+                            'name' => 'Platinum Diamond VIP',
+                            'tag' => '💎 Flagship Diamond',
+                            'desc' => 'Gemerlap kristal berlian holografik & frosted glass ultra mewah',
+                            'motif_name' => 'Kristal Berlian Holografik VIP',
+                            'motif_svg' => "url(\"data:image/svg+xml,%3Csvg width='68' height='68' viewBox='0 0 68 68' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23a5b4fc' fill-opacity='0.16' stroke='%23c7d2fe' stroke-width='0.75' stroke-opacity='0.25'%3E%3Cpolygon points='34,14 44,34 34,54 24,34' /%3E%3Cpolygon points='34,22 40,34 34,46 28,34' fill='%23ffffff' fill-opacity='0.2'/%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='62' cy='6' r='2.5'/%3E%3Ccircle cx='6' cy='62' r='2.5'/%3E%3Ccircle cx='62' cy='62' r='2.5'/%3E%3Cpath d='M34 2 L34 8 M34 60 L34 66 M2 34 L8 34 M60 34 L66 34' stroke-width='0.8' fill='none'/%3E%3C/g%3E%3C/svg%3E\")",
+                            'colors' => ['#e0e7ff', '#0b0f19', '#818cf8'],
+                            'btn_gradient' => 'linear-gradient(135deg, #ffffff 0%, #e0e7ff 50%, #818cf8 100%)',
+                            'btn_color' => '#0f172a',
+                            'btn_shadow' => '0 4px 18px rgba(129, 140, 248, 0.6)',
+                            'is_dark' => true,
+                        ],
+                        [
+                            'key' => 'obsidian-gold',
+                            'name' => 'Obsidian Gold Sultan VIP',
+                            'tag' => '👑 Sultan 24K Gold',
+                            'desc' => 'Latar onyx gelap pekat & lelehan emas murni 24K ningrat',
+                            'motif_name' => 'Bunga Damask Emas Murni 24K',
+                            'motif_svg' => "url(\"data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fbbf24' fill-opacity='0.16' stroke='%23f59e0b' stroke-width='0.8' stroke-opacity='0.22'%3E%3Ccircle cx='36' cy='36' r='4'/%3E%3Cpath d='M36 16 C40 24 50 24 54 18 C50 28 60 32 54 38 C60 44 50 48 54 58 C44 52 40 52 36 60 C32 52 28 52 18 58 C22 48 12 44 18 38 C12 32 22 28 18 18 C22 24 32 24 36 16 Z'/%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3Ccircle cx='64' cy='8' r='3'/%3E%3Ccircle cx='8' cy='64' r='3'/%3E%3Ccircle cx='64' cy='64' r='3'/%3E%3Cpath d='M8 16 Q16 16 16 8 M64 16 Q56 16 56 8 M8 56 Q16 56 16 64 M64 56 Q56 56 56 64' fill='none' stroke-width='0.9'/%3E%3C/g%3E%3C/svg%3E\")",
+                            'colors' => ['#fbbf24', '#070709', '#b45309'],
+                            'btn_gradient' => 'linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #b45309 100%)',
+                            'btn_color' => '#050505',
+                            'btn_shadow' => '0 4px 18px rgba(245, 158, 11, 0.65)',
+                            'is_dark' => true,
+                        ],
+                        [
+                            'key' => 'amethyst-vip',
+                            'name' => 'Imperial Amethyst VIP',
+                            'tag' => '💜 Imperial Purple',
+                            'desc' => 'Ungu beludru ningrat kerajaan & sulur emas barok bangsawan',
+                            'motif_name' => 'Sulur Mawar Amethyst Barok',
+                            'motif_svg' => "url(\"data:image/svg+xml,%3Csvg width='68' height='68' viewBox='0 0 68 68' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c084fc' fill-opacity='0.15' stroke='%23c084fc' stroke-width='0.8' stroke-opacity='0.2'%3E%3Ccircle cx='34' cy='34' r='4.5'/%3E%3Cpath d='M34 18 C39 25 47 25 50 20 C46 29 54 34 50 38 C54 42 46 47 50 56 C42 51 38 51 34 58 C30 51 26 51 18 56 C22 47 14 42 18 38 C14 34 22 29 18 20 C21 25 29 25 34 18 Z'/%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='62' cy='6' r='3'/%3E%3Ccircle cx='6' cy='62' r='3'/%3E%3Ccircle cx='62' cy='62' r='3'/%3E%3C/g%3E%3C/svg%3E\")",
+                            'colors' => ['#c084fc', '#11071c', '#7e22ce'],
+                            'btn_gradient' => 'linear-gradient(135deg, #f3e8ff 0%, #c084fc 50%, #7e22ce 100%)',
+                            'btn_color' => '#1a052e',
+                            'btn_shadow' => '0 4px 18px rgba(192, 132, 252, 0.6)',
+                            'is_dark' => true,
+                        ],
+                        [
+                            'key' => 'baroque-gold',
+                            'name' => 'Grand Palace Baroque VIP',
+                            'tag' => '🏰 Grand Palace',
+                            'desc' => 'Kemegahan istana Eropa & ornamen emas arsitektur barok',
+                            'motif_name' => 'Ornamen Istana Versailles Barok',
+                            'motif_svg' => "url(\"data:image/svg+xml,%3Csvg width='70' height='70' viewBox='0 0 70 70' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23f59e0b' fill-opacity='0.16' stroke='%23f59e0b' stroke-width='0.8' stroke-opacity='0.22'%3E%3Ccircle cx='35' cy='35' r='5'/%3E%3Cpath d='M35 15 C40 25 50 25 55 18 C50 30 60 35 55 42 C60 48 50 52 55 62 C45 55 40 55 35 65 C30 55 25 55 15 62 C20 52 10 48 15 42 C10 35 20 30 15 18 C20 25 30 25 35 15 Z'/%3E%3Ccircle cx='6' cy='6' r='3.5'/%3E%3Ccircle cx='64' cy='6' r='3.5'/%3E%3Ccircle cx='6' cy='64' r='3.5'/%3E%3Ccircle cx='64' cy='64' r='3.5'/%3E%3C/g%3E%3C/svg%3E\")",
+                            'colors' => ['#f59e0b', '#140d05', '#78350f'],
+                            'btn_gradient' => 'linear-gradient(135deg, #fef3c7 0%, #d97706 50%, #78350f 100%)',
+                            'btn_color' => '#1c1003',
+                            'btn_shadow' => '0 4px 18px rgba(217, 119, 6, 0.65)',
+                            'is_dark' => true,
+                        ],
+                    ],
+                    '👑 Edisi Gold Royal Luxury (Paling Populer ⭐ Best Seller)' => [
                         [
                             'key' => 'gold',
                             'name' => 'Royal Gold Luxury',
@@ -581,8 +635,6 @@
                             'btn_shadow' => '0 4px 14px rgba(2, 132, 199, 0.5)',
                             'is_dark' => true,
                         ],
-                    ],
-                    '🌸 Edisi Romantis & Floral Pastel (Nuansa Kasih & Bunga)' => [
                         [
                             'key' => 'rose',
                             'name' => 'Rose Velvet',
@@ -648,34 +700,6 @@
                             'btn_shadow' => '0 4px 14px rgba(192, 38, 211, 0.45)',
                             'is_dark' => false,
                         ],
-                    ],
-                    '🌿 Edisi Botanical & Earthy Bohemian (Alami & Hangat)' => [
-                        [
-                            'key' => 'sage',
-                            'name' => 'Botanical Sage',
-                            'tag' => '🌿 Nature Fresh',
-                            'desc' => 'Hijau zaitun segar, sejuk & menenangkan',
-                            'motif_name' => 'Bunga Peony & Daun Eukaliptus',
-                            'motif_svg' => "url(\"data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23436650' fill-opacity='0.12' stroke='%23436650' stroke-width='0.8' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 14 C36 24 46 24 49 18 C46 28 56 32 50 37 C56 42 46 46 49 56 C39 50 36 50 32 60 C28 50 25 50 15 56 C18 46 8 42 14 37 C8 32 18 28 15 18 C18 24 28 24 32 14 Z'/%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='58' cy='6' r='2.5'/%3E%3Ccircle cx='6' cy='58' r='2.5'/%3E%3Ccircle cx='58' cy='58' r='2.5'/%3E%3C/g%3E%3C/svg%3E\")",
-                            'colors' => ['#587965', '#f9fbf9', '#eef4f0'],
-                            'btn_gradient' => 'linear-gradient(135deg, #628c74 0%, #436650 50%, #273d30 100%)',
-                            'btn_color' => '#ffffff',
-                            'btn_shadow' => '0 4px 14px rgba(67, 102, 80, 0.45)',
-                            'is_dark' => false,
-                        ],
-                        [
-                            'key' => 'terracotta',
-                            'name' => 'Rustic Terracotta',
-                            'tag' => '🍂 Boho Earthy',
-                            'desc' => 'Bata terakota hangat & nuansa bohemian',
-                            'motif_name' => 'Bunga Daisy & Ubin Matahari',
-                            'motif_svg' => "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c2593f' fill-opacity='0.13' stroke='%23c2593f' stroke-width='0.8' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 45 16 C42 25 51 29 46 34 C51 39 42 43 45 52 C37 46 34 46 30 54 C26 46 23 46 15 52 C18 43 9 39 14 34 C9 29 18 25 15 16 C18 22 26 22 30 14 Z'/%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='54' cy='6' r='2.5'/%3E%3Ccircle cx='6' cy='54' r='2.5'/%3E%3Ccircle cx='54' cy='54' r='2.5'/%3E%3C/g%3E%3C/svg%3E\")",
-                            'colors' => ['#c2593f', '#fdfaf7', '#f8ede4'],
-                            'btn_gradient' => 'linear-gradient(135deg, #e07a5f 0%, #c2593f 50%, #8c321c 100%)',
-                            'btn_color' => '#ffffff',
-                            'btn_shadow' => '0 4px 14px rgba(194, 89, 63, 0.45)',
-                            'is_dark' => false,
-                        ],
                         [
                             'key' => 'forest-mist',
                             'name' => 'Deep Forest & Pine',
@@ -689,21 +713,21 @@
                             'btn_shadow' => '0 4px 14px rgba(22, 163, 74, 0.5)',
                             'is_dark' => true,
                         ],
+                    ],
+                    '🥈 Edisi Silver & Minimalist (Paket Hemat & Elegan)' => [
                         [
-                            'key' => 'mocha-latte',
-                            'name' => 'Vintage Mocha Latte',
-                            'tag' => '☕ Warm Classic',
-                            'desc' => 'Cokelat espresso hangat & nostalgia manis',
-                            'motif_name' => 'Bunga Camellia & Sulur Kopi Vintage',
-                            'motif_svg' => "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%238d5b3b' fill-opacity='0.12' stroke='%238d5b3b' stroke-width='0.8' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 46 16 C42 25 52 29 47 34 C52 39 42 43 46 52 C38 46 34 46 30 54 C26 46 22 46 14 52 C18 43 8 39 13 34 C8 29 18 25 14 16 C18 22 26 22 30 14 Z'/%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='54' cy='6' r='2.5'/%3E%3Ccircle cx='6' cy='54' r='2.5'/%3E%3Ccircle cx='54' cy='54' r='2.5'/%3E%3C/g%3E%3C/svg%3E\")",
-                            'colors' => ['#8d5b3b', '#fcfaf7', '#f3ece3'],
-                            'btn_gradient' => 'linear-gradient(135deg, #b08968 0%, #8d5b3b 50%, #59361e 100%)',
-                            'btn_color' => '#ffffff',
-                            'btn_shadow' => '0 4px 14px rgba(141, 91, 59, 0.45)',
+                            'key' => 'silver',
+                            'name' => 'Silver Monochrome Luxury',
+                            'tag' => '🥈 Modern Chrome',
+                            'desc' => 'Perak chrome elegan & kristal frosted glass minimalis modern',
+                            'motif_name' => 'Bunga Camellia Perak Chrome',
+                            'motif_svg' => "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%2394a3b8' fill-opacity='0.12' stroke='%2394a3b8' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 45 16 C42 25 51 29 46 34 C51 39 42 43 45 52 C37 46 34 46 30 54 C26 46 23 46 15 52 C18 43 9 39 14 34 C9 29 18 25 15 16 C18 22 26 22 30 14 Z'/%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='54' cy='6' r='2.5'/%3E%3Ccircle cx='6' cy='54' r='2.5'/%3E%3Ccircle cx='54' cy='54' r='2.5'/%3E%3C/g%3E%3C/svg%3E\")",
+                            'colors' => ['#94a3b8', '#f8fafc', '#475569'],
+                            'btn_gradient' => 'linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 50%, #94a3b8 100%)',
+                            'btn_color' => '#0f172a',
+                            'btn_shadow' => '0 4px 14px rgba(148, 163, 184, 0.5)',
                             'is_dark' => false,
                         ],
-                    ],
-                    '🕊️ Edisi Minimalist & Coastal Aesthetic (Modern & Bersih)' => [
                         [
                             'key' => 'classic-ivory',
                             'name' => 'Pure Minimalist Ivory',
@@ -718,6 +742,19 @@
                             'is_dark' => false,
                         ],
                         [
+                            'key' => 'sage',
+                            'name' => 'Botanical Sage',
+                            'tag' => '🌿 Nature Fresh',
+                            'desc' => 'Hijau zaitun segar, sejuk & menenangkan',
+                            'motif_name' => 'Bunga Peony & Daun Eukaliptus',
+                            'motif_svg' => "url(\"data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23436650' fill-opacity='0.12' stroke='%23436650' stroke-width='0.8' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 14 C36 24 46 24 49 18 C46 28 56 32 50 37 C56 42 46 46 49 56 C39 50 36 50 32 60 C28 50 25 50 15 56 C18 46 8 42 14 37 C8 32 18 28 15 18 C18 24 28 24 32 14 Z'/%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='58' cy='6' r='2.5'/%3E%3Ccircle cx='6' cy='58' r='2.5'/%3E%3Ccircle cx='58' cy='58' r='2.5'/%3E%3C/g%3E%3C/svg%3E\")",
+                            'colors' => ['#587965', '#f9fbf9', '#eef4f0'],
+                            'btn_gradient' => 'linear-gradient(135deg, #628c74 0%, #436650 50%, #273d30 100%)',
+                            'btn_color' => '#ffffff',
+                            'btn_shadow' => '0 4px 14px rgba(67, 102, 80, 0.45)',
+                            'is_dark' => false,
+                        ],
+                        [
                             'key' => 'ocean-breeze',
                             'name' => 'Ocean Pearl Azure',
                             'tag' => '🌊 Coastal Breeze',
@@ -728,6 +765,32 @@
                             'btn_gradient' => 'linear-gradient(135deg, #38bdf8 0%, #0284c7 50%, #0369a1 100%)',
                             'btn_color' => '#ffffff',
                             'btn_shadow' => '0 4px 14px rgba(2, 132, 199, 0.45)',
+                            'is_dark' => false,
+                        ],
+                        [
+                            'key' => 'mocha-latte',
+                            'name' => 'Vintage Mocha Latte',
+                            'tag' => '☕ Warm Classic',
+                            'desc' => 'Cokelat espresso hangat & nostalgia manis',
+                            'motif_name' => 'Bunga Camellia & Sulur Kopi Vintage',
+                            'motif_svg' => "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%238d5b3b' fill-opacity='0.12' stroke='%238d5b3b' stroke-width='0.8' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 46 16 C42 25 52 29 47 34 C52 39 42 43 46 52 C38 46 34 46 30 54 C26 46 22 46 14 52 C18 43 8 39 13 34 C8 29 18 25 14 16 C18 22 26 22 30 14 Z'/%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='54' cy='6' r='2.5'/%3E%3Ccircle cx='6' cy='54' r='2.5'/%3E%3Ccircle cx='54' cy='54' r='2.5'/%3E%3C/g%3E%3C/svg%3E\")",
+                            'colors' => ['#8d5b3b', '#fcfaf7', '#f3ece3'],
+                            'btn_gradient' => 'linear-gradient(135deg, #b08968 0%, #8d5b3b 50%, #59361e 100%)',
+                            'btn_color' => '#ffffff',
+                            'btn_shadow' => '0 4px 14px rgba(141, 91, 59, 0.45)',
+                            'is_dark' => false,
+                        ],
+                        [
+                            'key' => 'terracotta',
+                            'name' => 'Rustic Terracotta',
+                            'tag' => '🍂 Boho Earthy',
+                            'desc' => 'Bata terakota hangat & nuansa bohemian',
+                            'motif_name' => 'Bunga Daisy & Ubin Matahari',
+                            'motif_svg' => "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c2593f' fill-opacity='0.13' stroke='%23c2593f' stroke-width='0.8' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 45 16 C42 25 51 29 46 34 C51 39 42 43 45 52 C37 46 34 46 30 54 C26 46 23 46 15 52 C18 43 9 39 14 34 C9 29 18 25 15 16 C18 22 26 22 30 14 Z'/%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='54' cy='6' r='2.5'/%3E%3Ccircle cx='6' cy='54' r='2.5'/%3E%3Ccircle cx='54' cy='54' r='2.5'/%3E%3C/g%3E%3C/svg%3E\")",
+                            'colors' => ['#c2593f', '#fdfaf7', '#f8ede4'],
+                            'btn_gradient' => 'linear-gradient(135deg, #e07a5f 0%, #c2593f 50%, #8c321c 100%)',
+                            'btn_color' => '#ffffff',
+                            'btn_shadow' => '0 4px 14px rgba(194, 89, 63, 0.45)',
                             'is_dark' => false,
                         ],
                         [

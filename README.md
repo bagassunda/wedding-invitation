@@ -11,7 +11,8 @@ A modern, luxury, and interactive **Digital Wedding Invitation Web Platform** bu
   - [3. YouTube & MP3 Background Audio Engine](#3-youtube--mp3-background-audio-engine)
   - [4. Auto-Delete, Expiry & Lifecycle Management (3 Months)](#4-auto-delete-expiry--lifecycle-management-3-months)
   - [5. Guest & WhatsApp Link Studio Generator (Public Tool)](#5-guest--whatsapp-link-studio-generator-public-tool)
-  - [6. Admin Dashboard, Visual Studio Builder & Security](#6-admin-dashboard-visual-studio-builder--security)
+  - [6. Promotional & Database-Driven Pricing Landing Page (`/pricing`)](#6-promotional--database-driven-pricing-landing-page-pricing)
+  - [7. Admin Dashboard, Visual Studio Builder & Security](#7-admin-dashboard-visual-studio-builder--security)
 - [System Requirements](#-system-requirements)
 - [Installation & Setup Guide](#-installation--setup-guide)
   - [Step 1: Clone / Prepare the Project](#step-1-clone--prepare-the-project)
@@ -36,8 +37,15 @@ A modern, luxury, and interactive **Digital Wedding Invitation Web Platform** bu
 ### 1. Guest Invitation Experience (Public View)
 * **Automatic Guest Name Personalization**: Supports query parameter `?to=Guest+Name` to dynamically display personalized guest names on the opening cover and RSVP form.
 * **Interactive Envelope Opening & Auto-Play Audio**: Elegant envelope cover animation with an **"Open Invitation" (💌 Buka Undangan)** trigger that smoothly unlocks the content and begins background music playback.
-* **17 Exclusive Royal & Floral Color Themes**:
-  * *Royal Gold*, *Midnight Royal*, *Sage Garden*, *Rose Quartz*, *Emerald Luxe*, *Ruby Velvet*, *Sapphire Starlight*, *Cherry Blossom*, *Lavender Dream*, *Peach Sunset*, *Sweet Magenta*, *Terracotta Chic*, *Forest Mist*, *Mocha Latte*, *Classic Ivory*, *Ocean Breeze*, *Monochrome Luxe*.
+* **Wedding-Invitation Luxury UI & Desktop Ambient Framing**:
+  * Centered mobile invitation canvas (`max-w-[450px]`) on desktop with dark ambient backdrop and floral corner filigrees.
+  * Fullscreen opening cover with romantic typography (`Great Vibes`, `Cinzel`, `Plus Jakarta Sans`), guest greeting badge, and smooth envelope reveal animation.
+  * **Rotating Vinyl Disc Music Player**: Realistic turntable vinyl disc that spins during playback and supports YouTube IFrame API, MP3, and WebAudio synth fallback.
+  * **Love Story Timeline**: 4-phase romantic journey (*Pertama Bertemu*, *Menjalin Komitmen*, *Hari Lamaran*, *Menuju Pelaminan*).
+* **22 Exclusive Themes across 3 Tiered Editions**:
+  * 💎 **Platinum Sultan VIP**: *Platinum Diamond VIP*, *Obsidian Gold Sultan VIP*, *Imperial Amethyst VIP*, *Grand Palace Baroque VIP*.
+  * 👑 **Gold Royal Luxury**: *Royal Gold*, *Midnight Royal*, *Emerald Grandeur*, *Ruby Velvet*, *Sapphire Starlight*, *Rose Velvet*, *Cherry Blossom*, *Lavender Dream*, *Peach Sunset*, *Sweet Magenta*, *Deep Forest*.
+  * 🥈 **Silver & Minimalist**: *Silver Monochrome Luxury*, *Pure Minimalist Ivory*, *Botanical Sage*, *Ocean Pearl Azure*, *Vintage Mocha Latte*, *Rustic Terracotta*, *Monochrome Noir*.
 * **Background Customizer**:
   * Preset romantic floral damask SVG patterns.
   * Custom background photo upload support.
@@ -117,7 +125,29 @@ Access at `/generator` or `/generator/{event-slug}`:
 
 ---
 
-### 6. Admin Dashboard, Visual Studio Builder & Security
+### 6. Promotional & Database-Driven Pricing Landing Page (`/pricing`)
+Access at `/pricing` (with aliases: `/harga`, `/promo`, `/paket`):
+* **100% Dynamic Database-Driven Architecture**:
+  * All packages (*Silver*, *Gold Royal*, *Platinum Sultan VIP*, custom packages), prices, discount strikethrough prices, feature lists, promo banner ribbons, testimonials, and FAQs are loaded directly from the database (`pricing_packages`, `promo_settings`, & `testimonials`).
+* **Dynamic "Pasangan Berbahagia" Metric**:
+  * Calculates and displays the live count of happy couples based on events and client orders in the database.
+* **Client Review Submission Form & Public Moderation Flow**:
+  * Interactive modal on `/pricing` allowing married couples to submit star ratings, stories, and reviews.
+  * Reviews are safely saved as pending moderation until reviewed and approved by the admin.
+* **Standardized WhatsApp Onboarding Order Form**:
+  * Pre-formatted questionnaire covering all event parameters (names, parents, akad, reception, maps, song link, bank accounts, gift address).
+  * Direct 1-click clipboard copy modal for clients and WhatsApp redirect.
+* **Direct 1-Click WhatsApp Order Automation**:
+  * Each package dynamically constructs a pre-filled WhatsApp order URL with package name and price sent directly to the configured admin WhatsApp number.
+* **Modern Luxury Design**:
+  * Dark mesh ambient glow backdrops, 22 theme preview cards across 3 editions, step-by-step ordering guides, customer testimonials, and expandable interactive FAQ accordions.
+* **Full Admin Management Panel (`/admin/pricing`)**:
+  * Create, edit, reorder, toggle visibility, mark as "Paling Populer ⭐ Best Seller", and delete pricing packages.
+  * Update admin WhatsApp order destination number and promotional banner text dynamically.
+
+---
+
+### 7. Admin Dashboard, Visual Studio Builder & Security
 Access at `/admin` (Protected by authentication middleware):
 * **Real-Time Analytics Dashboard**:
   * Metrics: Total Guests, Attending, Declined, Pending, Total Attending Pax, and Wishes received.
@@ -125,6 +155,15 @@ Access at `/admin` (Protected by authentication middleware):
 * **Multi-Client Event Management (CRUD)**:
   * Create, edit, and delete multiple client wedding events with unique slugs (e.g., `/rizky-dinda`, `/john-jane`).
   * Strict data isolation for guests and wishes per event.
+* **Client Testimonials Moderation Panel (`/admin/testimonials`)**:
+  * Summary metrics (*Total Reviews, Approved, Pending Moderation, Featured*).
+  * 1-Click Toggle Approval (Show/Hide on public landing page) and Toggle Featured highlight status.
+  * Manual review entry, inline edit modal, search and delete capabilities.
+* **WhatsApp Order Message Template Manager (`/admin/whatsapp-template`)**:
+  * Customizable master WhatsApp onboarding form template matching the Admin Event Builder fields.
+  * Live WhatsApp chat bubble preview with 1-click clipboard copy and reset to system default button.
+* **Pricing & Promo Management (`/admin/pricing`)**:
+  * Control package items, prices, active duration, features, and marketing copy.
 * **Guest Management (CRUD)**:
   * Filter by event, category (*VIP, Family, Close Friends, Colleagues, Besties, General*), and RSVP status.
   * Instant search by guest name or phone number.
@@ -306,11 +345,13 @@ Run every night at midnight (00:00):
 | `/` | `invitation.index` | Main wedding invitation page (first active client event). |
 | `/{slug}` | `invitation.slug` | Specific wedding invitation by event slug (e.g., `/rizky-dinda`). |
 | `/{slug}?to=Guest+Name` | `invitation.slug` | Personalized wedding invitation for a specific guest. |
+| `/pricing` | `pricing` | Landing Page Promosi, Pricelist & Paket Harga Undangan Digital (Aliased: `/harga`, `/promo`, `/paket`). |
 | `/generator` | `generator.index` | Public Guest Invitation & WhatsApp Link Studio Generator. |
 | `/generator/{slug}` | `generator.index` | Guest Link Studio Generator scoped to a specific event. |
 | `/login` | `login` | Administrator login page. |
 | `/admin` | `admin.dashboard` | Admin analytics dashboard & guest attendance overview. |
 | `/admin/events` | `admin.events.index` | Multi-client event management (CRUD). |
+| `/admin/pricing` | `admin.pricing.index` | Pricing packages & promotional landing page manager (CRUD). |
 | `/admin/guests` | `admin.guests.index` | Guest list management, categories, and RSVP tracking. |
 | `/admin/wishes` | `admin.wishes.index` | Wishes & prayers moderation (show/hide/delete). |
 | `/admin/settings` | `admin.settings.index` | Visual Studio Builder for design, theme, and media configuration. |

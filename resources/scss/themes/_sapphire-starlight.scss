@@ -1,0 +1,29 @@
+/* ==========================================================================
+   Theme: Celestial Sapphire
+   ========================================================================== */
+
+body.theme-sapphire-starlight {
+  --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #0e2344 0%, #071325 60%, #02060d 100%);
+  --primary-accent: #60a5fa;
+  --primary-gradient: linear-gradient(135deg, #93c5fd 0%, #3b82f6 50%, #1e40af 100%);
+  --btn-primary-bg: linear-gradient(135deg, #60a5fa 0%, #2563eb 50%, #1e3a8a 100%);
+  --btn-primary-text: #ffffff;
+  --btn-primary-glow: 0 8px 24px -3px rgba(59, 130, 246, 0.6);
+  --btn-primary-border: rgba(147, 197, 253, 0.5);
+  --btn-secondary-bg: rgba(96, 165, 250, 0.15);
+  --btn-secondary-text: #60a5fa;
+  --btn-secondary-border: rgba(96, 165, 250, 0.45);
+  --btn-secondary-hover: rgba(96, 165, 250, 0.25);
+  --card-bg: #0b1329;
+  --card-subtle: #14234c;
+  --card-text: #f0f6ff;
+  --card-muted: #93c5fd;
+  --card-border: rgba(96, 165, 250, 0.38);
+  --card-glass-bg: rgba(11, 19, 41, 0.88);
+  --card-glass-subtle: rgba(20, 35, 76, 0.72);
+  --input-glass-bg: rgba(11, 19, 41, 0.9);
+  --cover-text-accent: #bfdbfe;
+  --cover-border-accent: rgba(96, 165, 250, 0.4);
+  --cover-glow: rgba(59, 130, 246, 0.55);
+  --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%2360a5fa' fill-opacity='0.12' stroke='%2360a5fa' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 16 C35 24 44 24 48 20 C44 28 52 32 48 36 C52 40 44 44 48 52 C40 48 35 48 32 56 C29 48 24 48 16 52 C20 44 12 40 16 36 C12 32 20 28 16 20 C24 24 29 24 32 16 Z'/%3E%3C/g%3E%3C/svg%3E");
+}

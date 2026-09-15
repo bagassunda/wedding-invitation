@@ -12,10 +12,78 @@ class EventController extends Controller
     /**
      * Display a listing of wedding client events.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $events = EventSetting::withCount(['guests', 'wishes'])->latest()->paginate(10);
-        return view('admin.events.index', compact('events'));
+        $query = EventSetting::withCount(['guests', 'wishes']);
+
+        // 1. Search Query
+        if ($request->filled('search')) {
+            $search = trim($request->input('search'));
+            $query->where(function ($q) use ($search) {
+                $q->where('client_name', 'like', "%{$search}%")
+                  ->orWhere('client_code', 'like', "%{$search}%")
+                  ->orWhere('slug', 'like', "%{$search}%")
+                  ->orWhere('groom_name', 'like', "%{$search}%")
+                  ->orWhere('groom_nickname', 'like', "%{$search}%")
+                  ->orWhere('bride_name', 'like', "%{$search}%")
+                  ->orWhere('bride_nickname', 'like', "%{$search}%");
+            });
+        }
+
+        // 2. Status Filter
+        if ($request->filled('status') && $request->input('status') !== 'all') {
+            $status = $request->input('status');
+            if ($status === 'active') {
+                $query->where('is_active', true);
+            } elseif ($status === 'inactive') {
+                $query->where('is_active', false);
+            }
+        }
+
+        // 3. Theme Filter
+        if ($request->filled('theme') && $request->input('theme') !== 'all') {
+            $query->where('theme', $request->input('theme'));
+        }
+
+        // 4. Sort Ordering
+        $sort = $request->input('sort', 'latest');
+        switch ($sort) {
+            case 'oldest':
+                $query->oldest();
+                break;
+            case 'wedding_asc':
+                $query->orderBy('wedding_date', 'asc');
+                break;
+            case 'wedding_desc':
+                $query->orderBy('wedding_date', 'desc');
+                break;
+            case 'name_asc':
+                $query->orderBy('client_name', 'asc');
+                break;
+            case 'name_desc':
+                $query->orderBy('client_name', 'desc');
+                break;
+            case 'latest':
+            default:
+                $query->latest();
+                break;
+        }
+
+        $events = $query->paginate(10)->withQueryString();
+
+        // Metrics & Filter Options
+        $totalClientsCount = EventSetting::count();
+        $activeClientsCount = EventSetting::where('is_active', true)->count();
+        $inactiveClientsCount = EventSetting::where('is_active', false)->count();
+        $availableThemes = EventSetting::distinct()->whereNotNull('theme')->pluck('theme')->toArray();
+
+        return view('admin.events.index', compact(
+            'events',
+            'totalClientsCount',
+            'activeClientsCount',
+            'inactiveClientsCount',
+            'availableThemes'
+        ));
     }
 
     /**

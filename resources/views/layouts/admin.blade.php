@@ -50,10 +50,6 @@
                     <span>🏷️</span>
                     <span>Web Promosi & Paket Harga</span>
                 </a>
-                <a href="{{ route('generator.index') }}" target="_blank" class="nav-link">
-                    <span>✨</span>
-                    <span>Studio Generator Link</span>
-                </a>
 
                 <span class="menu-label" style="margin-top: 1rem;">Konfigurasi</span>
                 <a href="{{ route('admin.pricing.index') }}" class="nav-link {{ request()->routeIs('admin.pricing.*') ? 'active' : '' }}">

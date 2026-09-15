@@ -1,0 +1,30 @@
+/* ==========================================================================
+   Theme: Peach Sunset & Champagne
+   ========================================================================== */
+
+body.theme-peach-sunset,
+body.theme-champagne {
+  --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #3c1a0c 0%, #1e0c05 60%, #090301 100%);
+  --primary-accent: #f97316;
+  --primary-gradient: linear-gradient(135deg, #fed7aa 0%, #f97316 50%, #9a3412 100%);
+  --btn-primary-bg: linear-gradient(135deg, #ffedd5 0%, #f97316 50%, #c2410c 100%);
+  --btn-primary-text: #ffffff;
+  --btn-primary-glow: 0 8px 24px -3px rgba(249, 115, 22, 0.55);
+  --btn-primary-border: rgba(254, 215, 170, 0.5);
+  --btn-secondary-bg: rgba(249, 115, 22, 0.12);
+  --btn-secondary-text: #f97316;
+  --btn-secondary-border: rgba(249, 115, 22, 0.4);
+  --btn-secondary-hover: rgba(249, 115, 22, 0.22);
+  --card-bg: #fffdfa;
+  --card-subtle: #fdf1e6;
+  --card-text: #381d11;
+  --card-muted: #84523a;
+  --card-border: rgba(249, 115, 22, 0.35);
+  --card-glass-bg: rgba(255, 253, 250, 0.92);
+  --card-glass-subtle: rgba(253, 241, 230, 0.8);
+  --input-glass-bg: rgba(255, 255, 255, 0.95);
+  --cover-text-accent: #fed7aa;
+  --cover-border-accent: rgba(249, 115, 22, 0.4);
+  --cover-glow: rgba(249, 115, 22, 0.5);
+  --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23f97316' fill-opacity='0.12' stroke='%23f97316' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 45 16 C42 25 51 29 46 34 C51 39 42 43 45 52 C37 46 34 46 30 54 C26 46 23 46 15 52 C18 43 9 39 14 34 C9 29 18 25 15 16 C18 22 26 22 30 14 Z'/%3E%3C/g%3E%3C/svg%3E");
+}

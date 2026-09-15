@@ -1,0 +1,30 @@
+/* ==========================================================================
+   Theme: Lavender Dream & Lilac
+   ========================================================================== */
+
+body.theme-lavender,
+body.theme-lilac {
+  --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #2a113d 0%, #150820 60%, #060209 100%);
+  --primary-accent: #a855f7;
+  --primary-gradient: linear-gradient(135deg, #e9d5ff 0%, #a855f7 50%, #6b21a8 100%);
+  --btn-primary-bg: linear-gradient(135deg, #f3e8ff 0%, #a855f7 50%, #7e22ce 100%);
+  --btn-primary-text: #ffffff;
+  --btn-primary-glow: 0 8px 24px -3px rgba(168, 85, 247, 0.55);
+  --btn-primary-border: rgba(233, 213, 255, 0.5);
+  --btn-secondary-bg: rgba(168, 85, 247, 0.12);
+  --btn-secondary-text: #a855f7;
+  --btn-secondary-border: rgba(168, 85, 247, 0.4);
+  --btn-secondary-hover: rgba(168, 85, 247, 0.22);
+  --card-bg: #fefcff;
+  --card-subtle: #f7eefa;
+  --card-text: #2c1737;
+  --card-muted: #755283;
+  --card-border: rgba(168, 85, 247, 0.35);
+  --card-glass-bg: rgba(254, 252, 255, 0.92);
+  --card-glass-subtle: rgba(247, 238, 250, 0.8);
+  --input-glass-bg: rgba(255, 255, 255, 0.95);
+  --cover-text-accent: #f3e8ff;
+  --cover-border-accent: rgba(168, 85, 247, 0.4);
+  --cover-glow: rgba(168, 85, 247, 0.5);
+  --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23a855f7' fill-opacity='0.12' stroke='%23a855f7' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 45 16 C42 25 51 29 46 34 C51 39 42 43 45 52 C37 46 34 46 30 54 C26 46 23 46 15 52 C18 43 9 39 14 34 C9 29 18 25 15 16 C18 22 26 22 30 14 Z'/%3E%3C/g%3E%3C/svg%3E");
+}

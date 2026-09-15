@@ -1,0 +1,36 @@
+/* ==========================================================================
+   Base CSS Variables & Root Defaults (Obsidian Monochrome Default)
+   ========================================================================== */
+
+:root {
+  --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #161822 0%, #0c0d12 60%, #07080b 100%);
+  --primary-accent: #ffffff;
+  --primary-gradient: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+  --btn-primary-bg: #ffffff;
+  --btn-primary-text: #09090b;
+  --btn-primary-glow: 0 8px 24px -3px rgba(255, 255, 255, 0.2);
+  --btn-primary-border: rgba(255, 255, 255, 0.35);
+  --btn-secondary-bg: rgba(255, 255, 255, 0.06);
+  --btn-secondary-text: #ffffff;
+  --btn-secondary-border: rgba(255, 255, 255, 0.12);
+  --btn-secondary-hover: rgba(255, 255, 255, 0.14);
+  --card-bg: #0e1016;
+  --card-subtle: #141720;
+  --card-text: #f8fafc;
+  --card-muted: #94a3b8;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-glass-bg: rgba(14, 16, 22, 0.85);
+  --card-glass-subtle: rgba(20, 23, 32, 0.75);
+  --input-glass-bg: rgba(14, 16, 22, 0.9);
+  --cover-text-accent: #ffffff;
+  --cover-border-accent: rgba(255, 255, 255, 0.2);
+  --cover-glow: rgba(255, 255, 255, 0.08);
+  --theme-bg-pattern: none;
+
+  /* Global Landing & Pricing specific tokens */
+  --bg-deep: #07080b;
+  --pricing-card-bg: rgba(14, 16, 22, 0.85);
+  --pricing-card-border: rgba(255, 255, 255, 0.08);
+  --monochrome-gradient: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #64748b 100%);
+  --obsidian-glow: rgba(255, 255, 255, 0.06);
+}

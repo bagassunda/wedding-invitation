@@ -381,12 +381,6 @@
     </div>
 </div>
 
-<style>
-.dash-combobox-item:hover {
-    background: #f1f5f9 !important;
-}
-</style>
-
 <script>
 const currentDashLabel = @json($selectedEvent ? '[' . ($selectedEvent->client_code ?? ('CL-' . $selectedEvent->id)) . '] ' . $selectedEvent->client_name : '🌐 Semua Klien (Ringkasan Global)');
 

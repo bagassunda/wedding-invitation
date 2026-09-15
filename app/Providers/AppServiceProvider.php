@@ -107,6 +107,7 @@ class AppServiceProvider extends ServiceProvider
                 Schema::create('promo_settings', function (Blueprint $table) {
                     $table->id();
                     $table->string('whatsapp_number', 50)->default('6281234567890');
+                    $table->text('whatsapp_order_template')->nullable();
                     $table->string('promo_banner_text', 255)->default('PROMO SPESIAL BULAN INI — DISKON HINGGA 50%');
                     $table->string('hero_headline', 255)->default('Undangan Pernikahan Digital Mewah, Elegan & Bebas Kirim');
                     $table->text('hero_subtitle')->nullable();
@@ -116,6 +117,27 @@ class AppServiceProvider extends ServiceProvider
                     $table->timestamps();
                 });
                 \App\Models\PromoSetting::getSettings();
+            } elseif (!Schema::hasColumn('promo_settings', 'whatsapp_order_template')) {
+                Schema::table('promo_settings', function (Blueprint $table) {
+                    $table->text('whatsapp_order_template')->nullable();
+                });
+            }
+
+            // Auto-ensure testimonials table
+            if (!Schema::hasTable('testimonials')) {
+                Schema::create('testimonials', function (Blueprint $table) {
+                    $table->id();
+                    $table->string('names', 255);
+                    $table->string('wedding_city', 255)->nullable();
+                    $table->string('package_used', 100)->nullable();
+                    $table->unsignedTinyInteger('rating')->default(5);
+                    $table->text('message');
+                    $table->string('avatar_initials', 10)->nullable();
+                    $table->boolean('is_approved')->default(true);
+                    $table->boolean('is_featured')->default(false);
+                    $table->timestamps();
+                });
+                \App\Models\Testimonial::seedDefaultTestimonials();
             }
         } catch (\Throwable $e) {
             // Graceful fallback if database is not reachable during setup

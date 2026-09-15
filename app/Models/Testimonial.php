@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 class Testimonial extends Model
@@ -57,22 +58,23 @@ class Testimonial extends Model
      */
     public static function getApproved()
     {
-        // Check if table exists (handles environments before migration)
         try {
-            $list = self::where('is_approved', true)
-                ->orderByDesc('is_featured')
-                ->latest()
-                ->get();
+            if (Schema::hasTable('testimonials')) {
+                $list = self::where('is_approved', true)
+                    ->orderByDesc('is_featured')
+                    ->latest()
+                    ->get();
 
-            if ($list->isNotEmpty()) {
-                return $list;
+                if ($list->isNotEmpty()) {
+                    return $list;
+                }
+
+                return self::seedDefaultTestimonials();
             }
 
-            // Seed default if table is empty
-            return self::seedDefaultTestimonials();
+            return collect(self::defaultData())->map(fn($item) => new self($item));
         } catch (\Throwable $e) {
-            // Fallback array if table not yet migrated
-            return collect(self::defaultData());
+            return collect(self::defaultData())->map(fn($item) => new self($item));
         }
     }
 
@@ -130,10 +132,17 @@ class Testimonial extends Model
      */
     public static function seedDefaultTestimonials()
     {
-        $created = [];
-        foreach (self::defaultData() as $item) {
-            $created[] = self::create($item);
+        try {
+            if (!Schema::hasTable('testimonials')) {
+                return collect(self::defaultData())->map(fn($item) => new self($item));
+            }
+            $created = [];
+            foreach (self::defaultData() as $item) {
+                $created[] = self::create($item);
+            }
+            return collect($created);
+        } catch (\Throwable $e) {
+            return collect(self::defaultData())->map(fn($item) => new self($item));
         }
-        return collect($created);
     }
 }

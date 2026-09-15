@@ -1,0 +1,29 @@
+/* ==========================================================================
+   Theme: Platinum Diamond VIP
+   ========================================================================== */
+
+body.theme-platinum-diamond {
+  --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #1e1b4b 0%, #0c0f24 55%, #030712 100%);
+  --primary-accent: #818cf8;
+  --primary-gradient: linear-gradient(135deg, #ffffff 0%, #c7d2fe 40%, #818cf8 80%, #6366f1 100%);
+  --btn-primary-bg: linear-gradient(135deg, #ffffff 0%, #e0e7ff 50%, #818cf8 100%);
+  --btn-primary-text: #0f172a;
+  --btn-primary-glow: 0 10px 30px -2px rgba(129, 140, 248, 0.7);
+  --btn-primary-border: rgba(255, 255, 255, 0.85);
+  --btn-secondary-bg: rgba(224, 231, 255, 0.15);
+  --btn-secondary-text: #e0e7ff;
+  --btn-secondary-border: rgba(199, 210, 254, 0.5);
+  --btn-secondary-hover: rgba(224, 231, 255, 0.28);
+  --card-bg: #0a0e1a;
+  --card-subtle: #131b30;
+  --card-text: #f8fafc;
+  --card-muted: #94a3b8;
+  --card-border: rgba(165, 180, 252, 0.45);
+  --card-glass-bg: rgba(11, 15, 26, 0.85);
+  --card-glass-subtle: rgba(19, 27, 48, 0.72);
+  --input-glass-bg: rgba(11, 15, 26, 0.88);
+  --cover-text-accent: #e0e7ff;
+  --cover-border-accent: rgba(199, 210, 254, 0.6);
+  --cover-glow: rgba(129, 140, 248, 0.65);
+  --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='68' height='68' viewBox='0 0 68 68' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23a5b4fc' fill-opacity='0.16' stroke='%23c7d2fe' stroke-width='0.75' stroke-opacity='0.25'%3E%3Cpolygon points='34,14 44,34 34,54 24,34' /%3E%3Cpolygon points='34,22 40,34 34,46 28,34' fill='%23ffffff' fill-opacity='0.2'/%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='62' cy='6' r='2.5'/%3E%3Ccircle cx='6' cy='62' r='2.5'/%3E%3Ccircle cx='62' cy='62' r='2.5'/%3E%3Cpath d='M34 2 L34 10 M34 58 L34 66 M2 34 L10 34 M58 34 L66 34' stroke-width='0.8' fill='none'/%3E%3C/g%3E%3C/svg%3E");
+}

@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class TestimonialController extends Controller
 {
@@ -14,34 +16,56 @@ class TestimonialController extends Controller
     public function index(Request $request)
     {
         $status = $request->input('status', 'all');
-        $query = Testimonial::query();
 
-        if ($status === 'pending') {
-            $query->where('is_approved', false);
-        } elseif ($status === 'approved') {
-            $query->where('is_approved', true);
-        } elseif ($status === 'featured') {
-            $query->where('is_featured', true);
+        try {
+            if (!Schema::hasTable('testimonials')) {
+                $testimonials = new LengthAwarePaginator([], 0, 15);
+                $stats = [
+                    'total' => 0,
+                    'approved' => 0,
+                    'pending' => 0,
+                    'featured' => 0,
+                ];
+                return view('admin.testimonials.index', compact('testimonials', 'stats', 'status'));
+            }
+
+            $query = Testimonial::query();
+
+            if ($status === 'pending') {
+                $query->where('is_approved', false);
+            } elseif ($status === 'approved') {
+                $query->where('is_approved', true);
+            } elseif ($status === 'featured') {
+                $query->where('is_featured', true);
+            }
+
+            if ($request->filled('q')) {
+                $q = $request->input('q');
+                $query->where(function ($sub) use ($q) {
+                    $sub->where('names', 'like', "%{$q}%")
+                        ->orWhere('wedding_city', 'like', "%{$q}%")
+                        ->orWhere('message', 'like', "%{$q}%")
+                        ->orWhere('package_used', 'like', "%{$q}%");
+                });
+            }
+
+            $testimonials = $query->orderByDesc('is_featured')->latest()->paginate(15)->withQueryString();
+
+            $stats = [
+                'total' => Testimonial::count(),
+                'approved' => Testimonial::where('is_approved', true)->count(),
+                'pending' => Testimonial::where('is_approved', false)->count(),
+                'featured' => Testimonial::where('is_featured', true)->count(),
+            ];
+        } catch (\Throwable $e) {
+            $testimonials = new LengthAwarePaginator([], 0, 15);
+            $stats = [
+                'total' => 0,
+                'approved' => 0,
+                'pending' => 0,
+                'featured' => 0,
+            ];
         }
-
-        if ($request->filled('q')) {
-            $q = $request->input('q');
-            $query->where(function ($sub) use ($q) {
-                $sub->where('names', 'like', "%{$q}%")
-                    ->orWhere('wedding_city', 'like', "%{$q}%")
-                    ->orWhere('message', 'like', "%{$q}%")
-                    ->orWhere('package_used', 'like', "%{$q}%");
-            });
-        }
-
-        $testimonials = $query->orderByDesc('is_featured')->latest()->paginate(15)->withQueryString();
-
-        $stats = [
-            'total' => Testimonial::count(),
-            'approved' => Testimonial::where('is_approved', true)->count(),
-            'pending' => Testimonial::where('is_approved', false)->count(),
-            'featured' => Testimonial::where('is_featured', true)->count(),
-        ];
 
         return view('admin.testimonials.index', compact('testimonials', 'stats', 'status'));
     }

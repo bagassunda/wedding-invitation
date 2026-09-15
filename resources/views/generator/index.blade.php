@@ -43,60 +43,10 @@
     }
   </script>
 
-  <style>
-    body {
-      background-color: #0c0d0e;
-      color: #e2e8f0;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-image: 
-        radial-gradient(at 0% 0%, rgba(197, 155, 78, 0.08) 0px, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(210, 177, 112, 0.06) 0px, transparent 50%);
-      background-attachment: fixed;
-    }
-    .gold-gradient-text {
-      background: linear-gradient(135deg, #f5efdf 0%, #d2b170 50%, #b4853e 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .gold-border {
-      border-color: rgba(210, 177, 112, 0.25);
-    }
-    .gold-btn {
-      background: linear-gradient(135deg, #dfca97 0%, #c59b4e 100%);
-      color: #1a130b;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-    .gold-btn:hover {
-      filter: brightness(1.1);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px -4px rgba(197, 155, 78, 0.4);
-    }
-    .gold-btn:active {
-      transform: translateY(0);
-    }
-    .glass-card {
-      background: rgba(23, 24, 27, 0.7);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(210, 177, 112, 0.2);
-    }
-    .custom-scrollbar::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-track {
-      background: rgba(0, 0, 0, 0.2);
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: rgba(210, 177, 112, 0.3);
-      border-radius: 4px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-      background: rgba(210, 177, 112, 0.5);
-    }
-  </style>
+  <!-- Master Stylesheet (Modular SCSS Source: resources/scss/style.scss) -->
+  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
-<body class="min-h-screen flex flex-col antialiased">
+<body class="min-h-screen flex flex-col antialiased generator-page">
 
   <!-- NAVBAR ATAS -->
   <header class="sticky top-0 z-40 border-b gold-border bg-[#0f1013]/80 backdrop-blur-md">

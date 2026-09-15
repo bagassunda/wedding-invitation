@@ -1,0 +1,30 @@
+/* ==========================================================================
+   Theme: Ocean Pearl Azure & Dusty Blue
+   ========================================================================== */
+
+body.theme-ocean-breeze,
+body.theme-dusty-blue {
+  --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #0c2b3d 0%, #051620 60%, #02070c 100%);
+  --primary-accent: #0284c7;
+  --primary-gradient: linear-gradient(135deg, #7dd3fc 0%, #0284c7 50%, #0369a1 100%);
+  --btn-primary-bg: linear-gradient(135deg, #38bdf8 0%, #0284c7 50%, #0369a1 100%);
+  --btn-primary-text: #ffffff;
+  --btn-primary-glow: 0 8px 24px -3px rgba(2, 132, 199, 0.55);
+  --btn-primary-border: rgba(125, 211, 252, 0.5);
+  --btn-secondary-bg: rgba(2, 132, 199, 0.1);
+  --btn-secondary-text: #0284c7;
+  --btn-secondary-border: rgba(2, 132, 199, 0.4);
+  --btn-secondary-hover: rgba(2, 132, 199, 0.2);
+  --card-bg: #f6fbfe;
+  --card-subtle: #e3f3fe;
+  --card-text: #102a3a;
+  --card-muted: #446b85;
+  --card-border: rgba(2, 132, 199, 0.32);
+  --card-glass-bg: rgba(246, 251, 254, 0.92);
+  --card-glass-subtle: rgba(227, 243, 254, 0.8);
+  --input-glass-bg: rgba(255, 255, 255, 0.95);
+  --cover-text-accent: #bae6fd;
+  --cover-border-accent: rgba(56, 189, 248, 0.4);
+  --cover-glow: rgba(2, 132, 199, 0.45);
+  --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%230284c7' fill-opacity='0.13' stroke='%230284c7' stroke-width='0.85' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 16 C36 24 45 24 48 18 C45 27 54 31 50 36 C54 41 45 45 48 54 C40 48 36 48 32 56 C28 48 24 48 16 54 C19 45 10 41 14 36 C10 31 19 27 16 18 C19 24 28 24 32 16 Z'/%3E%3C/g%3E%3C/svg%3E");
+}

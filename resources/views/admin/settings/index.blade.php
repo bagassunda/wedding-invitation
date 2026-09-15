@@ -104,24 +104,24 @@
     </div>
 
     <!-- Tab Bar Builder Navigation -->
-    <div style="display: flex; gap: 0.5rem; border-bottom: 2px solid #e2e8f0; margin-bottom: 1.5rem; overflow-x: auto; padding-bottom: 0.25rem;">
+    <div class="admin-tab-nav">
         <button type="button" class="tab-btn active-tab" onclick="switchSettingTab('mempelai')" id="btn-tab-mempelai">
-            👰 Mempelai & Cover
+            <span>👰</span> Mempelai & Cover
         </button>
         <button type="button" class="tab-btn" onclick="switchSettingTab('acara')" id="btn-tab-acara">
-            📅 Waktu & Tempat
+            <span>📅</span> Waktu & Tempat
         </button>
         <button type="button" class="tab-btn" onclick="switchSettingTab('galeri')" id="btn-tab-galeri">
-            📸 Galeri Foto
+            <span>📸</span> Galeri Foto
         </button>
         <button type="button" class="tab-btn" onclick="switchSettingTab('kutipan')" id="btn-tab-kutipan">
-            📖 Kutipan & Amplop
+            <span>📖</span> Kutipan & Amplop
         </button>
         <button type="button" class="tab-btn" onclick="switchSettingTab('tema')" id="btn-tab-tema">
-            🎨 Tema, Efek & Musik
+            <span>🎨</span> Tema, Efek & Musik
         </button>
         <button type="button" class="tab-btn" onclick="switchSettingTab('masa-aktif')" id="btn-tab-masa-aktif">
-            ⏳ Masa Aktif &amp; Auto-Delete
+            <span>⏳</span> Masa Aktif &amp; Auto-Delete
         </button>
     </div>
 
@@ -820,50 +820,57 @@
                         
                         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem;">
                             @foreach($themesList as $t)
+                                @php
+                                    $accentColor = $t['colors'][0];
+                                    $bgColor = $t['colors'][1];
+                                    $isSelected = ($activeTheme == $t['key']);
+                                @endphp
                                 <div 
-                                    class="theme-choice-card {{ $activeTheme == $t['key'] ? 'selected' : '' }}" 
+                                    class="theme-choice-card {{ $isSelected ? 'selected' : '' }}" 
                                     onclick="selectThemeChoice('{{ $t['key'] }}')"
                                     id="theme-choice-{{ $t['key'] }}"
                                     data-is-dark="{{ $t['is_dark'] ? 'true' : 'false' }}"
-                                    style="{{ $t['is_dark'] ? 'background-color: #161e2e; color: #f8fafc;' : 'background-color: #ffffff; color: #1e293b;' }} background-image: {!! $t['motif_svg'] !!}; background-repeat: repeat; background-size: 42px 42px; border-radius: 14px; padding: 1rem; border: 2px solid {{ $activeTheme == $t['key'] ? '#4f46e5' : ($t['is_dark'] ? 'rgba(255,255,255,0.1)' : '#e2e8f0') }}; box-shadow: {{ $activeTheme == $t['key'] ? '0 10px 25px -5px rgba(79, 70, 229, 0.3), 0 0 0 1px #4f46e5' : '0 4px 6px -1px rgba(0,0,0,0.05)' }}; transition: all 0.25s ease; position: relative; cursor: pointer; overflow: hidden;"
+                                    data-accent="{{ $accentColor }}"
+                                    data-btn-color="{{ $t['btn_color'] ?? '#fff' }}"
+                                    style="background-color: {{ $bgColor }}; color: {{ $t['is_dark'] ? '#f8fafc' : '#1e293b' }}; background-image: {!! $t['motif_svg'] !!}; background-repeat: repeat; background-size: 42px 42px; border-radius: 14px; padding: 1rem; border: 2px solid {{ $isSelected ? $accentColor : ($t['is_dark'] ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.08)') }}; box-shadow: {{ $isSelected ? '0 10px 25px -5px ' . $accentColor . '55, 0 0 0 1px ' . $accentColor : ($t['is_dark'] ? '0 4px 12px rgba(0,0,0,0.4)' : '0 4px 10px rgba(0,0,0,0.04)') }}; transition: all 0.25s ease; position: relative; cursor: pointer; overflow: hidden;"
                                 >
                                     <!-- Active Selection Badge -->
-                                    <div class="theme-active-badge" id="badge-theme-{{ $t['key'] }}" style="display: {{ $activeTheme == $t['key'] ? 'flex' : 'none' }}; position: absolute; top: -8px; right: -8px; background: #4f46e5; color: #fff; border-radius: 9999px; width: 24px; height: 24px; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; border: 2px solid #fff; box-shadow: 0 4px 10px rgba(79, 70, 229, 0.4); z-index: 5;">
+                                    <div class="theme-active-badge" id="badge-theme-{{ $t['key'] }}" style="display: {{ $isSelected ? 'flex' : 'none' }}; position: absolute; top: -8px; right: -8px; background: {{ $accentColor }}; color: {{ $t['btn_color'] ?? '#fff' }}; border-radius: 9999px; width: 24px; height: 24px; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; border: 2px solid #fff; box-shadow: 0 4px 10px {{ $accentColor }}66; z-index: 5;">
                                         ✓
                                     </div>
 
                                     <!-- Header: Color Swatches & Tag -->
                                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; position: relative; z-index: 2;">
                                         <!-- Color Swatches -->
-                                        <div style="display: flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 9999px; background: {{ $t['is_dark'] ? 'rgba(0,0,0,0.4)' : 'rgba(255,255,255,0.85)' }}; border: 1px solid {{ $t['is_dark'] ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.08)' }};">
+                                        <div style="display: flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 9999px; background: {{ $t['is_dark'] ? 'rgba(0,0,0,0.5)' : 'rgba(255,255,255,0.9)' }}; border: 1px solid {{ $t['is_dark'] ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.1)' }};">
                                             @foreach($t['colors'] as $c)
-                                                <span style="width: 15px; height: 15px; border-radius: 50%; background: {{ $c }}; border: 1px solid rgba(0,0,0,0.2); display: inline-block;"></span>
+                                                <span style="width: 15px; height: 15px; border-radius: 50%; background: {{ $c }}; border: 1px solid rgba(0,0,0,0.25); display: inline-block;"></span>
                                             @endforeach
                                         </div>
 
-                                        <span style="font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 9999px; {{ $t['is_dark'] ? 'background: rgba(255,255,255,0.15); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.2);' : 'background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0;' }}">
+                                        <span style="font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 9999px; background: {{ $accentColor }}18; color: {{ $accentColor }}; border: 1px solid {{ $accentColor }}44;">
                                             {{ $t['tag'] }}
                                         </span>
                                     </div>
 
                                     <!-- Title & Description -->
-                                    <strong style="display: block; font-size: 0.95rem; margin-bottom: 0.25rem; {{ $t['is_dark'] ? 'color: #ffffff;' : 'color: #0f172a;' }}">
+                                    <strong style="display: block; font-size: 0.95rem; margin-bottom: 0.25rem; font-weight: 800; color: {{ $accentColor }};">
                                         {{ $t['name'] }}
                                     </strong>
-                                    <p style="font-size: 0.75rem; margin: 0 0 0.65rem 0; line-height: 1.35; {{ $t['is_dark'] ? 'color: #94a3b8;' : 'color: #64748b;' }}">
+                                    <p style="font-size: 0.75rem; margin: 0 0 0.65rem 0; line-height: 1.35; color: {{ $t['is_dark'] ? 'rgba(241, 245, 249, 0.85)' : '#475569' }};">
                                         {{ $t['desc'] }}
                                     </p>
 
                                     <!-- Motif Pattern Badge -->
-                                    <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 0.65rem; padding: 0.2rem 0.5rem; border-radius: 6px; font-size: 0.68rem; font-weight: 600; {{ $t['is_dark'] ? 'background: rgba(255,255,255,0.08); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.12);' : 'background: rgba(0,0,0,0.04); color: #475569; border: 1px solid rgba(0,0,0,0.08);' }}">
+                                    <div style="display: flex; align-items: center; gap: 4px; margin-bottom: 0.65rem; padding: 0.25rem 0.5rem; border-radius: 6px; font-size: 0.68rem; font-weight: 600; background: {{ $t['is_dark'] ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.03)' }}; color: {{ $t['is_dark'] ? '#cbd5e1' : '#475569' }}; border: 1px solid {{ $t['is_dark'] ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.06)' }};">
                                         <span>🌸</span>
-                                        <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Motif Bunga: <strong>{{ $t['motif_name'] }}</strong></span>
+                                        <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Motif: <strong style="color: {{ $accentColor }};">{{ $t['motif_name'] }}</strong></span>
                                     </div>
 
                                     <!-- Live Button Sample Preview -->
                                     <div style="padding-top: 0.6rem; border-top: 1px dashed {{ $t['is_dark'] ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.1)' }};">
                                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
-                                            <span style="font-size: 0.68rem; font-weight: 600; {{ $t['is_dark'] ? 'color: #94a3b8;' : 'color: #64748b;' }}">Preview Tombol:</span>
+                                            <span style="font-size: 0.68rem; font-weight: 600; color: {{ $t['is_dark'] ? '#94a3b8' : '#64748b' }};">Preview Tombol:</span>
                                         </div>
                                         <div style="background: {{ $t['btn_gradient'] }}; color: {{ $t['btn_color'] }}; box-shadow: {{ $t['btn_shadow'] }}; padding: 0.42rem 0.85rem; border-radius: 9999px; text-align: center; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; border: 1px solid rgba(255,255,255,0.4); display: flex; align-items: center; justify-content: center; gap: 0.4rem;">
                                             <span>💌</span> Buka Undangan
@@ -1459,63 +1466,6 @@
     </div>
 </form>
 
-<style>
-.client-combobox-item:hover {
-    background: #f1f5f9 !important;
-}
-.tab-btn {
-    background: none;
-    border: none;
-    border-bottom: 3px solid transparent;
-    padding: 0.75rem 1.25rem;
-    font-size: 0.925rem;
-    font-weight: 600;
-    color: #64748b;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.2s ease;
-}
-.tab-btn:hover {
-    color: #1e293b;
-}
-.tab-btn.active-tab {
-    color: #4f46e5;
-    border-bottom-color: #4f46e5;
-}
-
-.theme-choice-card {
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-}
-.theme-choice-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 22px -4px rgba(0,0,0,0.15);
-}
-.theme-choice-card.selected {
-    border-color: #4f46e5 !important;
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25), 0 8px 20px -4px rgba(79, 70, 229, 0.2) !important;
-    transform: translateY(-2px);
-}
-
-.fx-choice-card {
-    display: flex;
-    align-items: center;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 0.75rem 1rem;
-    cursor: pointer;
-    transition: all 0.2s;
-    background: #fff;
-}
-.fx-choice-card:hover {
-    border-color: #cbd5e1;
-}
-.fx-choice-card.selected {
-    border-color: #4f46e5;
-    background: #eef2ff;
-}
-</style>
-
 <script>
 let galleryPhotos = @json($setting->gallery_photos ?? []);
 const currentClientLabel = @json('[' . ($setting->client_code ?? ('CL-' . $setting->id)) . '] ' . $setting->client_name);
@@ -1590,26 +1540,44 @@ document.addEventListener('click', function(e) {
 
 function switchSettingTab(tabName) {
     const tabs = ['mempelai', 'acara', 'galeri', 'kutipan', 'tema', 'masa-aktif'];
+    if (!tabs.includes(tabName)) tabName = 'mempelai';
     tabs.forEach(t => {
         const sec = document.getElementById(`tab-sec-${t}`);
         const btn = document.getElementById(`btn-tab-${t}`);
-        if (t === tabName) {
-            sec.style.display = 'block';
-            btn.classList.add('active-tab');
-        } else {
-            sec.style.display = 'none';
-            btn.classList.remove('active-tab');
+        if (sec && btn) {
+            if (t === tabName) {
+                sec.style.display = 'block';
+                btn.classList.add('active-tab');
+                btn.classList.add('active');
+            } else {
+                sec.style.display = 'none';
+                btn.classList.remove('active-tab');
+                btn.classList.remove('active');
+            }
         }
     });
+    if (history.replaceState) {
+        history.replaceState(null, null, '#' + tabName);
+    } else {
+        window.location.hash = tabName;
+    }
 }
+
+document.addEventListener('DOMContentLoaded', function() {
+    const hash = (window.location.hash || '').replace('#', '');
+    const validTabs = ['mempelai', 'acara', 'galeri', 'kutipan', 'tema', 'masa-aktif'];
+    if (hash && validTabs.includes(hash)) {
+        switchSettingTab(hash);
+    }
+});
 
 function selectThemeChoice(theme) {
     document.getElementById('inp-theme-val').value = theme;
     document.querySelectorAll('.theme-choice-card').forEach(c => {
         c.classList.remove('selected');
         const isDark = c.getAttribute('data-is-dark') === 'true';
-        c.style.borderColor = isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0';
-        c.style.boxShadow = '0 4px 6px -1px rgba(0,0,0,0.05)';
+        c.style.borderColor = isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.08)';
+        c.style.boxShadow = isDark ? '0 4px 12px rgba(0,0,0,0.4)' : '0 4px 10px rgba(0,0,0,0.04)';
     });
     document.querySelectorAll('.theme-active-badge').forEach(b => {
         b.style.display = 'none';
@@ -1617,8 +1585,9 @@ function selectThemeChoice(theme) {
     const el = document.getElementById(`theme-choice-${theme}`);
     if (el) {
         el.classList.add('selected');
-        el.style.borderColor = '#4f46e5';
-        el.style.boxShadow = '0 10px 25px -5px rgba(79, 70, 229, 0.3), 0 0 0 1px #4f46e5';
+        const accent = el.getAttribute('data-accent') || '#c59d3f';
+        el.style.borderColor = accent;
+        el.style.boxShadow = `0 10px 25px -5px ${accent}55, 0 0 0 1px ${accent}`;
     }
     const badge = document.getElementById(`badge-theme-${theme}`);
     if (badge) {

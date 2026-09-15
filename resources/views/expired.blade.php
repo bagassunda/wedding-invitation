@@ -14,34 +14,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <style>
-        .font-cinzel { font-family: 'Cinzel', serif; }
-        .font-script { font-family: 'Great Vibes', cursive; }
-        .font-sans { font-family: 'Plus Jakarta Sans', sans-serif; }
-        
-        .bg-pattern {
-            background-color: #0b0f19;
-            background-image: radial-gradient(rgba(217, 119, 6, 0.12) 1px, transparent 0);
-            background-size: 28px 28px;
-        }
-
-        .glass-card {
-            background: rgba(17, 24, 39, 0.75);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(217, 119, 6, 0.25);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(217, 119, 6, 0.08);
-        }
-
-        @keyframes pulseGlow {
-            0%, 100% { transform: scale(1); opacity: 0.8; }
-            50% { transform: scale(1.06); opacity: 1; filter: drop-shadow(0 0 25px rgba(217,119,6,0.5)); }
-        }
-
-        .animate-glow {
-            animation: pulseGlow 4s ease-in-out infinite;
-        }
-    </style>
+    <!-- Master Stylesheet (Modular SCSS Source: resources/scss/style.scss) -->
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body class="bg-pattern min-h-screen text-slate-100 flex items-center justify-center p-4 selection:bg-amber-500 selection:text-black font-sans">
     

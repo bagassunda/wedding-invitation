@@ -31,896 +31,20 @@
     }
   </script>
 
-  <style>
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-track { background: rgba(0,0,0,0.03); }
-    ::-webkit-scrollbar-thumb { background: rgba(180, 140, 75, 0.4); border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(180, 140, 75, 0.7); }
+  <!-- Theme & Component Stylesheet (Modular SCSS Source: resources/scss/style.scss) -->
+  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 
-    /* Root Tema Variabel Dinamis */
-    :root {
-      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #362912 0%, #1a1306 60%, #090703 100%);
-      --primary-accent: #c59d3f;
-      --primary-gradient: linear-gradient(135deg, #dfba63 0%, #b88d2f 100%);
-      --btn-primary-bg: linear-gradient(135deg, #f6df9a 0%, #d4af37 50%, #b8860b 100%);
-      --btn-primary-text: #231805;
-      --btn-primary-glow: 0 8px 24px -3px rgba(212, 175, 55, 0.55);
-      --btn-primary-border: rgba(255, 255, 255, 0.45);
-      --btn-secondary-bg: rgba(197, 157, 63, 0.12);
-      --btn-secondary-text: #9a721c;
-      --btn-secondary-border: rgba(197, 157, 63, 0.4);
-      --btn-secondary-hover: rgba(197, 157, 63, 0.22);
-      --card-bg: #fffcf7;
-      --card-subtle: #fbf6ec;
-      --card-text: #2a241c;
-      --card-muted: #6b6357;
-      --card-border: rgba(197, 157, 63, 0.28);
-      --card-glass-bg: rgba(253, 251, 247, 0.92);
-      --card-glass-subtle: rgba(247, 241, 227, 0.8);
-      --input-glass-bg: rgba(255, 255, 255, 0.95);
-      --cover-text-accent: #fce79f;
-      --cover-border-accent: rgba(245, 223, 154, 0.45);
-      --cover-glow: rgba(197, 157, 63, 0.45);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 C35 15 45 15 55 10 C50 20 50 30 58 35 C48 35 45 45 45 55 C40 45 30 45 30 55 C30 45 20 45 15 55 C15 45 12 35 2 35 C10 30 10 20 5 10 C15 15 25 15 30 5 Z M30 20 C33 25 38 25 40 22 C38 28 38 32 42 35 C38 35 36 38 36 42 C33 38 30 38 30 42 C30 38 27 38 24 42 C24 38 22 35 18 35 C22 32 22 28 20 22 C22 25 27 25 30 20 Z' fill='%23c59d3f' fill-opacity='0.07' fill-rule='evenodd'/%3E%3C/svg%3E");
-    }
-
-    /* ================= 💎 PLATINUM SULTAN VIP FLAGSHIP EDITIONS (4 TEMA) ================= */
-
-    /* 1. Platinum Diamond VIP */
-    body.theme-platinum-diamond {
-      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #1e1b4b 0%, #0c0f24 55%, #030712 100%);
-      --primary-accent: #818cf8;
-      --primary-gradient: linear-gradient(135deg, #ffffff 0%, #c7d2fe 40%, #818cf8 80%, #6366f1 100%);
-      --btn-primary-bg: linear-gradient(135deg, #ffffff 0%, #e0e7ff 50%, #818cf8 100%);
-      --btn-primary-text: #0f172a;
-      --btn-primary-glow: 0 10px 30px -2px rgba(129, 140, 248, 0.7);
-      --btn-primary-border: rgba(255, 255, 255, 0.85);
-      --btn-secondary-bg: rgba(224, 231, 255, 0.15);
-      --btn-secondary-text: #e0e7ff;
-      --btn-secondary-border: rgba(199, 210, 254, 0.5);
-      --btn-secondary-hover: rgba(224, 231, 255, 0.28);
-      --card-bg: #0a0e1a;
-      --card-subtle: #131b30;
-      --card-text: #f8fafc;
-      --card-muted: #94a3b8;
-      --card-border: rgba(165, 180, 252, 0.45);
-      --card-glass-bg: rgba(11, 15, 26, 0.85);
-      --card-glass-subtle: rgba(19, 27, 48, 0.72);
-      --input-glass-bg: rgba(11, 15, 26, 0.88);
-      --cover-text-accent: #e0e7ff;
-      --cover-border-accent: rgba(199, 210, 254, 0.6);
-      --cover-glow: rgba(129, 140, 248, 0.65);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='68' height='68' viewBox='0 0 68 68' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23a5b4fc' fill-opacity='0.16' stroke='%23c7d2fe' stroke-width='0.75' stroke-opacity='0.25'%3E%3Cpolygon points='34,14 44,34 34,54 24,34' /%3E%3Cpolygon points='34,22 40,34 34,46 28,34' fill='%23ffffff' fill-opacity='0.2'/%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='62' cy='6' r='2.5'/%3E%3Ccircle cx='6' cy='62' r='2.5'/%3E%3Ccircle cx='62' cy='62' r='2.5'/%3E%3Cpath d='M34 2 L34 10 M34 58 L34 66 M2 34 L10 34 M58 34 L66 34' stroke-width='0.8' fill='none'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* 2. Obsidian Gold Sultan VIP */
-    body.theme-obsidian-gold {
-      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #2a1b02 0%, #120a00 50%, #030303 100%);
-      --primary-accent: #fbbf24;
-      --primary-gradient: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #b45309 100%);
-      --btn-primary-bg: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #b45309 100%);
-      --btn-primary-text: #050505;
-      --btn-primary-glow: 0 10px 32px -2px rgba(245, 158, 11, 0.75);
-      --btn-primary-border: rgba(254, 240, 138, 0.7);
-      --btn-secondary-bg: rgba(245, 158, 11, 0.15);
-      --btn-secondary-text: #fbbf24;
-      --btn-secondary-border: rgba(245, 158, 11, 0.5);
-      --btn-secondary-hover: rgba(245, 158, 11, 0.28);
-      --card-bg: #070709;
-      --card-subtle: #14120a;
-      --card-text: #fefce8;
-      --card-muted: #d97706;
-      --card-border: rgba(245, 158, 11, 0.5);
-      --card-glass-bg: rgba(7, 7, 9, 0.9);
-      --card-glass-subtle: rgba(20, 18, 10, 0.78);
-      --input-glass-bg: rgba(7, 7, 9, 0.92);
-      --cover-text-accent: #fef08a;
-      --cover-border-accent: rgba(251, 191, 36, 0.6);
-      --cover-glow: rgba(245, 158, 11, 0.7);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fbbf24' fill-opacity='0.16' stroke='%23f59e0b' stroke-width='0.8' stroke-opacity='0.22'%3E%3Ccircle cx='36' cy='36' r='4'/%3E%3Cpath d='M36 16 C40 24 50 24 54 18 C50 28 60 32 54 38 C60 44 50 48 54 58 C44 52 40 52 36 60 C32 52 28 52 18 58 C22 48 12 44 18 38 C12 32 22 28 18 18 C22 24 32 24 36 16 Z'/%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3Ccircle cx='64' cy='8' r='3'/%3E%3Ccircle cx='8' cy='64' r='3'/%3E%3Ccircle cx='64' cy='64' r='3'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* 3. Imperial Amethyst Velvet VIP */
-    body.theme-amethyst-vip {
-      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #2e0854 0%, #150327 55%, #05010a 100%);
-      --primary-accent: #c084fc;
-      --primary-gradient: linear-gradient(135deg, #f3e8ff 0%, #c084fc 40%, #9333ea 80%, #581c87 100%);
-      --btn-primary-bg: linear-gradient(135deg, #f3e8ff 0%, #c084fc 50%, #7e22ce 100%);
-      --btn-primary-text: #1a052e;
-      --btn-primary-glow: 0 10px 28px -2px rgba(192, 132, 252, 0.65);
-      --btn-primary-border: rgba(243, 232, 255, 0.65);
-      --btn-secondary-bg: rgba(192, 132, 252, 0.15);
-      --btn-secondary-text: #c084fc;
-      --btn-secondary-border: rgba(192, 132, 252, 0.45);
-      --btn-secondary-hover: rgba(192, 132, 252, 0.28);
-      --card-bg: #11071c;
-      --card-subtle: #210e37;
-      --card-text: #faf5ff;
-      --card-muted: #d8b4fe;
-      --card-border: rgba(192, 132, 252, 0.45);
-      --card-glass-bg: rgba(17, 7, 28, 0.88);
-      --card-glass-subtle: rgba(33, 14, 55, 0.72);
-      --input-glass-bg: rgba(17, 7, 28, 0.9);
-      --cover-text-accent: #f3e8ff;
-      --cover-border-accent: rgba(192, 132, 252, 0.55);
-      --cover-glow: rgba(147, 51, 234, 0.65);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='68' height='68' viewBox='0 0 68 68' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c084fc' fill-opacity='0.15' stroke='%23c084fc' stroke-width='0.8' stroke-opacity='0.2'%3E%3Ccircle cx='34' cy='34' r='4.5'/%3E%3Cpath d='M34 18 C39 25 47 25 50 20 C46 29 54 34 50 38 C54 42 46 47 50 56 C42 51 38 51 34 58 C30 51 26 51 18 56 C22 47 14 42 18 38 C14 34 22 29 18 20 C21 25 29 25 34 18 Z'/%3E%3Ccircle cx='6' cy='6' r='2'/%3E%3Ccircle cx='62' cy='6' r='2'/%3E%3Ccircle cx='6' cy='62' r='2'/%3E%3Ccircle cx='62' cy='62' r='2'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* 4. Grand Palace Baroque Gold VIP */
-    body.theme-baroque-gold {
-      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #3d2406 0%, #1c1002 55%, #070401 100%);
-      --primary-accent: #f59e0b;
-      --primary-gradient: linear-gradient(135deg, #fef3c7 0%, #f59e0b 50%, #92400e 100%);
-      --btn-primary-bg: linear-gradient(135deg, #fef3c7 0%, #d97706 50%, #78350f 100%);
-      --btn-primary-text: #1c1003;
-      --btn-primary-glow: 0 10px 30px -2px rgba(217, 119, 6, 0.7);
-      --btn-primary-border: rgba(254, 243, 199, 0.7);
-      --btn-secondary-bg: rgba(245, 158, 11, 0.15);
-      --btn-secondary-text: #f59e0b;
-      --btn-secondary-border: rgba(245, 158, 11, 0.45);
-      --btn-secondary-hover: rgba(245, 158, 11, 0.25);
-      --card-bg: #140d05;
-      --card-subtle: #26190b;
-      --card-text: #fffbeb;
-      --card-muted: #fcd34d;
-      --card-border: rgba(245, 158, 11, 0.45);
-      --card-glass-bg: rgba(20, 13, 5, 0.9);
-      --card-glass-subtle: rgba(38, 25, 11, 0.75);
-      --input-glass-bg: rgba(20, 13, 5, 0.92);
-      --cover-text-accent: #fef3c7;
-      --cover-border-accent: rgba(245, 158, 11, 0.55);
-      --cover-glow: rgba(217, 119, 6, 0.65);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='70' height='70' viewBox='0 0 70 70' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23f59e0b' fill-opacity='0.16' stroke='%23f59e0b' stroke-width='0.8' stroke-opacity='0.22'%3E%3Ccircle cx='35' cy='35' r='5'/%3E%3Cpath d='M35 15 C40 25 50 25 55 18 C50 30 60 35 55 42 C60 48 50 52 55 62 C45 55 40 55 35 65 C30 55 25 55 15 62 C20 52 10 48 15 42 C10 35 20 30 15 18 C20 25 30 25 35 15 Z'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* ================= 👑 GOLD ROYAL LUXURY (11 TEMA) ================= */
-
-    /* 5. Royal Gold Luxury (#1 Best Seller) */
-    body.theme-gold {
-      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #362912 0%, #1a1306 60%, #090703 100%);
-      --primary-accent: #c59d3f;
-      --primary-gradient: linear-gradient(135deg, #f5df9a 0%, #c59d3f 50%, #9a721c 100%);
-      --btn-primary-bg: linear-gradient(135deg, #f6df9a 0%, #d4af37 50%, #b8860b 100%);
-      --btn-primary-text: #231805;
-      --btn-primary-glow: 0 8px 24px -3px rgba(212, 175, 55, 0.55);
-      --btn-primary-border: rgba(255, 255, 255, 0.45);
-      --btn-secondary-bg: rgba(197, 157, 63, 0.12);
-      --btn-secondary-text: #9a721c;
-      --btn-secondary-border: rgba(197, 157, 63, 0.4);
-      --btn-secondary-hover: rgba(197, 157, 63, 0.22);
-      --card-bg: #fdfbf7;
-      --card-subtle: #f7f1e3;
-      --card-text: #282115;
-      --card-muted: #736754;
-      --card-border: rgba(197, 157, 63, 0.35);
-      --card-glass-bg: rgba(253, 251, 247, 0.92);
-      --card-glass-subtle: rgba(247, 241, 227, 0.8);
-      --input-glass-bg: rgba(255, 255, 255, 0.95);
-      --cover-text-accent: #fce79f;
-      --cover-border-accent: rgba(245, 223, 154, 0.45);
-      --cover-glow: rgba(197, 157, 63, 0.45);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='70' height='70' viewBox='0 0 70 70' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c59d3f' fill-opacity='0.12' stroke='%23c59d3f' stroke-width='0.7' stroke-opacity='0.18'%3E%3Ccircle cx='35' cy='35' r='4.5'/%3E%3Cpath d='M35 18 C39 25 46 25 49 20 C46 28 53 32 52 35 C53 38 46 42 49 50 C46 45 39 45 35 52 C31 45 24 45 21 50 C24 42 17 38 18 35 C17 32 24 28 21 20 C24 25 31 25 35 18 Z'/%3E%3Ccircle cx='5' cy='5' r='3.5'/%3E%3Ccircle cx='65' cy='5' r='3.5'/%3E%3Ccircle cx='5' cy='65' r='3.5'/%3E%3Ccircle cx='65' cy='65' r='3.5'/%3E%3Cpath d='M5 12 Q12 12 12 5 M65 12 Q58 12 58 5 M5 58 Q12 58 12 65 M65 58 Q58 58 58 65' fill='none' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* 6. Midnight Royal */
-    body.theme-midnight {
-      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #131c36 0%, #0a0e1c 60%, #030408 100%);
-      --primary-accent: #e6c35c;
-      --primary-gradient: linear-gradient(135deg, #ffe18c 0%, #d4af37 50%, #9e7d1b 100%);
-      --btn-primary-bg: linear-gradient(135deg, #ffe082 0%, #d4af37 50%, #a67c00 100%);
-      --btn-primary-text: #0d111c;
-      --btn-primary-glow: 0 8px 26px -3px rgba(230, 195, 92, 0.65);
-      --btn-primary-border: rgba(255, 245, 200, 0.6);
-      --btn-secondary-bg: rgba(230, 195, 92, 0.12);
-      --btn-secondary-text: #e6c35c;
-      --btn-secondary-border: rgba(230, 195, 92, 0.45);
-      --btn-secondary-hover: rgba(230, 195, 92, 0.25);
-      --card-bg: #0f121b;
-      --card-subtle: #171d2c;
-      --card-text: #f1f4f9;
-      --card-muted: #94a1b8;
-      --card-border: rgba(230, 195, 92, 0.38);
-      --card-glass-bg: rgba(15, 18, 27, 0.88);
-      --card-glass-subtle: rgba(23, 29, 44, 0.72);
-      --input-glass-bg: rgba(15, 18, 27, 0.9);
-      --cover-text-accent: #ffe18c;
-      --cover-border-accent: rgba(230, 195, 92, 0.45);
-      --cover-glow: rgba(230, 195, 92, 0.5);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23e6c35c' fill-opacity='0.14' stroke='%23e6c35c' stroke-width='0.7' stroke-opacity='0.18'%3E%3Ccircle cx='36' cy='36' r='3.5'/%3E%3Cpath d='M36 20 C38 27 45 27 48 24 C45 30 52 33 52 36 C52 39 45 42 48 48 C45 45 38 45 36 52 C34 45 27 45 24 48 C27 42 20 39 20 36 C20 33 27 30 24 24 C27 27 34 27 36 20 Z'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Ccircle cx='60' cy='12' r='2'/%3E%3Ccircle cx='12' cy='60' r='2'/%3E%3Ccircle cx='60' cy='60' r='2'/%3E%3Cpath d='M0 36 L8 36 M64 36 L72 36 M36 0 L36 8 M36 64 L36 72' stroke-width='0.8' fill='none'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* 7. Emerald Grandeur */
-    body.theme-emerald {
-      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #083421 0%, #041d13 60%, #010a06 100%);
-      --primary-accent: #34d399;
-      --primary-gradient: linear-gradient(135deg, #6ee7b7 0%, #10b981 50%, #047857 100%);
-      --btn-primary-bg: linear-gradient(135deg, #34d399 0%, #059669 50%, #064e3b 100%);
-      --btn-primary-text: #ffffff;
-      --btn-primary-glow: 0 8px 24px -3px rgba(16, 185, 129, 0.6);
-      --btn-primary-border: rgba(110, 231, 183, 0.5);
-      --btn-secondary-bg: rgba(52, 211, 153, 0.15);
-      --btn-secondary-text: #34d399;
-      --btn-secondary-border: rgba(52, 211, 153, 0.45);
-      --btn-secondary-hover: rgba(52, 211, 153, 0.25);
-      --card-bg: #091812;
-      --card-subtle: #122b20;
-      --card-text: #f0fdf4;
-      --card-muted: #86efac;
-      --card-border: rgba(52, 211, 153, 0.38);
-      --card-glass-bg: rgba(9, 24, 18, 0.88);
-      --card-glass-subtle: rgba(18, 43, 32, 0.72);
-      --input-glass-bg: rgba(9, 24, 18, 0.9);
-      --cover-text-accent: #6ee7b7;
-      --cover-border-accent: rgba(52, 211, 153, 0.4);
-      --cover-glow: rgba(16, 185, 129, 0.5);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%2334d399' fill-opacity='0.12' stroke='%2334d399' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 16 C35 24 44 24 48 20 C44 28 52 32 48 36 C52 40 44 44 48 52 C40 48 35 48 32 56 C29 48 24 48 16 52 C20 44 12 40 16 36 C12 32 20 28 16 20 C24 24 29 24 32 16 Z'/%3E%3Ccircle cx='8' cy='8' r='2.5'/%3E%3Ccircle cx='56' cy='8' r='2.5'/%3E%3Ccircle cx='8' cy='56' r='2.5'/%3E%3Ccircle cx='56' cy='56' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* 8. Ruby Velvet */
-    body.theme-ruby-velvet {
-      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #3b0a17 0%, #1e050c 60%, #0a0104 100%);
-      --primary-accent: #fb7185;
-      --primary-gradient: linear-gradient(135deg, #fda4af 0%, #e11d48 50%, #881337 100%);
-      --btn-primary-bg: linear-gradient(135deg, #fb7185 0%, #e11d48 50%, #9f1239 100%);
-      --btn-primary-text: #ffffff;
-      --btn-primary-glow: 0 8px 24px -3px rgba(225, 29, 72, 0.6);
-      --btn-primary-border: rgba(253, 164, 175, 0.5);
-      --btn-secondary-bg: rgba(251, 113, 133, 0.15);
-      --btn-secondary-text: #fb7185;
-      --btn-secondary-border: rgba(251, 113, 133, 0.45);
-      --btn-secondary-hover: rgba(251, 113, 133, 0.25);
-      --card-bg: #190910;
-      --card-subtle: #2e111d;
-      --card-text: #fff1f2;
-      --card-muted: #fda4af;
-      --card-border: rgba(251, 113, 133, 0.38);
-      --card-glass-bg: rgba(25, 9, 16, 0.88);
-      --card-glass-subtle: rgba(46, 17, 29, 0.72);
-      --input-glass-bg: rgba(25, 9, 16, 0.9);
-      --cover-text-accent: #fda4af;
-      --cover-border-accent: rgba(251, 113, 133, 0.4);
-      --cover-glow: rgba(225, 29, 72, 0.55);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fb7185' fill-opacity='0.12' stroke='%23fb7185' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 16 C35 24 44 24 48 20 C44 28 52 32 48 36 C52 40 44 44 48 52 C40 48 35 48 32 56 C29 48 24 48 16 52 C20 44 12 40 16 36 C12 32 20 28 16 20 C24 24 29 24 32 16 Z'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* 9. Celestial Sapphire */
-    body.theme-sapphire-starlight {
-      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #0e2344 0%, #071325 60%, #02060d 100%);
-      --primary-accent: #60a5fa;
-      --primary-gradient: linear-gradient(135deg, #93c5fd 0%, #3b82f6 50%, #1e40af 100%);
-      --btn-primary-bg: linear-gradient(135deg, #60a5fa 0%, #2563eb 50%, #1e3a8a 100%);
-      --btn-primary-text: #ffffff;
-      --btn-primary-glow: 0 8px 24px -3px rgba(59, 130, 246, 0.6);
-      --btn-primary-border: rgba(147, 197, 253, 0.5);
-      --btn-secondary-bg: rgba(96, 165, 250, 0.15);
-      --btn-secondary-text: #60a5fa;
-      --btn-secondary-border: rgba(96, 165, 250, 0.45);
-      --btn-secondary-hover: rgba(96, 165, 250, 0.25);
-      --card-bg: #0b1329;
-      --card-subtle: #14234c;
-      --card-text: #f0f6ff;
-      --card-muted: #93c5fd;
-      --card-border: rgba(96, 165, 250, 0.38);
-      --card-glass-bg: rgba(11, 19, 41, 0.88);
-      --card-glass-subtle: rgba(20, 35, 76, 0.72);
-      --input-glass-bg: rgba(11, 19, 41, 0.9);
-      --cover-text-accent: #bfdbfe;
-      --cover-border-accent: rgba(96, 165, 250, 0.4);
-      --cover-glow: rgba(59, 130, 246, 0.55);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%2360a5fa' fill-opacity='0.12' stroke='%2360a5fa' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 16 C35 24 44 24 48 20 C44 28 52 32 48 36 C52 40 44 44 48 52 C40 48 35 48 32 56 C29 48 24 48 16 52 C20 44 12 40 16 36 C12 32 20 28 16 20 C24 24 29 24 32 16 Z'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* 10. Rose Velvet & Rose Gold */
-    body.theme-rose,
-    body.theme-rose-gold {
-      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #381922 0%, #1e0b12 60%, #0a0306 100%);
-      --primary-accent: #b76e79;
-      --primary-gradient: linear-gradient(135deg, #e8b4b8 0%, #b76e79 50%, #85424d 100%);
-      --btn-primary-bg: linear-gradient(135deg, #f3ccd0 0%, #b76e79 50%, #85424d 100%);
-      --btn-primary-text: #2d1519;
-      --btn-primary-glow: 0 8px 24px -3px rgba(183, 110, 121, 0.55);
-      --btn-primary-border: rgba(255, 255, 255, 0.5);
-      --btn-secondary-bg: rgba(183, 110, 121, 0.12);
-      --btn-secondary-text: #85424d;
-      --btn-secondary-border: rgba(183, 110, 121, 0.4);
-      --btn-secondary-hover: rgba(183, 110, 121, 0.22);
-      --card-bg: #fffcfc;
-      --card-subtle: #fcf1f3;
-      --card-text: #332023;
-      --card-muted: #7d5b60;
-      --card-border: rgba(183, 110, 121, 0.35);
-      --card-glass-bg: rgba(255, 252, 252, 0.92);
-      --card-glass-subtle: rgba(252, 241, 243, 0.8);
-      --input-glass-bg: rgba(255, 255, 255, 0.95);
-      --cover-text-accent: #fae4e6;
-      --cover-border-accent: rgba(232, 180, 184, 0.4);
-      --cover-glow: rgba(183, 110, 121, 0.45);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23b76e79' fill-opacity='0.12' stroke='%23b76e79' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 45 16 C42 25 51 29 46 34 C51 39 42 43 45 52 C37 46 34 46 30 54 C26 46 23 46 15 52 C18 43 9 39 14 34 C9 29 18 25 15 16 C18 22 26 22 30 14 Z'/%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='54' cy='6' r='2.5'/%3E%3Ccircle cx='6' cy='54' r='2.5'/%3E%3Ccircle cx='54' cy='54' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* 11. Sakura Romance */
-    body.theme-cherry-blossom {
-      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #361426 0%, #1d0914 60%, #080205 100%);
-      --primary-accent: #ec4899;
-      --primary-gradient: linear-gradient(135deg, #fbcfe8 0%, #ec4899 50%, #9d174d 100%);
-      --btn-primary-bg: linear-gradient(135deg, #fce7f3 0%, #ec4899 50%, #be185d 100%);
-      --btn-primary-text: #ffffff;
-      --btn-primary-glow: 0 8px 24px -3px rgba(236, 72, 153, 0.55);
-      --btn-primary-border: rgba(251, 207, 232, 0.5);
-      --btn-secondary-bg: rgba(236, 72, 153, 0.12);
-      --btn-secondary-text: #ec4899;
-      --btn-secondary-border: rgba(236, 72, 153, 0.4);
-      --btn-secondary-hover: rgba(236, 72, 153, 0.22);
-      --card-bg: #fffbfd;
-      --card-subtle: #faedf4;
-      --card-text: #331422;
-      --card-muted: #82506b;
-      --card-border: rgba(236, 72, 153, 0.35);
-      --card-glass-bg: rgba(255, 251, 253, 0.92);
-      --card-glass-subtle: rgba(250, 237, 244, 0.8);
-      --input-glass-bg: rgba(255, 255, 255, 0.95);
-      --cover-text-accent: #fce7f3;
-      --cover-border-accent: rgba(236, 72, 153, 0.4);
-      --cover-glow: rgba(236, 72, 153, 0.5);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ec4899' fill-opacity='0.12' stroke='%23ec4899' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='3.5'/%3E%3Cpath d='M32 18 C35 25 43 25 46 20 C43 28 50 32 46 36 C50 40 43 44 46 51 C39 46 35 46 32 53 C29 46 25 46 18 51 C21 44 14 40 18 36 C14 32 21 28 18 20 C21 25 29 25 32 18 Z'/%3E%3Ccircle cx='8' cy='8' r='2'/%3E%3Ccircle cx='56' cy='8' r='2'/%3E%3Ccircle cx='8' cy='56' r='2'/%3E%3Ccircle cx='56' cy='56' r='2'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* 12. Lavender Dream */
-    body.theme-lavender,
-    body.theme-lilac {
-      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #2a113d 0%, #150820 60%, #060209 100%);
-      --primary-accent: #a855f7;
-      --primary-gradient: linear-gradient(135deg, #e9d5ff 0%, #a855f7 50%, #6b21a8 100%);
-      --btn-primary-bg: linear-gradient(135deg, #f3e8ff 0%, #a855f7 50%, #7e22ce 100%);
-      --btn-primary-text: #ffffff;
-      --btn-primary-glow: 0 8px 24px -3px rgba(168, 85, 247, 0.55);
-      --btn-primary-border: rgba(233, 213, 255, 0.5);
-      --btn-secondary-bg: rgba(168, 85, 247, 0.12);
-      --btn-secondary-text: #a855f7;
-      --btn-secondary-border: rgba(168, 85, 247, 0.4);
-      --btn-secondary-hover: rgba(168, 85, 247, 0.22);
-      --card-bg: #fefcff;
-      --card-subtle: #f7eefa;
-      --card-text: #2c1737;
-      --card-muted: #755283;
-      --card-border: rgba(168, 85, 247, 0.35);
-      --card-glass-bg: rgba(254, 252, 255, 0.92);
-      --card-glass-subtle: rgba(247, 238, 250, 0.8);
-      --input-glass-bg: rgba(255, 255, 255, 0.95);
-      --cover-text-accent: #f3e8ff;
-      --cover-border-accent: rgba(168, 85, 247, 0.4);
-      --cover-glow: rgba(168, 85, 247, 0.5);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23a855f7' fill-opacity='0.12' stroke='%23a855f7' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 45 16 C42 25 51 29 46 34 C51 39 42 43 45 52 C37 46 34 46 30 54 C26 46 23 46 15 52 C18 43 9 39 14 34 C9 29 18 25 15 16 C18 22 26 22 30 14 Z'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* 13. Peach Sunset & Champagne */
-    body.theme-peach-sunset,
-    body.theme-champagne {
-      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #3c1a0c 0%, #1e0c05 60%, #090301 100%);
-      --primary-accent: #f97316;
-      --primary-gradient: linear-gradient(135deg, #fed7aa 0%, #f97316 50%, #9a3412 100%);
-      --btn-primary-bg: linear-gradient(135deg, #ffedd5 0%, #f97316 50%, #c2410c 100%);
-      --btn-primary-text: #ffffff;
-      --btn-primary-glow: 0 8px 24px -3px rgba(249, 115, 22, 0.55);
-      --btn-primary-border: rgba(254, 215, 170, 0.5);
-      --btn-secondary-bg: rgba(249, 115, 22, 0.12);
-      --btn-secondary-text: #f97316;
-      --btn-secondary-border: rgba(249, 115, 22, 0.4);
-      --btn-secondary-hover: rgba(249, 115, 22, 0.22);
-      --card-bg: #fffdfa;
-      --card-subtle: #fdf1e6;
-      --card-text: #381d11;
-      --card-muted: #84523a;
-      --card-border: rgba(249, 115, 22, 0.35);
-      --card-glass-bg: rgba(255, 253, 250, 0.92);
-      --card-glass-subtle: rgba(253, 241, 230, 0.8);
-      --input-glass-bg: rgba(255, 255, 255, 0.95);
-      --cover-text-accent: #fed7aa;
-      --cover-border-accent: rgba(249, 115, 22, 0.4);
-      --cover-glow: rgba(249, 115, 22, 0.5);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23f97316' fill-opacity='0.12' stroke='%23f97316' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 45 16 C42 25 51 29 46 34 C51 39 42 43 45 52 C37 46 34 46 30 54 C26 46 23 46 15 52 C18 43 9 39 14 34 C9 29 18 25 15 16 C18 22 26 22 30 14 Z'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* 14. Orchid Magenta & Burgundy */
-    body.theme-sweet-magenta,
-    body.theme-burgundy {
-      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #370c36 0%, #1d051c 60%, #090108 100%);
-      --primary-accent: #d946ef;
-      --primary-gradient: linear-gradient(135deg, #f5d0fe 0%, #d946ef 50%, #86198f 100%);
-      --btn-primary-bg: linear-gradient(135deg, #fae8ff 0%, #d946ef 50%, #a21caf 100%);
-      --btn-primary-text: #ffffff;
-      --btn-primary-glow: 0 8px 24px -3px rgba(217, 70, 239, 0.55);
-      --btn-primary-border: rgba(245, 208, 254, 0.5);
-      --btn-secondary-bg: rgba(217, 70, 239, 0.12);
-      --btn-secondary-text: #d946ef;
-      --btn-secondary-border: rgba(217, 70, 239, 0.4);
-      --btn-secondary-hover: rgba(217, 70, 239, 0.22);
-      --card-bg: #fffcfd;
-      --card-subtle: #faeefb;
-      --card-text: #330f32;
-      --card-muted: #7f3b7c;
-      --card-border: rgba(217, 70, 239, 0.35);
-      --card-glass-bg: rgba(255, 252, 253, 0.92);
-      --card-glass-subtle: rgba(250, 238, 251, 0.8);
-      --input-glass-bg: rgba(255, 255, 255, 0.95);
-      --cover-text-accent: #fae8ff;
-      --cover-border-accent: rgba(217, 70, 239, 0.4);
-      --cover-glow: rgba(217, 70, 239, 0.5);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d946ef' fill-opacity='0.12' stroke='%23d946ef' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 45 16 C42 25 51 29 46 34 C51 39 42 43 45 52 C37 46 34 46 30 54 C26 46 23 46 15 52 C18 43 9 39 14 34 C9 29 18 25 15 16 C18 22 26 22 30 14 Z'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* 15. Deep Forest & Pine */
-    body.theme-forest-mist {
-      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #082819 0%, #04160d 60%, #010804 100%);
-      --primary-accent: #4ade80;
-      --primary-gradient: linear-gradient(135deg, #86efac 0%, #16a34a 50%, #14532d 100%);
-      --btn-primary-bg: linear-gradient(135deg, #4ade80 0%, #16a34a 50%, #14532d 100%);
-      --btn-primary-text: #ffffff;
-      --btn-primary-glow: 0 8px 24px -3px rgba(22, 163, 74, 0.6);
-      --btn-primary-border: rgba(134, 239, 172, 0.5);
-      --btn-secondary-bg: rgba(74, 222, 128, 0.15);
-      --btn-secondary-text: #4ade80;
-      --btn-secondary-border: rgba(74, 222, 128, 0.45);
-      --btn-secondary-hover: rgba(74, 222, 128, 0.25);
-      --card-bg: #081710;
-      --card-subtle: #112b1e;
-      --card-text: #f2fbf5;
-      --card-muted: #86efac;
-      --card-border: rgba(74, 222, 128, 0.38);
-      --card-glass-bg: rgba(8, 23, 16, 0.88);
-      --card-glass-subtle: rgba(17, 43, 30, 0.72);
-      --input-glass-bg: rgba(8, 23, 16, 0.9);
-      --cover-text-accent: #86efac;
-      --cover-border-accent: rgba(74, 222, 128, 0.4);
-      --cover-glow: rgba(22, 163, 74, 0.5);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%234ade80' fill-opacity='0.13' stroke='%234ade80' stroke-width='0.8' stroke-opacity='0.19'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 14 C36 24 46 24 50 18 C46 28 56 32 50 37 C56 42 46 46 50 56 C40 50 36 50 32 60 C28 50 24 50 14 56 C18 46 8 42 14 37 C8 32 18 28 14 18 C18 24 28 24 32 14 Z'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* ================= 🥈 SILVER EDITION (7 TEMA) ================= */
-
-    /* 16. Silver Monochrome Luxury */
-    body.theme-silver {
-      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #1e2633 0%, #0f141d 60%, #05070a 100%);
-      --primary-accent: #94a3b8;
-      --primary-gradient: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 50%, #64748b 100%);
-      --btn-primary-bg: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 50%, #94a3b8 100%);
-      --btn-primary-text: #0f172a;
-      --btn-primary-glow: 0 8px 24px -3px rgba(148, 163, 184, 0.5);
-      --btn-primary-border: rgba(255, 255, 255, 0.7);
-      --btn-secondary-bg: rgba(148, 163, 184, 0.12);
-      --btn-secondary-text: #475569;
-      --btn-secondary-border: rgba(148, 163, 184, 0.4);
-      --btn-secondary-hover: rgba(148, 163, 184, 0.22);
-      --card-bg: #f8fafc;
-      --card-subtle: #edf2f7;
-      --card-text: #1e293b;
-      --card-muted: #64748b;
-      --card-border: rgba(148, 163, 184, 0.35);
-      --card-glass-bg: rgba(248, 250, 252, 0.92);
-      --card-glass-subtle: rgba(237, 242, 247, 0.8);
-      --input-glass-bg: rgba(255, 255, 255, 0.95);
-      --cover-text-accent: #f1f5f9;
-      --cover-border-accent: rgba(203, 213, 225, 0.5);
-      --cover-glow: rgba(148, 163, 184, 0.45);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%2394a3b8' fill-opacity='0.12' stroke='%2394a3b8' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 45 16 C42 25 51 29 46 34 C51 39 42 43 45 52 C37 46 34 46 30 54 C26 46 23 46 15 52 C18 43 9 39 14 34 C9 29 18 25 15 16 C18 22 26 22 30 14 Z'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* 17. Pure Minimalist Ivory */
-    body.theme-classic-ivory {
-      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #2a251b 0%, #15120c 60%, #060504 100%);
-      --primary-accent: #a3824c;
-      --primary-gradient: linear-gradient(135deg, #eadfc9 0%, #b39050 50%, #70552b 100%);
-      --btn-primary-bg: linear-gradient(135deg, #f2ebd9 0%, #c9a764 50%, #967439 100%);
-      --btn-primary-text: #1f1d18;
-      --btn-primary-glow: 0 8px 24px -3px rgba(179, 144, 80, 0.45);
-      --btn-primary-border: rgba(255, 255, 255, 0.6);
-      --btn-secondary-bg: rgba(150, 116, 57, 0.1);
-      --btn-secondary-text: #70552b;
-      --btn-secondary-border: rgba(150, 116, 57, 0.35);
-      --btn-secondary-hover: rgba(150, 116, 57, 0.2);
-      --card-bg: #ffffff;
-      --card-subtle: #f7f4ec;
-      --card-text: #1f1e1c;
-      --card-muted: #5c5953;
-      --card-border: rgba(163, 130, 76, 0.32);
-      --card-glass-bg: rgba(255, 255, 255, 0.94);
-      --card-glass-subtle: rgba(247, 244, 236, 0.8);
-      --input-glass-bg: rgba(255, 255, 255, 0.96);
-      --cover-text-accent: #f8f4eb;
-      --cover-border-accent: rgba(201, 167, 100, 0.4);
-      --cover-glow: rgba(179, 144, 80, 0.4);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23a3824c' fill-opacity='0.11' stroke='%23a3824c' stroke-width='0.8' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 16 C36 24 45 24 48 18 C45 27 54 31 50 36 C54 41 45 45 48 54 C40 48 36 48 32 56 C28 48 24 48 16 54 C19 45 10 41 14 36 C10 31 19 27 16 18 C19 24 28 24 32 16 Z'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* 18. Botanical Sage */
-    body.theme-sage {
-      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #182a1f 0%, #0c1710 60%, #040805 100%);
-      --primary-accent: #587965;
-      --primary-gradient: linear-gradient(135deg, #9ab5a3 0%, #587965 50%, #365040 100%);
-      --btn-primary-bg: linear-gradient(135deg, #b8cebf 0%, #587965 50%, #365040 100%);
-      --btn-primary-text: #ffffff;
-      --btn-primary-glow: 0 8px 24px -3px rgba(88, 121, 101, 0.55);
-      --btn-primary-border: rgba(200, 225, 210, 0.5);
-      --btn-secondary-bg: rgba(88, 121, 101, 0.12);
-      --btn-secondary-text: #587965;
-      --btn-secondary-border: rgba(88, 121, 101, 0.4);
-      --btn-secondary-hover: rgba(88, 121, 101, 0.22);
-      --card-bg: #fafcfa;
-      --card-subtle: #eff5f1;
-      --card-text: #212e26;
-      --card-muted: #576d5f;
-      --card-border: rgba(88, 121, 101, 0.32);
-      --card-glass-bg: rgba(250, 252, 250, 0.92);
-      --card-glass-subtle: rgba(239, 245, 241, 0.8);
-      --input-glass-bg: rgba(255, 255, 255, 0.95);
-      --cover-text-accent: #dbeae0;
-      --cover-border-accent: rgba(154, 181, 163, 0.4);
-      --cover-glow: rgba(88, 121, 101, 0.45);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23587965' fill-opacity='0.12' stroke='%23587965' stroke-width='0.75' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 45 16 C42 25 51 29 46 34 C51 39 42 43 45 52 C37 46 34 46 30 54 C26 46 23 46 15 52 C18 43 9 39 14 34 C9 29 18 25 15 16 C18 22 26 22 30 14 Z'/%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='54' cy='6' r='2.5'/%3E%3Ccircle cx='6' cy='54' r='2.5'/%3E%3Ccircle cx='54' cy='54' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* 19. Ocean Pearl Azure & Dusty Blue */
-    body.theme-ocean-breeze,
-    body.theme-dusty-blue {
-      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #0c2b3d 0%, #051620 60%, #02070c 100%);
-      --primary-accent: #0284c7;
-      --primary-gradient: linear-gradient(135deg, #7dd3fc 0%, #0284c7 50%, #0369a1 100%);
-      --btn-primary-bg: linear-gradient(135deg, #38bdf8 0%, #0284c7 50%, #0369a1 100%);
-      --btn-primary-text: #ffffff;
-      --btn-primary-glow: 0 8px 24px -3px rgba(2, 132, 199, 0.55);
-      --btn-primary-border: rgba(125, 211, 252, 0.5);
-      --btn-secondary-bg: rgba(2, 132, 199, 0.1);
-      --btn-secondary-text: #0284c7;
-      --btn-secondary-border: rgba(2, 132, 199, 0.4);
-      --btn-secondary-hover: rgba(2, 132, 199, 0.2);
-      --card-bg: #f6fbfe;
-      --card-subtle: #e3f3fe;
-      --card-text: #102a3a;
-      --card-muted: #446b85;
-      --card-border: rgba(2, 132, 199, 0.32);
-      --card-glass-bg: rgba(246, 251, 254, 0.92);
-      --card-glass-subtle: rgba(227, 243, 254, 0.8);
-      --input-glass-bg: rgba(255, 255, 255, 0.95);
-      --cover-text-accent: #bae6fd;
-      --cover-border-accent: rgba(56, 189, 248, 0.4);
-      --cover-glow: rgba(2, 132, 199, 0.45);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%230284c7' fill-opacity='0.13' stroke='%230284c7' stroke-width='0.85' stroke-opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M32 16 C36 24 45 24 48 18 C45 27 54 31 50 36 C54 41 45 45 48 54 C40 48 36 48 32 56 C28 48 24 48 16 54 C19 45 10 41 14 36 C10 31 19 27 16 18 C19 24 28 24 32 16 Z'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* 20. Vintage Mocha Latte */
-    body.theme-mocha-latte {
-      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #2c1a10 0%, #170c06 60%, #070302 100%);
-      --primary-accent: #8d5b3b;
-      --primary-gradient: linear-gradient(135deg, #caa082 0%, #8d5b3b 50%, #59361e 100%);
-      --btn-primary-bg: linear-gradient(135deg, #b08968 0%, #8d5b3b 50%, #59361e 100%);
-      --btn-primary-text: #ffffff;
-      --btn-primary-glow: 0 8px 24px -3px rgba(141, 91, 59, 0.55);
-      --btn-primary-border: rgba(202, 160, 130, 0.5);
-      --btn-secondary-bg: rgba(141, 91, 59, 0.1);
-      --btn-secondary-text: #8d5b3b;
-      --btn-secondary-border: rgba(141, 91, 59, 0.4);
-      --btn-secondary-hover: rgba(141, 91, 59, 0.2);
-      --card-bg: #fcfaf7;
-      --card-subtle: #f4ece2;
-      --card-text: #2e1c12;
-      --card-muted: #6b4e3f;
-      --card-border: rgba(141, 91, 59, 0.32);
-      --card-glass-bg: rgba(252, 250, 247, 0.92);
-      --card-glass-subtle: rgba(244, 236, 226, 0.8);
-      --input-glass-bg: rgba(255, 255, 255, 0.95);
-      --cover-text-accent: #e6ccb2;
-      --cover-border-accent: rgba(176, 137, 104, 0.4);
-      --cover-glow: rgba(141, 91, 59, 0.45);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%238d5b3b' fill-opacity='0.12' stroke='%238d5b3b' stroke-width='0.8' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 46 16 C42 25 52 29 47 34 C52 39 42 43 46 52 C38 46 34 46 30 54 C26 46 22 46 14 52 C18 43 8 39 13 34 C8 29 18 25 14 16 C18 22 26 22 30 14 Z'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* 21. Rustic Terracotta */
-    body.theme-terracotta {
-      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #36150b 0%, #1b0904 60%, #080301 100%);
-      --primary-accent: #c2593f;
-      --primary-gradient: linear-gradient(135deg, #e78d77 0%, #c2593f 50%, #8c321c 100%);
-      --btn-primary-bg: linear-gradient(135deg, #e07a5f 0%, #c2593f 50%, #8c321c 100%);
-      --btn-primary-text: #ffffff;
-      --btn-primary-glow: 0 8px 24px -3px rgba(194, 89, 63, 0.55);
-      --btn-primary-border: rgba(231, 141, 119, 0.5);
-      --btn-secondary-bg: rgba(194, 89, 63, 0.1);
-      --btn-secondary-text: #c2593f;
-      --btn-secondary-border: rgba(194, 89, 63, 0.4);
-      --btn-secondary-hover: rgba(194, 89, 63, 0.2);
-      --card-bg: #fdfaf7;
-      --card-subtle: #f8ebe0;
-      --card-text: #3a1e16;
-      --card-muted: #7a5247;
-      --card-border: rgba(194, 89, 63, 0.32);
-      --card-glass-bg: rgba(253, 250, 247, 0.92);
-      --card-glass-subtle: rgba(248, 235, 224, 0.8);
-      --input-glass-bg: rgba(255, 255, 255, 0.95);
-      --cover-text-accent: #fed7aa;
-      --cover-border-accent: rgba(224, 122, 95, 0.4);
-      --cover-glow: rgba(194, 89, 63, 0.45);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c2593f' fill-opacity='0.13' stroke='%23c2593f' stroke-width='0.8' stroke-opacity='0.18'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 14 C34 22 42 22 45 16 C42 25 51 29 46 34 C51 39 42 43 45 52 C37 46 34 46 30 54 C26 46 23 46 15 52 C18 43 9 39 14 34 C9 29 18 25 15 16 C18 22 26 22 30 14 Z'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    /* 22. Monochrome Noir Haute Couture */
-    body.theme-monochrome-luxe {
-      --theme-outer-bg: radial-gradient(ellipse at 50% 20%, #232328 0%, #111114 60%, #050506 100%);
-      --primary-accent: #f4f4f5;
-      --primary-gradient: linear-gradient(135deg, #ffffff 0%, #e4e4e7 50%, #71717a 100%);
-      --btn-primary-bg: linear-gradient(135deg, #ffffff 0%, #e4e4e7 50%, #a1a1aa 100%);
-      --btn-primary-text: #09090b;
-      --btn-primary-glow: 0 8px 24px -3px rgba(255, 255, 255, 0.35);
-      --btn-primary-border: rgba(255, 255, 255, 0.7);
-      --btn-secondary-bg: rgba(255, 255, 255, 0.1);
-      --btn-secondary-text: #f4f4f5;
-      --btn-secondary-border: rgba(255, 255, 255, 0.35);
-      --btn-secondary-hover: rgba(255, 255, 255, 0.2);
-      --card-bg: #121214;
-      --card-subtle: #1e1e22;
-      --card-text: #fafafa;
-      --card-muted: #a1a1aa;
-      --card-border: rgba(228, 228, 231, 0.32);
-      --card-glass-bg: rgba(18, 18, 20, 0.9);
-      --card-glass-subtle: rgba(30, 30, 34, 0.75);
-      --input-glass-bg: rgba(18, 18, 20, 0.92);
-      --cover-text-accent: #ffffff;
-      --cover-border-accent: rgba(255, 255, 255, 0.4);
-      --cover-glow: rgba(255, 255, 255, 0.4);
-      --theme-bg-pattern: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.15' stroke='%23ffffff' stroke-width='0.75' stroke-opacity='0.2'%3E%3Ccircle cx='28' cy='28' r='3.5'/%3E%3Cpath d='M28 14 C32 21 40 21 43 16 C40 24 49 27 45 32 C49 37 40 41 43 49 C35 43 32 43 28 50 C24 43 21 43 13 49 C16 41 7 37 11 32 C7 27 16 24 13 16 C16 21 24 21 28 14 Z'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    @php
-      $isCustomBg = ($setting->background_type ?? 'preset') === 'custom' && !empty($setting->custom_bg_url);
-      $customBgRaw = $setting->custom_bg_url ?? '';
-      $customBgUrl = !empty($customBgRaw) ? (str_starts_with($customBgRaw, 'http') ? $customBgRaw : asset($customBgRaw)) : '';
-      $customBgStyle = $setting->custom_bg_style ?? 'repeat';
-      $rawBgOpacity = (int)($setting->custom_bg_opacity ?? 50);
-      $bgOpacityPercent = $rawBgOpacity <= 10 ? 50 : $rawBgOpacity;
-      $customBgOpacity = $bgOpacityPercent / 100;
-      $isDarkTheme = in_array($setting->theme ?? 'gold', ['midnight', 'emerald', 'ruby-velvet', 'sapphire-starlight', 'forest-mist', 'monochrome-luxe', 'platinum-diamond', 'obsidian-gold', 'amethyst-vip', 'baroque-gold']);
-      $tintColor = $isDarkTheme ? '15, 18, 27' : '255, 255, 255';
-    @endphp
-
-    /* Desktop Outer Frame Ambient Background */
-    body {
-      background: var(--theme-outer-bg, radial-gradient(circle at center, rgba(30, 24, 18, 0.8) 0%, rgba(10, 8, 7, 0.98) 100%));
-      background-attachment: fixed;
-      background-size: cover;
-    }
-
-    .invitation-theme-target {
-      color: var(--card-text);
-      transition: all 0.3s ease;
-      position: relative;
-    }
-
-    /* Wedding-Invitation Luxury Glass Card */
-    .card-luxury {
-      border: 1px solid var(--card-border);
-      background: var(--card-glass-bg, {{ $isDarkTheme ? 'rgba(15, 23, 42, 0.78)' : 'rgba(255, 255, 255, 0.88)' }});
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 12px 35px -5px {{ $isDarkTheme ? 'rgba(0, 0, 0, 0.65)' : 'rgba(0, 0, 0, 0.08)' }},
-                  inset 0 1px 0 rgba(255, 255, 255, {{ $isDarkTheme ? '0.1' : '0.8' }});
-      border-radius: 1.5rem;
-      position: relative;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .card-luxury:hover {
-      box-shadow: 0 16px 40px -4px {{ $isDarkTheme ? 'rgba(0, 0, 0, 0.75)' : 'rgba(0, 0, 0, 0.12)' }},
-                  inset 0 1px 0 rgba(255, 255, 255, {{ $isDarkTheme ? '0.15' : '0.95' }});
-    }
-
-    .card-luxury-subtle {
-      border: 1px solid var(--card-border);
-      background: var(--card-glass-subtle, {{ $isDarkTheme ? 'rgba(20, 29, 47, 0.65)' : 'rgba(255, 255, 255, 0.7)' }});
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 6px 20px -2px {{ $isDarkTheme ? 'rgba(0, 0, 0, 0.4)' : 'rgba(0, 0, 0, 0.05)' }};
-      border-radius: 1.25rem;
-      position: relative;
-      transition: all 0.25s ease;
-    }
-
-    .ornament-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
-      opacity: 0.85;
-      margin: 0.75rem auto;
-    }
-    .ornament-divider::before,
-    .ornament-divider::after {
-      content: "";
-      height: 1px;
-      width: 32px;
-      background: linear-gradient(to right, transparent, var(--primary-accent), transparent);
-    }
-
-    .input-luxury {
-      width: 100%;
-      background: {{ $isDarkTheme ? 'rgba(10, 15, 29, 0.7)' : 'rgba(255, 255, 255, 0.9)' }};
-      border: 1px solid var(--card-border);
-      border-radius: 0.875rem;
-      padding: 0.7rem 0.95rem;
-      font-size: 0.8125rem;
-      color: var(--card-text);
-      transition: all 0.2s ease;
-      outline: none;
-    }
-    .input-luxury:focus {
-      border-color: var(--primary-accent);
-      box-shadow: 0 0 0 3px {{ $isDarkTheme ? 'rgba(212, 175, 55, 0.25)' : 'rgba(197, 157, 63, 0.2)' }};
-      background: {{ $isDarkTheme ? 'rgba(15, 23, 42, 0.95)' : 'rgba(255, 255, 255, 0.98)' }};
-    }
-
-    .wish-bubble {
-      border: 1px solid var(--card-border);
-      background: {{ $isDarkTheme ? 'rgba(15, 23, 42, 0.7)' : 'rgba(255, 255, 255, 0.82)' }};
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-radius: 1.25rem;
-      padding: 0.95rem 1.1rem;
-      box-shadow: 0 4px 14px {{ $isDarkTheme ? 'rgba(0, 0, 0, 0.3)' : 'rgba(0, 0, 0, 0.04)' }};
-      transition: all 0.25s ease;
-    }
-    .wish-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 9999px;
-      background: var(--primary-gradient);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 0.875rem;
-      flex-shrink: 0;
-      box-shadow: 0 2px 8px -1px var(--btn-primary-glow);
-    }
-
-    .paper-texture {
-      background-image: radial-gradient(rgba(0, 0, 0, 0.025) 1px, transparent 0);
-      background-size: 14px 14px;
-    }
-
-    .envelope-open-anim {
-      transform: translateY(-100%);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.95s cubic-bezier(0.77, 0, 0.175, 1);
-    }
-
-    /* Button Styling */
-    .btn-theme-primary {
-      background: var(--btn-primary-bg) !important;
-      color: var(--btn-primary-text) !important;
-      border: 1px solid var(--btn-primary-border);
-      box-shadow: var(--btn-primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .btn-theme-primary:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1.5px);
-      box-shadow: var(--btn-primary-glow), 0 10px 25px -4px rgba(0, 0, 0, 0.45);
-    }
-    .btn-theme-primary:active {
-      transform: translateY(0) scale(0.98);
-    }
-
-    .btn-theme-secondary {
-      background: var(--btn-secondary-bg) !important;
-      color: var(--btn-secondary-text) !important;
-      border: 1px solid var(--btn-secondary-border);
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      transition: all 0.2s ease;
-      cursor: pointer;
-    }
-    .btn-theme-secondary:hover {
-      background: var(--btn-secondary-hover) !important;
-      border-color: var(--primary-accent);
-      transform: translateY(-1px);
-    }
-
-    .btn-theme-cover {
-      background: var(--btn-primary-bg) !important;
-      color: var(--btn-primary-text) !important;
-      border: 1px solid var(--btn-primary-border);
-      box-shadow: var(--btn-primary-glow), 0 14px 35px -5px rgba(0, 0, 0, 0.7);
-      position: relative;
-      overflow: hidden;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      animation: pulse-cover-glow 3s infinite;
-      cursor: pointer;
-    }
-    .btn-theme-cover::after {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -60%;
-      width: 40%;
-      height: 200%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
-      transform: rotate(25deg);
-      animation: button-shimmer 3.8s infinite;
-    }
-    .btn-theme-cover:hover {
-      filter: brightness(1.12);
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 0 38px 3px var(--cover-glow), var(--btn-primary-glow);
-    }
-
-    @keyframes button-shimmer {
-      0% { left: -60%; }
-      30%, 100% { left: 140%; }
-    }
-    @keyframes pulse-cover-glow {
-      0%, 100% { box-shadow: var(--btn-primary-glow), 0 10px 25px -4px rgba(0, 0, 0, 0.6); }
-      50% { box-shadow: 0 0 32px 4px var(--cover-glow), 0 10px 25px -4px rgba(0, 0, 0, 0.6); }
-    }
-
-    /* Wedding-Invitation Floating Vinyl Disc Player */
-    .vinyl-disc {
-      width: 44px;
-      height: 44px;
-      border-radius: 9999px;
-      background: radial-gradient(circle, #2a2a2a 20%, #111111 22%, #222222 40%, #0d0d0d 42%, #282828 60%, #111 62%, #181818 100%);
-      border: 2px solid rgba(255, 215, 0, 0.4);
-      box-shadow: 0 4px 18px rgba(0,0,0,0.6), 0 0 12px var(--cover-glow);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-    .vinyl-disc::before {
-      content: "";
-      width: 14px;
-      height: 14px;
-      border-radius: 9999px;
-      background: var(--primary-gradient);
-      box-shadow: inset 0 0 3px rgba(0,0,0,0.8);
-    }
-    .vinyl-disc.is-spinning {
-      animation: spin-vinyl 4s linear infinite;
-      border-color: var(--primary-accent);
-      box-shadow: 0 0 20px var(--cover-glow);
-    }
-    @keyframes spin-vinyl {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    /* Love Story Timeline Connector */
-    .timeline-line {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 19px;
-      width: 2px;
-      background: linear-gradient(to bottom, transparent, var(--primary-accent), transparent);
-    }
-
-    /* Desktop Corner Floral Ornaments */
-    .corner-flourish {
-      position: fixed;
-      pointer-events: none;
-      z-index: 10;
-      opacity: 0.35;
-      width: 140px;
-      height: 140px;
-      filter: drop-shadow(0 0 8px var(--cover-glow));
-    }
-  </style>
+  @php
+    $isCustomBg = ($setting->background_type ?? 'preset') === 'custom' && !empty($setting->custom_bg_url);
+    $customBgRaw = $setting->custom_bg_url ?? '';
+    $customBgUrl = !empty($customBgRaw) ? (str_starts_with($customBgRaw, 'http') ? $customBgRaw : asset($customBgRaw)) : '';
+    $customBgStyle = $setting->custom_bg_style ?? 'repeat';
+    $rawBgOpacity = (int)($setting->custom_bg_opacity ?? 50);
+    $bgOpacityPercent = $rawBgOpacity <= 10 ? 50 : $rawBgOpacity;
+    $customBgOpacity = $bgOpacityPercent / 100;
+    $isDarkTheme = in_array($setting->theme ?? 'gold', ['midnight', 'emerald', 'ruby-velvet', 'sapphire-starlight', 'forest-mist', 'monochrome-luxe', 'platinum-diamond', 'obsidian-gold', 'amethyst-vip', 'baroque-gold']);
+    $tintColor = $isDarkTheme ? '15, 18, 27' : '255, 255, 255';
+  @endphp
 </head>
 <body class="theme-{{ $setting->theme ?? 'gold' }} text-stone-200 font-sans min-h-screen flex items-center justify-center overflow-x-hidden select-none p-0 sm:p-4">
 
@@ -1068,40 +192,40 @@
       <section id="hero" class="min-h-[500px] flex flex-col items-center justify-center text-center p-6 sm:p-8 border-b border-stone-200/20 relative">
         <!-- Monogram Wreath Emblem -->
         <div class="relative mb-4 flex items-center justify-center">
-          <div class="w-20 h-20 rounded-full border border-amber-500/30 flex items-center justify-center shadow-lg bg-white/20 backdrop-blur-md">
+          <div class="w-20 h-20 rounded-full flex items-center justify-center shadow-lg card-luxury-subtle" style="border-color: var(--card-border);">
             <span class="text-2xl font-serif font-bold tracking-tighter" style="color: var(--primary-accent);">
               {{ mb_substr($setting->groom_nickname, 0, 1) }}&amp;{{ mb_substr($setting->bride_nickname, 0, 1) }}
             </span>
           </div>
         </div>
 
-        <p class="text-[11px] uppercase tracking-[0.35em] font-display opacity-80 mb-1">Walimatul 'Ursy</p>
+        <p class="text-[11px] uppercase tracking-[0.35em] font-display opacity-85 mb-1" style="color: var(--card-text);">Walimatul 'Ursy</p>
         
         <h1 class="text-4xl sm:text-5xl font-script my-2" style="color: var(--primary-accent); text-shadow: 0 2px 12px var(--cover-glow);">
           <span>{{ $setting->groom_nickname }}</span> &amp; <span>{{ $setting->bride_nickname }}</span>
         </h1>
 
-        <div class="text-[11px] tracking-widest uppercase py-2 px-6 card-luxury-subtle font-display my-3 inline-block">
+        <div class="text-[11px] tracking-widest uppercase py-2 px-6 card-luxury-subtle font-display my-3 inline-block" style="color: var(--card-text);">
           <span>{{ \Carbon\Carbon::parse($setting->wedding_date)->translatedFormat('l, d F Y') }}</span>
         </div>
 
         <!-- Live Countdown Timer -->
         <div class="mt-6 grid grid-cols-4 gap-2 w-full max-w-[320px]">
-          <div class="p-3 rounded-2xl border border-stone-400/20 bg-black/10 backdrop-blur text-center shadow-sm">
+          <div class="p-3 rounded-2xl text-center shadow-sm card-luxury-subtle" style="border-color: var(--card-border);">
             <span id="timer-hari" class="block text-xl font-serif font-bold" style="color: var(--primary-accent);">00</span>
-            <span class="text-[9px] uppercase tracking-wider opacity-70">Hari</span>
+            <span class="text-[9px] uppercase tracking-wider font-semibold" style="color: var(--card-muted);">Hari</span>
           </div>
-          <div class="p-3 rounded-2xl border border-stone-400/20 bg-black/10 backdrop-blur text-center shadow-sm">
+          <div class="p-3 rounded-2xl text-center shadow-sm card-luxury-subtle" style="border-color: var(--card-border);">
             <span id="timer-jam" class="block text-xl font-serif font-bold" style="color: var(--primary-accent);">00</span>
-            <span class="text-[9px] uppercase tracking-wider opacity-70">Jam</span>
+            <span class="text-[9px] uppercase tracking-wider font-semibold" style="color: var(--card-muted);">Jam</span>
           </div>
-          <div class="p-3 rounded-2xl border border-stone-400/20 bg-black/10 backdrop-blur text-center shadow-sm">
+          <div class="p-3 rounded-2xl text-center shadow-sm card-luxury-subtle" style="border-color: var(--card-border);">
             <span id="timer-menit" class="block text-xl font-serif font-bold" style="color: var(--primary-accent);">00</span>
-            <span class="text-[9px] uppercase tracking-wider opacity-70">Menit</span>
+            <span class="text-[9px] uppercase tracking-wider font-semibold" style="color: var(--card-muted);">Menit</span>
           </div>
-          <div class="p-3 rounded-2xl border border-stone-400/20 bg-black/10 backdrop-blur text-center shadow-sm">
+          <div class="p-3 rounded-2xl text-center shadow-sm card-luxury-subtle" style="border-color: var(--card-border);">
             <span id="timer-detik" class="block text-xl font-serif font-bold" style="color: var(--primary-accent);">00</span>
-            <span class="text-[9px] uppercase tracking-wider opacity-70">Detik</span>
+            <span class="text-[9px] uppercase tracking-wider font-semibold" style="color: var(--card-muted);">Detik</span>
           </div>
         </div>
       </section>
@@ -1178,7 +302,7 @@
         <div class="p-6 card-luxury space-y-3 relative">
           <div class="flex justify-between items-center border-b border-stone-400/20 pb-2.5">
             <span class="font-serif font-bold text-lg" style="color: var(--primary-accent);">{{ $setting->akad_title }}</span>
-            <span class="text-[10px] px-3 py-0.5 rounded-full font-semibold border border-current bg-amber-500/10" style="color: var(--primary-accent);">Sakral</span>
+            <span class="text-[10px] px-3 py-0.5 rounded-full font-semibold" style="color: var(--primary-accent); background: var(--btn-secondary-bg); border: 1px solid var(--primary-accent);">Sakral</span>
           </div>
           <div class="text-xs space-y-2.5 opacity-95 pt-0.5">
             <div class="flex items-center gap-2.5">
@@ -1200,7 +324,7 @@
         <div class="p-6 card-luxury space-y-3 relative">
           <div class="flex justify-between items-center border-b border-stone-400/20 pb-2.5">
             <span class="font-serif font-bold text-lg" style="color: var(--primary-accent);">{{ $setting->reception_title }}</span>
-            <span class="text-[10px] px-3 py-0.5 rounded-full font-semibold border border-current bg-amber-500/10" style="color: var(--primary-accent);">Perayaan</span>
+            <span class="text-[10px] px-3 py-0.5 rounded-full font-semibold" style="color: var(--primary-accent); background: var(--btn-secondary-bg); border: 1px solid var(--primary-accent);">Perayaan</span>
           </div>
           <div class="text-xs space-y-2.5 opacity-95 pt-0.5">
             <div class="flex items-center gap-2.5">
@@ -1217,7 +341,7 @@
 
         <!-- Lokasi Peta & Tombol Interaktif -->
         <div class="p-6 card-luxury text-center space-y-3 relative">
-          <div class="w-10 h-10 mx-auto rounded-full bg-stone-500/10 flex items-center justify-center text-lg shadow-inner" style="color: var(--primary-accent);">
+          <div class="w-10 h-10 mx-auto rounded-full flex items-center justify-center text-lg shadow-inner card-luxury-subtle" style="color: var(--primary-accent);">
             🏛️
           </div>
           <h4 class="font-serif font-bold text-base" style="color: var(--primary-accent);">{{ $setting->reception_location }}</h4>
@@ -1248,7 +372,7 @@
 
           <!-- Step 1 -->
           <div class="relative card-luxury p-4 space-y-1">
-            <div class="absolute -left-[39px] top-4 w-7 h-7 rounded-full bg-stone-900 border-2 border-amber-400 flex items-center justify-center text-xs shadow">
+            <div class="absolute -left-[39px] top-4 w-7 h-7 rounded-full flex items-center justify-center text-xs shadow" style="background: var(--card-bg); border: 2px solid var(--primary-accent); box-shadow: 0 0 10px var(--btn-primary-glow);">
               💫
             </div>
             <div class="flex items-center justify-between">
@@ -1262,7 +386,7 @@
 
           <!-- Step 2 -->
           <div class="relative card-luxury p-4 space-y-1">
-            <div class="absolute -left-[39px] top-4 w-7 h-7 rounded-full bg-stone-900 border-2 border-amber-400 flex items-center justify-center text-xs shadow">
+            <div class="absolute -left-[39px] top-4 w-7 h-7 rounded-full flex items-center justify-center text-xs shadow" style="background: var(--card-bg); border: 2px solid var(--primary-accent); box-shadow: 0 0 10px var(--btn-primary-glow);">
               💖
             </div>
             <div class="flex items-center justify-between">
@@ -1276,7 +400,7 @@
 
           <!-- Step 3 -->
           <div class="relative card-luxury p-4 space-y-1">
-            <div class="absolute -left-[39px] top-4 w-7 h-7 rounded-full bg-stone-900 border-2 border-amber-400 flex items-center justify-center text-xs shadow">
+            <div class="absolute -left-[39px] top-4 w-7 h-7 rounded-full flex items-center justify-center text-xs shadow" style="background: var(--card-bg); border: 2px solid var(--primary-accent); box-shadow: 0 0 10px var(--btn-primary-glow);">
               💍
             </div>
             <div class="flex items-center justify-between">
@@ -1290,7 +414,7 @@
 
           <!-- Step 4 -->
           <div class="relative card-luxury p-4 space-y-1">
-            <div class="absolute -left-[39px] top-4 w-7 h-7 rounded-full bg-stone-900 border-2 border-amber-400 flex items-center justify-center text-xs shadow">
+            <div class="absolute -left-[39px] top-4 w-7 h-7 rounded-full flex items-center justify-center text-xs shadow" style="background: var(--card-bg); border: 2px solid var(--primary-accent); box-shadow: 0 0 10px var(--btn-primary-glow);">
               👰
             </div>
             <div class="flex items-center justify-between">
@@ -1358,14 +482,14 @@
                 </div>
                 <span class="text-[10px] px-2.5 py-0.5 rounded-full font-mono font-medium border border-current opacity-80" style="color: var(--primary-accent);">AMPLOP CASHLESS</span>
               </div>
-              <div class="p-3.5 rounded-xl bg-black/10 border border-stone-400/20 backdrop-blur">
-                <span class="text-[9px] uppercase tracking-wider block opacity-70 mb-0.5">Nomor Rekening / No. E-Wallet:</span>
-                <span class="font-mono text-lg font-bold tracking-wider block select-all">{{ $bNorek }}</span>
+              <div class="p-3.5 rounded-xl card-luxury-subtle">
+                <span class="text-[9px] uppercase tracking-wider block opacity-75 mb-0.5" style="color: var(--card-muted);">Nomor Rekening / No. E-Wallet:</span>
+                <span class="font-mono text-lg font-bold tracking-wider block select-all" style="color: var(--card-text);">{{ $bNorek }}</span>
               </div>
               <div class="flex justify-between items-center pt-0.5">
                 <div>
-                  <span class="text-[9px] uppercase tracking-wider block opacity-70">Atas Nama:</span>
-                  <span class="text-xs font-semibold">{{ $bHolder }}</span>
+                  <span class="text-[9px] uppercase tracking-wider block opacity-75" style="color: var(--card-muted);">Atas Nama:</span>
+                  <span class="text-xs font-semibold" style="color: var(--card-text);">{{ $bHolder }}</span>
                 </div>
                 <button onclick="salinNomorRekening('{{ $bNorek }}')" class="btn-theme-secondary px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm">
                   <span>📋</span> Salin
@@ -1388,37 +512,37 @@
               }
               $waMessage = urlencode("Halo {$recName}, saya ingin konfirmasi pengiriman kado pernikahan untuk {$setting->groom_nickname} & {$setting->bride_nickname}.");
             @endphp
-            <div class="p-5 card-luxury space-y-3.5 relative overflow-hidden" style="border-color: rgba(245, 158, 11, 0.35);">
+            <div class="p-5 card-luxury space-y-3.5 relative overflow-hidden">
               <div class="flex justify-between items-center text-xs">
                 <div class="flex items-center gap-2">
                   <span class="text-base">🎁</span>
                   <span class="font-bold tracking-widest text-sm" style="color: var(--primary-accent);">Kirim Kado Fisik</span>
                 </div>
-                <span class="text-[10px] px-2.5 py-0.5 rounded-full font-mono font-medium border border-amber-500/40 bg-amber-500/10 text-amber-300">ALAMAT PENGIRIMAN</span>
+                <span class="text-[10px] px-2.5 py-0.5 rounded-full font-mono font-medium" style="border: 1px solid var(--primary-accent); background: var(--btn-secondary-bg); color: var(--primary-accent);">ALAMAT PENGIRIMAN</span>
               </div>
 
               <!-- Box Informasi Alamat Lengkap -->
-              <div class="p-3.5 rounded-xl bg-black/10 border border-stone-400/20 backdrop-blur space-y-2">
+              <div class="p-3.5 rounded-xl card-luxury-subtle space-y-2">
                 <div class="flex justify-between items-start gap-2 border-b border-stone-400/15 pb-2">
                   <div>
-                    <span class="text-[9px] uppercase tracking-wider block opacity-70">Penerima:</span>
+                    <span class="text-[9px] uppercase tracking-wider block opacity-75" style="color: var(--card-muted);">Penerima:</span>
                     <span class="text-xs font-bold" style="color: var(--primary-accent);">{{ $recName }}</span>
                   </div>
                   @if(!empty($recPhone))
                   <div class="text-right">
-                    <span class="text-[9px] uppercase tracking-wider block opacity-70">No. Telepon / WA:</span>
-                    <span class="font-mono text-xs font-semibold">{{ $recPhone }}</span>
+                    <span class="text-[9px] uppercase tracking-wider block opacity-75" style="color: var(--card-muted);">No. Telepon / WA:</span>
+                    <span class="font-mono text-xs font-semibold" style="color: var(--card-text);">{{ $recPhone }}</span>
                   </div>
                   @endif
                 </div>
 
                 <div>
-                  <span class="text-[9px] uppercase tracking-wider block opacity-70 mb-0.5">Alamat Tujuan:</span>
-                  <p class="text-xs leading-relaxed opacity-95 select-all font-sans">{{ $recAddress }}</p>
+                  <span class="text-[9px] uppercase tracking-wider block opacity-75 mb-0.5" style="color: var(--card-muted);">Alamat Tujuan:</span>
+                  <p class="text-xs leading-relaxed opacity-95 select-all font-sans" style="color: var(--card-text);">{{ $recAddress }}</p>
                 </div>
 
                 @if(!empty($recNotes))
-                <div class="pt-1 border-t border-stone-400/15 text-[10px] opacity-75 flex items-start gap-1">
+                <div class="pt-1 border-t border-stone-400/15 text-[10px] opacity-80 flex items-start gap-1" style="color: var(--card-muted);">
                   <span>📍</span> <span><em>Patokan:</em> {{ $recNotes }}</span>
                 </div>
                 @endif
@@ -1561,17 +685,17 @@
 
       <!-- 9. PROTOKOL & DOA PENUTUP -->
       <footer class="p-8 text-center border-t border-stone-300/20 bg-black/10 space-y-3">
-        <div class="w-12 h-12 mx-auto rounded-full border border-amber-500/30 flex items-center justify-center text-xl shadow-inner bg-white/10 backdrop-blur">
+        <div class="w-12 h-12 mx-auto rounded-full flex items-center justify-center text-xl shadow-inner card-luxury-subtle" style="border-color: var(--card-border); color: var(--primary-accent);">
           🕊️
         </div>
         <div class="text-3xl font-script" style="color: var(--primary-accent);">
           <span>{{ $setting->groom_nickname }}</span> &amp; <span>{{ $setting->bride_nickname }}</span>
         </div>
-        <p class="text-[11px] opacity-80 max-w-[320px] mx-auto leading-relaxed">
+        <p class="text-[11px] opacity-80 max-w-[320px] mx-auto leading-relaxed" style="color: var(--card-text);">
           Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
         </p>
         
-        <div class="pt-4 flex items-center justify-center gap-4 text-[10px] opacity-50 font-sans">
+        <div class="pt-4 flex items-center justify-center gap-4 text-[10px] opacity-60 font-sans" style="color: var(--card-muted);">
           <span>Copyright &copy; 2026 Wedding-Invitation. All Rights Reserved</span>
         </div>
       </footer>

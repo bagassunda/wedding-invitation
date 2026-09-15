@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Component: Buttons
+   ========================================================================== */
+
+/* Primary Theme Button */
+.btn-theme-primary {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+  border: 1px solid var(--btn-primary-border);
+  box-shadow: var(--btn-primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+
+  &:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1.5px);
+    box-shadow: var(--btn-primary-glow), 0 10px 25px -4px rgba(0, 0, 0, 0.45);
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+/* Secondary Theme Button */
+.btn-theme-secondary {
+  background: var(--btn-secondary-bg) !important;
+  color: var(--btn-secondary-text) !important;
+  border: 1px solid var(--btn-secondary-border);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all 0.2s ease;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--btn-secondary-hover) !important;
+    border-color: var(--primary-accent);
+    transform: translateY(-1px);
+  }
+}
+
+/* Cover Opening Button */
+.btn-theme-cover {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+  border: 1px solid var(--btn-primary-border);
+  box-shadow: var(--btn-primary-glow), 0 14px 35px -5px rgba(0, 0, 0, 0.7);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: pulse-cover-glow 3s infinite;
+  cursor: pointer;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 40%;
+    height: 200%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    transform: rotate(25deg);
+    animation: button-shimmer 3.8s infinite;
+  }
+
+  &:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 0 38px 3px var(--cover-glow), var(--btn-primary-glow);
+  }
+}
+
+/* Gold Satin Button (Pricing page) */
+.btn-gold-satin {
+  background: linear-gradient(135deg, #f3d69b 0%, #d4af37 50%, #b8860b 100%);
+  color: #0b0c10;
+  font-weight: 700;
+  box-shadow: 0 4px 20px -2px rgba(212, 175, 55, 0.35);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px -2px rgba(212, 175, 55, 0.5);
+  }
+}
+
+/* Gold Button (Generator page) */
+.gold-btn {
+  background: linear-gradient(135deg, #dfca97 0%, #c59b4e 100%);
+  color: #1a130b;
+  font-weight: 600;
+  transition: all 0.2s ease;
+
+  &:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px -4px rgba(197, 155, 78, 0.4);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}

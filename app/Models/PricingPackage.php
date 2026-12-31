@@ -10,7 +10,7 @@ class PricingPackage extends Model
 {
     use HasFactory;
 
-    public const REVISION_POLICY = 'Revisi bebas hingga 3x';
+    public const REVISION_POLICY = 'Revisi tanpa batas';
 
     public const REVISION_ANSWER = self::REVISION_POLICY.' untuk semua paket. Hubungi kami jika jadwal atau lokasi berubah.';
 

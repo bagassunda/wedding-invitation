@@ -37,7 +37,7 @@ class PricingManagementTest extends TestCase
         $this->assertSame('paket-taman', $package->code);
         $this->assertNull($package->features);
         $this->get('/')->assertOk()->assertSeeText('19 tema')->assertDontSeeText('Xpress')
-            ->assertSeeText('Revisi bebas hingga 3x')->assertSee('Pesan+Paket+Taman+Rp+127.500+Zaitun')
+            ->assertSeeText('Revisi tanpa batas')->assertSee('Pesan+Paket+Taman+Rp+127.500+Zaitun')
             ->assertSee('<option value="Paket Taman">', false);
         $this->get(route('admin.pricing.index'))->assertOk()->assertSeeText('19 tema');
         $this->get(route('admin.testimonials.index'))->assertOk()->assertSeeText('Paket Taman');
@@ -82,11 +82,11 @@ class PricingManagementTest extends TestCase
             }
         }
         $this->assertSame(62, substr_count($html, 'class="design-order"'));
-        $this->assertSame(3, substr_count($html, 'Revisi bebas hingga 3x</p>'));
-        $response->assertSeeText('Revisi bebas hingga 3x untuk semua paket')
-            ->assertDontSee('feat-list')->assertDontSeeText('Revisi Bebas Tanpa Batas');
+        $this->assertSame(3, substr_count($html, 'Revisi tanpa batas</p>'));
+        $response->assertSeeText('Revisi tanpa batas untuk semua paket')
+            ->assertDontSee('feat-list')->assertDontSeeText('hingga 3x');
         $this->actingAs(User::factory()->create())->get(route('admin.pricing.index'))
-            ->assertOk()->assertSeeText('Revisi bebas hingga 3x')
+            ->assertOk()->assertSeeText('Revisi tanpa batas')
             ->assertDontSee('name="description"', false)->assertDontSee('name="features_text"', false);
     }
 

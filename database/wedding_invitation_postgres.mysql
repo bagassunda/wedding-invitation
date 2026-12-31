@@ -375,4 +375,5 @@ INSERT INTO migrations (migration, batch) VALUES
   ('2026_12_31_141745_add_order_details_to_event_settings_table', 1),
   ('2026_12_31_153932_add_billing_to_event_settings_table', 1),
   ('2026_12_31_162545_add_invitation_lookup_indexes', 2),
-  ('2026_12_31_163020_rename_brand_in_order_templates', 3);
+  ('2026_12_31_163020_rename_brand_in_order_templates', 3),
+  ('2026_12_31_164708_update_revision_policy_for_all_packages', 4);

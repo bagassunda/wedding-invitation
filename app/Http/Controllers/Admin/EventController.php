@@ -15,7 +15,9 @@ class EventController extends Controller
      */
     public function index(Request $request)
     {
-        $query = EventSetting::withCount(['guests', 'wishes']);
+        $query = EventSetting::withCount(['guests', 'wishes'])->withExists([
+            'payments', 'payments as has_cancelled_payment' => fn ($query) => $query->onlyTrashed(),
+        ]);
 
         // 1. Search Query
         if ($request->filled('search')) {
@@ -104,9 +106,12 @@ class EventController extends Controller
      */
     public function store(Request $request)
     {
+        if (is_string($request->input('slug'))) {
+            $request->merge(['slug' => Str::slug($request->input('slug'))]);
+        }
         $validated = $request->validate([
             'client_name' => 'required|string|max:255',
-            'slug' => 'required|string|max:100|unique:event_settings,slug',
+            'slug' => ['required', 'string', 'max:100', Rule::notIn([config('app.admin_path')]), Rule::unique('event_settings', 'slug')],
             'theme' => ['nullable', 'string', Rule::in(EventSetting::validThemeKeys())],
             'groom_name' => 'required|string|max:255',
             'groom_nickname' => 'required|string|max:100',
@@ -121,8 +126,7 @@ class EventController extends Controller
             'bank_holder' => 'nullable|string|max:255',
         ]);
 
-        $count = EventSetting::count() + 1;
-        $clientCode = 'CL-'.str_pad((string) $count, 3, '0', STR_PAD_LEFT);
+        $clientCode = 'CL-'.Str::upper(Str::random(8));
 
         $defaultGallery = [
             [
@@ -143,7 +147,8 @@ class EventController extends Controller
             'client_code' => $clientCode,
             'client_name' => $validated['client_name'],
             'slug' => Str::slug($validated['slug']),
-            'is_active' => true,
+            'is_active' => false,
+            'order_total' => EventSetting::priceForTheme($validated['theme'] ?? 'gold'),
             'groom_name' => $validated['groom_name'],
             'groom_nickname' => $validated['groom_nickname'],
             'groom_parents' => $validated['groom_parents'] ?? 'Orang Tua Mempelai Pria',
@@ -164,11 +169,8 @@ class EventController extends Controller
             'bank_name' => $validated['bank_name'] ?? 'BCA',
             'bank_account' => $validated['bank_account'] ?? '1234567890',
             'bank_holder' => $validated['bank_holder'] ?? $validated['bride_nickname'],
-            'theme' => EventSetting::normalizeTheme($validated['theme'] ?? 'gold'),
-            'animation_effect' => 'petals',
-            'particle_density' => 35,
+            ...EventSetting::themePreset($validated['theme'] ?? 'gold'),
             'cover_photo_url' => 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&auto=format&fit=crop&q=80',
-            'cover_overlay' => 50,
             'gallery_photos' => $defaultGallery,
         ]);
 
@@ -190,11 +192,14 @@ class EventController extends Controller
      */
     public function update(Request $request, EventSetting $event)
     {
+        if (is_string($request->input('slug'))) {
+            $request->merge(['slug' => Str::slug($request->input('slug'))]);
+        }
         $validated = $request->validate([
             'client_name' => 'required|string|max:255',
-            'slug' => 'required|string|max:100|unique:event_settings,slug,'.$event->id,
+            'slug' => ['required', 'string', 'max:100', Rule::notIn([config('app.admin_path')]), Rule::unique('event_settings', 'slug')->ignore($event)],
             'theme' => ['nullable', 'string', Rule::in(EventSetting::validThemeKeys())],
-            'is_active' => 'required|boolean',
+            'is_active' => 'required|in:keep,auto,0,1',
             'groom_name' => 'required|string|max:255',
             'groom_nickname' => 'required|string|max:100',
             'bride_name' => 'required|string|max:255',
@@ -204,11 +209,16 @@ class EventController extends Controller
 
         $validated['slug'] = Str::slug($validated['slug']);
         if (! empty($validated['theme'])) {
-            $validated['theme'] = EventSetting::normalizeTheme($validated['theme']);
+            $theme = EventSetting::normalizeTheme($validated['theme']);
+            if ($theme !== $event->normalized_theme) {
+                $validated = array_replace($validated, EventSetting::themePreset($theme));
+            } else {
+                $validated['theme'] = $theme;
+            }
         } else {
             unset($validated['theme']);
         }
-        $event->update($validated);
+        $event->updateWithActivation($validated);
 
         return redirect()->route('admin.events.index')->with('success', "Data klien '{$event->client_name}' berhasil diperbarui!");
     }

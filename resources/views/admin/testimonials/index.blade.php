@@ -378,7 +378,7 @@
 
     function openEditModal(data) {
         const form = document.getElementById('editForm');
-        form.action = '{{ url("admin/testimonials") }}/' + data.id;
+        form.action = @js(route('admin.testimonials.update', '__ID__')).replace('__ID__', data.id);
 
         document.getElementById('edit_names').value = data.names || '';
         document.getElementById('edit_wedding_city').value = data.wedding_city || '';

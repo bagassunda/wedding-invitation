@@ -21,12 +21,7 @@ class InvitationController extends Controller
     {
         $packages = PricingPackage::collectionPrices();
         $promoSettings = PromoSetting::getSettings();
-        $demoEvents = EventSetting::select('id')->where([
-            'slug' => 'rizky-dinda',
-            'client_code' => 'CL-001',
-            'client_name' => 'Pernikahan Rizky & Dinda',
-        ]);
-        $happyCouplesCount = EventSetting::whereNotIn('id', $demoEvents)->count();
+        $happyCouplesCount = EventSetting::clientEvents()->count();
         $testimonials = Testimonial::getApproved();
         $averageRating = $testimonials->avg('rating');
         $orderTemplate = $promoSettings->getOrderTemplate();
@@ -81,16 +76,13 @@ class InvitationController extends Controller
     public function index(Request $request, ?string $slug = null)
     {
         $eventSlug = $slug ?? $request->input('event');
-        $setting = EventSetting::getSettings($eventSlug);
+        $setting = $eventSlug !== null
+            ? EventSetting::where('slug', $eventSlug)->firstOrFail()
+            : EventSetting::getSettings();
 
-        // Dukungan Live Preview tema secara dinamis via query param ?theme=
-        if ($request->filled('theme')) {
-            $setting->theme = $request->input('theme');
-        }
+        abort_unless($setting->is_active, 404);
 
-        // Cek apakah acara / link undangan sudah kedaluwarsa (Expired) - lewati jika mode pratinjau demo
-        $isDemo = $request->routeIs('invitation.demo') || $request->is('demo*');
-        if (! $isDemo && $setting->isExpired()) {
+        if ((! $request->routeIs('invitation.demo') || $eventSlug !== null) && $setting->isExpired()) {
             if ($setting->auto_delete_mode === 'delete' && EventSetting::count() > 1) {
                 $setting->delete();
             } elseif ($setting->is_active && $setting->auto_delete_mode !== 'disabled') {
@@ -98,6 +90,10 @@ class InvitationController extends Controller
             }
 
             return response()->view('expired', compact('setting'), 410);
+        }
+
+        if ($request->filled('theme') && is_string($request->input('theme'))) {
+            $setting->fill(EventSetting::themePreset($request->input('theme')));
         }
 
         // Cek nama tamu dari query param ?to=Nama+Tamu atau default
@@ -118,7 +114,8 @@ class InvitationController extends Controller
             ->take(25)
             ->get();
 
-        return view('welcome', compact('setting', 'guestName', 'currentGuest', 'wishes'));
+        return response()->view('welcome', compact('setting', 'guestName', 'currentGuest', 'wishes'))
+            ->header('Cache-Control', 'private, no-store');
     }
 
     /**
@@ -135,11 +132,13 @@ class InvitationController extends Controller
         ]);
 
         $eventSlug = $slug ?? $request->input('event');
-        $setting = ! empty($validated['event_id'])
-            ? EventSetting::find($validated['event_id'])
-            : EventSetting::getSettings($eventSlug);
+        $setting = $eventSlug !== null
+            ? EventSetting::where('slug', $eventSlug)->firstOrFail()
+            : (isset($validated['event_id']) ? EventSetting::findOrFail($validated['event_id']) : EventSetting::getSettings());
 
-        if (! $setting || $setting->isExpired()) {
+        abort_unless($setting->is_active && (! isset($validated['event_id']) || $setting->id === (int) $validated['event_id']), 404);
+
+        if ($setting->isExpired()) {
             if ($request->ajax() || $request->wantsJson()) {
                 return response()->json([
                     'success' => false,

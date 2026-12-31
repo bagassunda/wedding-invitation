@@ -11,8 +11,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Undangan Pernikahan Digital Elegan — Paket &amp; Harga | {{ config('app.name', 'Janjiara') }}</title>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('img/janjiara-mark.svg') }}">
+    <title>Undangan Pernikahan Digital Elegan — Paket &amp; Harga | {{ config('app.name', 'Janjiarsa') }}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('img/janjiarsa-mark.svg') }}">
 
     <!-- Meta SEO -->
     <meta name="description" content="Layanan pembuatan undangan pernikahan digital yang tertata seperti kartu cetakan: {{ $themeCount }} tema dalam tiga kelas kualitas (Bronze, Silver, Gold), musik latar, amplop digital multi-rekening, RSVP & doa restu, galeri foto, dan generator link WhatsApp tanpa batas tamu.">
@@ -34,7 +34,7 @@
         } catch {}
         document.documentElement.dataset.mode = initialMode;
     </script>
-    <link rel="stylesheet" href="{{ asset('css/janjiara-logo.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/janjiarsa-logo.css') }}">
     <link rel="stylesheet" href="{{ asset('css/site.css') }}">
     <link rel="stylesheet" href="{{ asset('css/gold-motion.css') }}">
     <link rel="stylesheet" href="{{ asset('css/collection.css') }}">
@@ -60,7 +60,7 @@
     <header class="site-header">
         <div class="container inner">
             <a href="{{ url('/') }}" class="brand">
-                @include('janjiara-logo')
+                @include('janjiarsa-logo')
             </a>
 
             <nav class="main-nav">
@@ -73,7 +73,7 @@
             </nav>
 
             <div class="header-actions">
-                <a href="https://wa.me/{{ $waNumber }}?text={{ urlencode('Halo Admin Janjiara, saya ingin konsultasi pemesanan undangan digital.') }}" target="_blank" rel="noopener" class="btn btn-wa" id="contact-link" aria-label="WhatsApp">
+                <a href="https://wa.me/{{ $waNumber }}?text={{ urlencode('Halo Admin Janjiarsa, saya ingin konsultasi pemesanan undangan digital.') }}" target="_blank" rel="noopener" class="btn btn-wa" id="contact-link" aria-label="WhatsApp">
                     <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
                     <span>WhatsApp</span>
                 </a>
@@ -456,7 +456,7 @@
         <div class="container">
             <div class="top">
                 <a href="{{ url('/') }}" class="brand" style="text-decoration:none;">
-                    @include('janjiara-logo')
+                    @include('janjiarsa-logo')
                 </a>
                 <nav>
                     <a href="#features">Keunggulan</a>
@@ -466,7 +466,7 @@
                 </nav>
             </div>
             <div class="bottom">
-                <span>&copy; {{ date('Y') }} Janjiara. Seluruh hak cipta dilindungi.</span>
+                <span>&copy; {{ date('Y') }} Janjiarsa. Seluruh hak cipta dilindungi.</span>
                 <span>Terima kasih telah mempercayakan momen bahagia Anda kepada kami.</span>
             </div>
         </div>

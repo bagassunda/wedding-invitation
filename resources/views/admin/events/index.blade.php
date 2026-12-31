@@ -71,9 +71,9 @@
                     <select name="theme" class="form-control">
                         <option value="all" {{ request('theme') === 'all' || !request('theme') ? 'selected' : '' }}>Semua Tema</option>
                         @php($collectionPrices = \App\Models\PricingPackage::collectionPrices())
-                @foreach($themeOptions as $groupName => $themes)
+                @foreach($themeOptions as $groupName => $groupThemes)
                             <optgroup label="{{ $groupName }}">
-                                @foreach($themes as $themeMeta)
+                                @foreach($groupThemes as $themeMeta)
                                     <option value="{{ $themeMeta['key'] }}" {{ request('theme') === $themeMeta['key'] ? 'selected' : '' }}>
                                         {{ $themeMeta['name'] }} — {{ ucfirst($themeMeta['tier']) }} · {{ $collectionPrices->get($themeMeta['tier'])?->formatted_promo_price ?? 'Belum dijual' }}
                                     </option>
@@ -176,11 +176,18 @@
                                     🔴 Nonaktif
                                 </span>
                             @endif
+                            @if($event->has_cancelled_payment && !$event->payments_exists)
+                                <small style="display:block;margin-top:.4rem;color:#b4233c">Pelunasan dibatalkan</small>
+                            @endif
                         </td>
                         <td>
+                            @if(!$event->is_active || $event->isExpired())
+                                <span style="color:#64748b">Tautan ditutup</span>
+                            @else
                             <a href="{{ url('/' . $event->slug) }}" target="_blank" style="color: #c59b4e; font-weight: 600; text-decoration: underline;">
                                 /{{ $event->slug }}
                             </a>
+                            @endif
                         </td>
                         <td>
                             <span style="font-weight: 600;">{{ $event->groom_nickname }}</span> &amp; <span style="font-weight: 600;">{{ $event->bride_nickname }}</span>
@@ -189,6 +196,9 @@
                             <span class="badge" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #334155; font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 6px;">
                                 🎨 {{ $event->theme_label }}
                             </span>
+                            <a href="{{ route('admin.settings.index', ['event_id' => $event->id]) }}#tema" style="display:block; margin-top:6px; font-size:0.78rem; color:#4338ca; font-weight:600;">
+                                Pilih tema
+                            </a>
                         </td>
                         <td>{{ \Carbon\Carbon::parse($event->wedding_date)->format('d M Y') }}</td>
                         <td>

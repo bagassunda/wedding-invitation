@@ -33,10 +33,7 @@
 
             <div>
                 <label class="form-label">Status Acara</label>
-                <select name="is_active" class="form-control">
-                    <option value="1" {{ $event->is_active ? 'selected' : '' }}>🟢 Aktif</option>
-                    <option value="0" {{ !$event->is_active ? 'selected' : '' }}>🔴 Non-Aktif</option>
-                </select>
+                @include('admin.events.activation', ['client' => $event])
             </div>
         </div>
 
@@ -91,6 +88,7 @@
                         </optgroup>
                     @endforeach
                 </select>
+                <small>Mengganti tema otomatis menerapkan latar, efek dan pencahayaan sampul bawaan. Foto dan musik tetap tersimpan.</small>
             </div>
         </div>
 

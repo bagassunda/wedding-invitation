@@ -6,8 +6,8 @@
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>Generator Link Undangan - {{ $setting->groom_nickname }} &amp; {{ $setting->bride_nickname }}</title>
 
-  <link rel="icon" type="image/svg+xml" href="{{ asset('img/janjiara-mark.svg') }}">
-  <link rel="stylesheet" href="{{ asset('css/janjiara-logo.css') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ asset('img/janjiarsa-mark.svg') }}">
+  <link rel="stylesheet" href="{{ asset('css/janjiarsa-logo.css') }}">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -117,7 +117,7 @@
   <header class="border-b gold-border bg-[#101e1c]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
       <div class="brand on-dark">
-        @include('janjiara-logo')
+        @include('janjiarsa-logo')
       </div>
       @if($allEvents !== null)
         <label class="flex items-center gap-3 text-xs text-brand-200 order-last sm:order-none w-full sm:w-auto">
@@ -520,7 +520,7 @@ dr. Rian Pratama" class="w-full bg-black/40 border gold-border rounded-xl p-3.5 
   <!-- FOOTER -->
   <footer class="border-t gold-border bg-[#101e1c] py-6 text-center text-xs text-stone-500">
     <div class="max-w-7xl mx-auto px-4">
-      <p>Janjiara &copy; {{ date('Y') }} — {{ $setting->groom_nickname }} &amp; {{ $setting->bride_nickname }}</p>
+      <p>Janjiarsa &copy; {{ date('Y') }} — {{ $setting->groom_nickname }} &amp; {{ $setting->bride_nickname }}</p>
     </div>
   </footer>
 

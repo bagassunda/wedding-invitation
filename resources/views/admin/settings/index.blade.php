@@ -156,6 +156,20 @@
             </div>
         </div>
 
+        @if($setting->order_details !== null)
+            <div class="panel">
+                <div class="panel-header"><h3 class="panel-title">Rincian pesanan WhatsApp · Khusus admin</h3></div>
+                <div class="panel-body" style="overflow-wrap:anywhere">
+                    @foreach(['client_phone'=>'WhatsApp pemesan', 'package'=>'Paket pesanan', 'price'=>'Harga dalam pesan', 'song_request'=>'Permintaan lagu', 'photo_link'=>'Folder foto'] as $field => $label)
+                        @if(!empty($setting->order_details[$field]))
+                            <p><strong>{{ $label }}</strong> · {{ $setting->order_details[$field] }}</p>
+                        @endif
+                    @endforeach
+                    <small>Harga dalam pesan tidak otomatis dicatat sebagai pembayaran.</small>
+                </div>
+            </div>
+        @endif
+
         <!-- Pengaturan Foto Sampul Penuh & Thumbnail Depan -->
         <div class="panel">
             <div class="panel-header">
@@ -520,7 +534,7 @@
             <div class="panel-header">
                 <div>
                     <h3 class="panel-title">Katalog {{ count(\App\Models\EventSetting::themeCatalog()) }} Tema Undangan</h3>
-                    <small style="color: #64748b;">Pilih gaya, lalu buka pratinjau untuk melihat undangan dengan data klien.</small>
+                    <small style="color: #64748b;">Klik Terapkan tema untuk langsung menyimpan desain, latar, efek dan pencahayaan sampul. Data pasangan, foto dan musik tetap sama.</small>
                 </div>
             </div>
             <div class="panel-body">
@@ -541,6 +555,7 @@
                         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem;">
                             @foreach($themesList as $t)
                                 @php
+                                    $preset = \App\Models\EventSetting::themePreset($t['key']);
                                     $accentColor = $t['colors'][0];
                                     $bgColor = $t['colors'][1];
                                     $isSelected = ($activeTheme == $t['key']);
@@ -549,13 +564,14 @@
                                     class="theme-choice-card {{ $isSelected ? 'selected' : '' }}" 
                                     onclick="selectThemeChoice('{{ $t['key'] }}')"
                                     id="theme-choice-{{ $t['key'] }}"
+                                    data-preset="{{ json_encode($preset) }}"
                                     data-is-dark="{{ $t['is_dark'] ? 'true' : 'false' }}"
                                     data-accent="{{ $accentColor }}"
                                     data-btn-color="{{ $t['btn_color'] ?? '#fff' }}"
                                     style="background-color: {{ $bgColor }}; color: {{ $t['is_dark'] ? '#f8fafc' : '#1e293b' }}; background-image: {{ $t['motif_svg'] }}; background-repeat: repeat; background-size: 42px 42px; border-radius: 14px; padding: 1rem; border: 2px solid {{ $isSelected ? $accentColor : ($t['is_dark'] ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.08)') }}; box-shadow: {{ $isSelected ? '0 10px 25px -5px ' . $accentColor . '55, 0 0 0 1px ' . $accentColor : ($t['is_dark'] ? '0 4px 12px rgba(0,0,0,0.4)' : '0 4px 10px rgba(0,0,0,0.04)') }}; transition: all 0.25s ease; position: relative; cursor: pointer; overflow: hidden;"
                                 >
                                     <!-- Active Selection Badge -->
-                                    <div class="theme-active-badge" id="badge-theme-{{ $t['key'] }}" style="display: {{ $isSelected ? 'flex' : 'none' }}; position: absolute; top: -8px; right: -8px; background: {{ $accentColor }}; color: {{ $t['btn_color'] ?? '#fff' }}; border-radius: 9999px; width: 24px; height: 24px; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; border: 2px solid #fff; box-shadow: 0 4px 10px {{ $accentColor }}66; z-index: 5;">
+                                    <div class="theme-active-badge" id="badge-theme-{{ $t['key'] }}" style="display: {{ $isSelected ? 'flex' : 'none' }}; position: absolute; top: 4px; right: 4px; background: {{ $accentColor }}; color: {{ $t['btn_color'] ?? '#fff' }}; border-radius: 9999px; width: 24px; height: 24px; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; border: 2px solid #fff; box-shadow: 0 4px 10px {{ $accentColor }}66; z-index: 5;">
                                         ✓
                                     </div>
 
@@ -597,14 +613,15 @@
                                     <!-- Live Button Sample Preview -->
                                     <div style="padding-top: 0.6rem; border-top: 1px dashed {{ $t['is_dark'] ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.1)' }};">
                                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
-                                            <span style="font-size: 0.68rem; font-weight: 600; color: {{ $t['is_dark'] ? '#94a3b8' : '#64748b' }};">Preview Tombol:</span>
+                                            <span style="font-size: 0.68rem; font-weight: 600; color: {{ $t['is_dark'] ? '#94a3b8' : '#64748b' }};">Desain lengkap</span>
                                             <a href="{{ url('/' . $setting->slug . '?theme=' . $t['key']) }}" target="_blank" onclick="event.stopPropagation();" style="font-size: 0.68rem; font-weight: 700; color: {{ $accentColor }}; text-decoration: underline;">
                                                 👁️ Pratinjau ↗
                                             </a>
                                         </div>
-                                        <div style="background: {{ $t['btn_gradient'] }}; color: {{ $t['btn_color'] }}; box-shadow: {{ $t['btn_shadow'] }}; padding: 0.42rem 0.85rem; border-radius: 3px; text-align: center; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; border: none; display: flex; align-items: center; justify-content: center; gap: 0.4rem;">
-                                            Buka Undangan
-                                        </div>
+                                        <button type="button" class="apply-theme" onclick="event.stopPropagation(); applyTheme(this, '{{ $t['key'] }}')" style="background: {{ $t['btn_gradient'] }}; color: {{ $t['btn_color'] }}; box-shadow: {{ $t['btn_shadow'] }}; padding: 0.42rem 0.85rem; border-radius: 3px; text-align: center; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; border: none; display: flex; align-items: center; justify-content: center; gap: 0.4rem; width:100%; cursor:pointer; min-height:38px;">
+                                            Terapkan tema
+                                        </button>
+                                        <small role="status" style="display:block;margin-top:6px"></small>
                                     </div>
                                 </div>
                             @endforeach
@@ -1094,10 +1111,7 @@
                         <small style="color: #64748b;">Jika dinonaktifkan secara manual, link undangan akan langsung tertutup meskipun belum melewati tanggal kedaluwarsa.</small>
                     </div>
                     <div>
-                        <select name="is_active" class="form-control" style="width: 180px; font-weight: 600;">
-                            <option value="1" {{ old('is_active', $setting->is_active ? '1' : '0') == '1' ? 'selected' : '' }}>🟢 Online (Aktif)</option>
-                            <option value="0" {{ old('is_active', $setting->is_active ? '1' : '0') == '0' ? 'selected' : '' }}>🔴 Offline (Tutup)</option>
-                        </select>
+                        @include('admin.events.activation', ['client' => $setting])
                     </div>
                 </div>
             </div>
@@ -1143,7 +1157,7 @@
                                 <strong style="color: #6ee7b7; font-size: 0.95rem;">Pulihkan &amp; Reset Aktif</strong>
                             </div>
                             <p style="font-size: 0.8rem; color: #cbd5e1; line-height: 1.4; margin-bottom: 1rem;">
-                                Mengembalikan tanggal kedaluwarsa menjadi <strong>3 bulan dari tanggal pernikahan</strong> dan menyalakan kembali status undangan ke Online.
+                                Mengembalikan tanggal kedaluwarsa menjadi <strong>3 bulan dari tanggal pernikahan</strong> dan mengikuti pengaturan status tayang undangan.
                             </p>
                         </div>
                         <button type="button" onclick="triggerQuickAction('reset_3_months')" class="btn btn-secondary" style="width: 100%; justify-content: center; background: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #6ee7b7; font-weight: 600;">
@@ -1301,6 +1315,34 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
+let applyingTheme = false;
+
+async function applyTheme(button, theme) {
+    if (applyingTheme) return;
+    applyingTheme = true;
+    const form = document.getElementById('form-settings');
+    const status = button.nextElementSibling;
+    document.querySelectorAll('.apply-theme, #form-settings button[type="submit"]').forEach(el => el.disabled = true);
+    document.querySelectorAll('.apply-theme + small').forEach(el => el.textContent = '');
+    status.textContent = 'Menerapkan tema…';
+    try {
+        const response = await fetch(@js(route('admin.settings.theme', $setting)), {
+            method: 'POST',
+            headers: {'X-CSRF-TOKEN': form.elements._token.value, 'Content-Type': 'application/json', 'Accept': 'application/json'},
+            body: JSON.stringify({theme})
+        });
+        if (!response.ok) throw new Error();
+        const result = await response.json();
+        selectThemeChoice(theme);
+        status.textContent = result.message;
+    } catch {
+        status.textContent = 'Tema belum dapat dikonfirmasi. Periksa koneksi atau muat ulang halaman.';
+    } finally {
+        applyingTheme = false;
+        document.querySelectorAll('.apply-theme, #form-settings button[type="submit"]').forEach(el => el.disabled = false);
+    }
+}
+
 function selectThemeChoice(theme) {
     document.getElementById('inp-theme-val').value = theme;
     document.querySelectorAll('.theme-choice-card').forEach(c => {
@@ -1314,6 +1356,13 @@ function selectThemeChoice(theme) {
     });
     const el = document.getElementById(`theme-choice-${theme}`);
     if (el) {
+        const preset = JSON.parse(el.dataset.preset);
+        selectBgType(preset.background_type);
+        selectEffectChoice(preset.animation_effect);
+        document.getElementById('inp-density').value = preset.particle_density;
+        document.getElementById('density-text-display').textContent = preset.particle_density + ' Partikel';
+        document.getElementById('inp-cover-overlay').value = preset.cover_overlay;
+        updateCoverOverlayPreview(preset.cover_overlay);
         el.classList.add('selected');
         const accent = el.getAttribute('data-accent') || '#c59d3f';
         el.style.borderColor = accent;
@@ -1606,12 +1655,8 @@ function renderAdminBankAccounts() {
 
     container.innerHTML = '';
 
-    if (!bankAccountsList || bankAccountsList.length === 0) {
-        bankAccountsList = [{
-            bank_name: 'BCA',
-            bank_account: '',
-            bank_holder: ''
-        }];
+    if (!bankAccountsList.length) {
+        container.textContent = 'Belum ada rekening. Bagian rekening tidak akan tampil pada undangan.';
     }
 
     if (jsonInput) {
@@ -1640,7 +1685,7 @@ function renderAdminBankAccounts() {
                     <strong style="font-size: 0.9rem; color: #1e293b;">Rekening / E-Wallet #${index + 1}</strong>
                     ${index === 0 ? '<span style="font-size: 0.7rem; background: #e0e7ff; color: #4338ca; padding: 0.15rem 0.45rem; border-radius: 4px; font-weight: 600;">Utama</span>' : ''}
                 </div>
-                ${bankAccountsList.length > 1 ? `
+                ${bankAccountsList.length > 0 ? `
                     <button type="button" onclick="removeAdminBankAccount(${index})" class="btn btn-secondary btn-sm" style="color: #ef4444; border-color: #fca5a5; background: #fef2f2; font-size: 0.75rem; padding: 0.25rem 0.6rem;">
                         🗑️ Hapus
                     </button>
@@ -1701,10 +1746,6 @@ function addAdminBankAccount() {
 }
 
 function removeAdminBankAccount(index) {
-    if (bankAccountsList.length <= 1) {
-        alert('Minimal harus memiliki 1 data rekening / e-wallet.');
-        return;
-    }
     bankAccountsList.splice(index, 1);
     renderAdminBankAccounts();
 }

@@ -5,121 +5,23 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\EventSetting;
 use Carbon\Carbon;
-use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class SettingController extends Controller
 {
-    /**
-     * Ensure database columns and public upload folders exist dynamically.
-     */
-    private function ensureCustomBgColumnsExist()
+    public function applyTheme(Request $request, EventSetting $event): JsonResponse
     {
-        // 1. Ensure public/uploads directories exist
-        $uploadDirs = [
-            public_path('uploads/covers'),
-            public_path('uploads/backgrounds'),
-            public_path('uploads/gallery'),
-            public_path('uploads/music'),
-        ];
-        foreach ($uploadDirs as $dir) {
-            if (! file_exists($dir)) {
-                @mkdir($dir, 0777, true);
-            }
-        }
+        $validated = $request->validate([
+            'theme' => ['required', 'string', Rule::in(EventSetting::validThemeKeys())],
+        ]);
+        $preset = EventSetting::themePreset($validated['theme']);
+        $event->update($preset);
 
-        // 2. Copy any existing storage files to public/uploads
-        try {
-            $storagePublic = storage_path('app/public');
-            if (file_exists($storagePublic)) {
-                $subfolders = ['covers', 'backgrounds', 'gallery', 'music'];
-                foreach ($subfolders as $sub) {
-                    $srcDir = $storagePublic.'/'.$sub;
-                    $dstDir = public_path('uploads/'.$sub);
-                    if (file_exists($srcDir) && is_dir($srcDir)) {
-                        $files = @scandir($srcDir) ?: [];
-                        foreach ($files as $file) {
-                            if ($file === '.' || $file === '..') {
-                                continue;
-                            }
-                            $src = $srcDir.'/'.$file;
-                            $dst = $dstDir.'/'.$file;
-                            if (file_exists($src) && ! is_dir($src) && ! file_exists($dst)) {
-                                @copy($src, $dst);
-                            }
-                        }
-                    }
-                }
-            }
-        } catch (\Throwable $e) {
-        }
-
-        // 3. Update PostgreSQL schema columns to TEXT & Auto-delete columns
-        try {
-            DB::statement("ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS background_type VARCHAR(20) NOT NULL DEFAULT 'preset'");
-            DB::statement('ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS custom_bg_url TEXT NULL');
-            DB::statement("ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS custom_bg_style VARCHAR(20) NOT NULL DEFAULT 'repeat'");
-            DB::statement('ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS custom_bg_opacity INTEGER NOT NULL DEFAULT 15');
-            DB::statement('ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS bank_accounts JSON NULL');
-            DB::statement('ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS gift_recipient_name VARCHAR(255) NULL');
-            DB::statement('ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS gift_recipient_phone VARCHAR(50) NULL');
-            DB::statement('ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS gift_recipient_address TEXT NULL');
-            DB::statement('ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS gift_notes TEXT NULL');
-            DB::statement("ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS auto_delete_mode VARCHAR(20) NOT NULL DEFAULT 'deactivate'");
-            DB::statement('ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS active_period_months INTEGER NOT NULL DEFAULT 3');
-            DB::statement('ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS expires_at DATE NULL');
-            DB::statement('ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS akad_maps_url TEXT NULL');
-            DB::statement('ALTER TABLE event_settings ADD COLUMN IF NOT EXISTS reception_maps_url TEXT NULL');
-            DB::statement('ALTER TABLE event_settings ALTER COLUMN cover_photo_url TYPE TEXT');
-            DB::statement('ALTER TABLE event_settings ALTER COLUMN custom_bg_url TYPE TEXT');
-
-            // Fix any legacy /storage/ URLs to /uploads/
-            DB::statement("UPDATE event_settings SET custom_bg_url = REPLACE(custom_bg_url, '/storage/', '/uploads/') WHERE custom_bg_url LIKE '%/storage/%'");
-            DB::statement("UPDATE event_settings SET cover_photo_url = REPLACE(cover_photo_url, '/storage/', '/uploads/') WHERE cover_photo_url LIKE '%/storage/%'");
-        } catch (\Throwable $e) {
-            try {
-                if (! Schema::hasColumn('event_settings', 'background_type')) {
-                    Schema::table('event_settings', function (Blueprint $table) {
-                        $table->string('background_type', 20)->default('preset')->nullable();
-                        $table->text('custom_bg_url')->nullable();
-                        $table->string('custom_bg_style', 20)->default('repeat')->nullable();
-                        $table->integer('custom_bg_opacity')->default(15)->nullable();
-                    });
-                }
-                if (! Schema::hasColumn('event_settings', 'bank_accounts')) {
-                    Schema::table('event_settings', function (Blueprint $table) {
-                        $table->json('bank_accounts')->nullable();
-                    });
-                }
-                if (! Schema::hasColumn('event_settings', 'gift_recipient_name')) {
-                    Schema::table('event_settings', function (Blueprint $table) {
-                        $table->string('gift_recipient_name')->nullable();
-                        $table->string('gift_recipient_phone')->nullable();
-                        $table->text('gift_recipient_address')->nullable();
-                        $table->text('gift_notes')->nullable();
-                    });
-                }
-                if (! Schema::hasColumn('event_settings', 'auto_delete_mode')) {
-                    Schema::table('event_settings', function (Blueprint $table) {
-                        $table->string('auto_delete_mode', 20)->default('deactivate')->nullable();
-                        $table->integer('active_period_months')->default(3)->nullable();
-                        $table->date('expires_at')->nullable();
-                    });
-                }
-                if (! Schema::hasColumn('event_settings', 'akad_maps_url')) {
-                    Schema::table('event_settings', function (Blueprint $table) {
-                        $table->text('akad_maps_url')->nullable();
-                        $table->text('reception_maps_url')->nullable();
-                    });
-                }
-            } catch (\Throwable $ex) {
-            }
-        }
+        return response()->json(['message' => $event->theme_label.' diterapkan untuk '.$event->client_name.'.']);
     }
 
     /**
@@ -127,7 +29,6 @@ class SettingController extends Controller
      */
     public function index(Request $request)
     {
-        $this->ensureCustomBgColumnsExist();
         $events = EventSetting::orderBy('client_name')->get();
         $selectedEventId = $request->input('event_id');
 
@@ -145,12 +46,21 @@ class SettingController extends Controller
      */
     public function update(Request $request)
     {
-        $this->ensureCustomBgColumnsExist();
 
+        $request->validate(['event_id' => 'required|integer|exists:event_settings,id']);
+        $setting = EventSetting::findOrFail($request->integer('event_id'));
+        if (is_string($request->input('slug'))) {
+            $request->merge(['slug' => Str::slug($request->input('slug'))]);
+        }
+        $imageRules = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:10240'];
         $validated = $request->validate([
-            'event_id' => 'required|exists:event_settings,id',
+            'cover_photo_file' => $imageRules,
+            'custom_bg_file' => $imageRules,
+            'new_gallery_files' => ['nullable', 'array', 'max:30'],
+            'new_gallery_files.*' => $imageRules,
+            'music_file' => ['nullable', 'file', 'mimetypes:audio/mpeg,audio/ogg,audio/wav,audio/x-wav,audio/mp4,audio/x-m4a', 'max:20480'],
             'client_name' => 'required|string|max:255',
-            'slug' => 'required|string|max:100|unique:event_settings,slug,'.$request->input('event_id'),
+            'slug' => ['required', 'string', 'max:100', Rule::notIn([config('app.admin_path')]), Rule::unique('event_settings', 'slug')->ignore($setting)],
 
             // Mempelai Pria
             'groom_name' => 'required|string|max:255',
@@ -203,7 +113,7 @@ class SettingController extends Controller
             'auto_delete_mode' => 'required|in:deactivate,delete,disabled',
             'active_period_months' => 'required|integer|min:1|max:36',
             'expires_at' => 'nullable|date',
-            'is_active' => 'nullable|boolean',
+            'is_active' => 'nullable|in:keep,auto,0,1',
 
             // Tema, Efek & Musik
             'theme' => ['required', 'string', Rule::in(EventSetting::validThemeKeys())],
@@ -219,16 +129,17 @@ class SettingController extends Controller
             'gallery_photos_json' => 'nullable|string',
         ]);
 
-        $setting = EventSetting::findOrFail($validated['event_id']);
+        $validated['groom_child_order'] ??= '';
+        $validated['bride_child_order'] ??= '';
 
         // Handle Cover Photo Upload (Disimpan langsung di public/uploads/covers)
         if ($request->hasFile('cover_photo_file')) {
             $file = $request->file('cover_photo_file');
-            $ext = $file->getClientOriginalExtension() ?: 'jpg';
+            $ext = $file->extension() ?: 'jpg';
             $fileName = 'cover_'.time().'_'.Str::random(8).'.'.$ext;
             $destination = public_path('uploads/covers');
             if (! file_exists($destination)) {
-                @mkdir($destination, 0777, true);
+                mkdir($destination, 0755, true);
             }
             $file->move($destination, $fileName);
             $validated['cover_photo_url'] = '/uploads/covers/'.$fileName;
@@ -239,11 +150,11 @@ class SettingController extends Controller
         // Handle Custom Background Upload (Disimpan langsung di public/uploads/backgrounds)
         if ($request->hasFile('custom_bg_file')) {
             $file = $request->file('custom_bg_file');
-            $ext = $file->getClientOriginalExtension() ?: 'jpg';
+            $ext = $file->extension() ?: 'jpg';
             $fileName = 'bg_'.time().'_'.Str::random(8).'.'.$ext;
             $destination = public_path('uploads/backgrounds');
             if (! file_exists($destination)) {
-                @mkdir($destination, 0777, true);
+                mkdir($destination, 0755, true);
             }
             $file->move($destination, $fileName);
             $validated['custom_bg_url'] = '/uploads/backgrounds/'.$fileName;
@@ -253,11 +164,11 @@ class SettingController extends Controller
         // Handle Audio File Upload (Disimpan langsung di public/uploads/music)
         if ($request->hasFile('music_file')) {
             $file = $request->file('music_file');
-            $ext = $file->getClientOriginalExtension() ?: 'mp3';
+            $ext = $file->extension() ?: 'mp3';
             $fileName = 'audio_'.time().'_'.Str::random(8).'.'.$ext;
             $destination = public_path('uploads/music');
             if (! file_exists($destination)) {
-                @mkdir($destination, 0777, true);
+                mkdir($destination, 0755, true);
             }
             $file->move($destination, $fileName);
             $validated['music_url'] = '/uploads/music/'.$fileName;
@@ -276,10 +187,10 @@ class SettingController extends Controller
             $currentGallery = $setting->gallery_photos ?? [];
             $destination = public_path('uploads/gallery');
             if (! file_exists($destination)) {
-                @mkdir($destination, 0777, true);
+                mkdir($destination, 0755, true);
             }
             foreach ($request->file('new_gallery_files') as $file) {
-                $ext = $file->getClientOriginalExtension() ?: 'jpg';
+                $ext = $file->extension() ?: 'jpg';
                 $fileName = 'gal_'.time().'_'.Str::random(8).'.'.$ext;
                 $file->move($destination, $fileName);
                 $currentGallery[] = [
@@ -314,17 +225,12 @@ class SettingController extends Controller
             $validated['bank_name'] = $bankAccounts[0]['bank_name'] ?? ($validated['bank_name'] ?? 'BCA');
             $validated['bank_account'] = $bankAccounts[0]['bank_account'] ?? ($validated['bank_account'] ?? '');
             $validated['bank_holder'] = $bankAccounts[0]['bank_holder'] ?? ($validated['bank_holder'] ?? '');
-        } else {
-            $validated['bank_accounts'] = [
-                [
-                    'bank_name' => $validated['bank_name'] ?? 'BCA',
-                    'bank_account' => $validated['bank_account'] ?? '8420194829',
-                    'bank_holder' => $validated['bank_holder'] ?? ($setting->bride_name ?? 'Adinda Larasati'),
-                ],
-            ];
+        } elseif ($request->input('bank_accounts_json') === '[]') {
+            $validated['bank_accounts'] = [];
+            $validated['bank_name'] = $validated['bank_account'] = $validated['bank_holder'] = '';
+            $validated['secondary_bank_name'] = $validated['secondary_bank_account'] = $validated['secondary_bank_holder'] = null;
         }
 
-        $validated['slug'] = Str::slug($validated['slug']);
         $validated['theme'] = EventSetting::normalizeTheme($validated['theme']);
 
         // Normalize URL protocols if missing
@@ -341,22 +247,8 @@ class SettingController extends Controller
             }
         }
 
-        $this->ensureCustomBgColumnsExist();
-
-        // Safe column check fallback
-        try {
-            if (! Schema::hasColumn('event_settings', 'background_type')) {
-                unset(
-                    $validated['background_type'],
-                    $validated['custom_bg_url'],
-                    $validated['custom_bg_style'],
-                    $validated['custom_bg_opacity']
-                );
-            }
-        } catch (\Throwable $e) {
-        }
-
-        $setting->update($validated);
+        unset($validated['cover_photo_file'], $validated['custom_bg_file'], $validated['music_file'], $validated['new_gallery_files']);
+        $setting->updateWithActivation($validated);
 
         if ($request->ajax() || $request->wantsJson()) {
             return response()->json([
@@ -374,7 +266,6 @@ class SettingController extends Controller
      */
     public function quickExpiryAction(Request $request)
     {
-        $this->ensureCustomBgColumnsExist();
         $validated = $request->validate([
             'event_id' => 'required|exists:event_settings,id',
             'action' => 'required|in:set_expired,reset_3_months,run_cleanup,toggle_status',
@@ -388,7 +279,6 @@ class SettingController extends Controller
             // Set kedaluwarsa ke kemarin agar langsung expired
             $setting->update([
                 'expires_at' => now()->subDay()->toDateString(),
-                'is_active' => true,
             ]);
             $message = "Berhasil! Masa aktif '{$setting->client_name}' di-set KEDALUWARSA (kemarin). Sekarang Anda bisa coba buka link undangan untuk melihat halaman expired.";
         } elseif ($action === 'reset_3_months') {
@@ -399,13 +289,15 @@ class SettingController extends Controller
 
             $setting->update([
                 'expires_at' => $newExpiry,
-                'is_active' => true,
             ]);
-            $message = "Berhasil! Masa aktif '{$setting->client_name}' di-reset hingga {$newExpiry} (+{$months} bulan) dan status kembali Aktif.";
+            if ($setting->order_total !== null || $setting->activation_override !== null) {
+                $setting->syncActivation();
+            }
+            $message = "Berhasil! Masa aktif '{$setting->client_name}' di-reset hingga {$newExpiry} (+{$months} bulan).";
         } elseif ($action === 'toggle_status') {
             $newStatus = ! $setting->is_active;
-            $setting->update(['is_active' => $newStatus]);
-            $statusLabel = $newStatus ? 'AKTIF' : 'NONAKTIF';
+            $setting->updateWithActivation(['is_active' => $newStatus]);
+            $statusLabel = $setting->is_active ? 'AKTIF' : 'NONAKTIF';
             $message = "Status undangan '{$setting->client_name}' berhasil diubah menjadi {$statusLabel}.";
         } elseif ($action === 'run_cleanup') {
             $result = EventSetting::checkAndPurgeExpiredEvents();

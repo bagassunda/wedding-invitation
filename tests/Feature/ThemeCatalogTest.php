@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\EventSetting;
+use App\Models\Payment;
+use App\Models\PricingPackage;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\TestWith;
@@ -210,11 +212,11 @@ class ThemeCatalogTest extends TestCase
         $event = EventSetting::getSettings();
         $event->update(['theme' => 'burgundy']);
 
-        $dashboardResponse = $this->actingAs($admin)->get('/admin');
-        $settingsResponse = $this->actingAs($admin)->get('/admin/settings');
-        $eventsIndexResponse = $this->actingAs($admin)->get('/admin/events');
-        $eventsCreateResponse = $this->actingAs($admin)->get('/admin/events/create');
-        $eventsEditResponse = $this->actingAs($admin)->get('/admin/events/'.$event->id.'/edit');
+        $dashboardResponse = $this->actingAs($admin)->get(route('admin.dashboard'));
+        $settingsResponse = $this->actingAs($admin)->get(route('admin.settings.index'));
+        $eventsIndexResponse = $this->actingAs($admin)->get(route('admin.events.index'));
+        $eventsCreateResponse = $this->actingAs($admin)->get(route('admin.events.create'));
+        $eventsEditResponse = $this->actingAs($admin)->get(route('admin.events.edit', $event));
 
         $dashboardResponse->assertOk();
         $dashboardResponse->assertSeeText('Royal Maroon');
@@ -275,7 +277,11 @@ class ThemeCatalogTest extends TestCase
         $admin = User::factory()->create();
         $event = EventSetting::getSettings();
 
-        $response = $this->actingAs($admin)->post('/admin/settings', [
+        PricingPackage::seedDefaultPackages();
+        $event->update(['order_total' => EventSetting::priceForTheme($themeKey)]);
+        Payment::factory()->create(['event_id' => $event->id, 'amount' => $event->order_total]);
+
+        $response = $this->actingAs($admin)->post(route('admin.settings.update'), [
             'event_id' => $event->id,
             'client_name' => 'Bima & Laras',
             'slug' => 'bima-laras',
@@ -320,11 +326,33 @@ class ThemeCatalogTest extends TestCase
         ]);
     }
 
+    public function test_admin_can_apply_each_complete_theme_without_overwriting_client_content(): void
+    {
+        $event = EventSetting::getSettings();
+        $event->update(['background_type' => 'custom', 'custom_bg_url' => '/uploads/custom.jpg', 'music_url' => '/uploads/client.mp3']);
+        $url = route('admin.settings.theme', $event);
+        $this->postJson($url, ['theme' => 'pendopo'])->assertUnauthorized();
+        $this->actingAs(User::factory()->create());
+        $this->postJson($url, ['theme' => 'unknown'])->assertUnprocessable();
+        $this->get(route('admin.events.index'))->assertOk()->assertSee(route('admin.settings.index', ['event_id' => $event->id]).'#tema');
+        $this->get(route('admin.settings.index'))->assertOk()->assertSeeText('Terapkan tema');
+        $this->get('/demo?theme=pendopo')->assertOk()->assertSee('const animEffect = "fireflies"', false);
+        $this->assertSame('custom', $event->fresh()->background_type);
+        $original = $event->fresh()->getAttributes();
+        foreach (array_keys(EventSetting::themeCatalog()) as $key) {
+            $this->postJson($url, ['theme' => $key, 'client_name' => 'Changed', 'music_url' => null])->assertOk();
+            $preset = EventSetting::themePreset($key);
+            $this->assertDatabaseHas('event_settings', ['id' => $event->id] + $preset);
+            $this->assertSame(array_diff_key($original, $preset, ['updated_at' => true]),
+                array_diff_key($event->fresh()->getAttributes(), $preset, ['updated_at' => true]));
+        }
+    }
+
     public function test_admin_can_create_and_update_client_event_with_new_theme(): void
     {
         $admin = User::factory()->create();
 
-        $storeResponse = $this->actingAs($admin)->post('/admin/events', [
+        $storeResponse = $this->actingAs($admin)->post(route('admin.events.store'), [
             'client_name' => 'Rangga & Cinta',
             'slug' => 'rangga-cinta',
             'theme' => 'ivory-pearl',
@@ -339,11 +367,12 @@ class ThemeCatalogTest extends TestCase
         $this->assertDatabaseHas('event_settings', [
             'slug' => 'rangga-cinta',
             'theme' => 'ivory-pearl',
+            'animation_effect' => 'bubbles',
         ]);
 
         $createdEvent = EventSetting::where('slug', 'rangga-cinta')->firstOrFail();
 
-        $updateResponse = $this->actingAs($admin)->put('/admin/events/'.$createdEvent->id, [
+        $updateResponse = $this->actingAs($admin)->put(route('admin.events.update', $createdEvent), [
             'client_name' => 'Rangga & Cinta',
             'slug' => 'rangga-cinta',
             'theme' => 'lavender',
@@ -357,6 +386,7 @@ class ThemeCatalogTest extends TestCase
 
         $updateResponse->assertRedirect(route('admin.events.index'));
         $this->assertSame('lavender', $createdEvent->fresh()->theme);
+        $this->assertSame('petals', $createdEvent->fresh()->animation_effect);
         $this->assertSame('French Lavender', $createdEvent->fresh()->theme_label);
     }
 
@@ -365,7 +395,7 @@ class ThemeCatalogTest extends TestCase
         $admin = User::factory()->create();
         $event = EventSetting::getSettings();
 
-        $response = $this->actingAs($admin)->post('/admin/settings', [
+        $response = $this->actingAs($admin)->post(route('admin.settings.update'), [
             'event_id' => $event->id,
             'client_name' => 'Test Client',
             'slug' => $event->slug,

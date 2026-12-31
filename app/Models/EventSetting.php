@@ -3,8 +3,10 @@
 namespace App\Models;
 
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class EventSetting extends Model
 {
@@ -14,6 +16,9 @@ class EventSetting extends Model
         'slug',
         'client_code',
         'client_name',
+        'order_details',
+        'order_total',
+        'activation_override',
         'is_active',
         'groom_name',
         'groom_nickname',
@@ -66,7 +71,10 @@ class EventSetting extends Model
         'gallery_photos',
     ];
 
+    protected $hidden = ['order_details'];
+
     protected $casts = [
+        'order_details' => 'array',
         'gallery_photos' => 'array',
         'bank_accounts' => 'array',
         'particle_density' => 'integer',
@@ -75,6 +83,8 @@ class EventSetting extends Model
         'active_period_months' => 'integer',
         'expires_at' => 'date',
         'is_active' => 'boolean',
+        'activation_override' => 'boolean',
+        'order_total' => 'integer',
     ];
 
     /**
@@ -89,7 +99,15 @@ class EventSetting extends Model
         });
 
         // Auto-calculate expires_at on saving if not explicitly set
-        static::saving(function ($event) {
+        static::saving(function (self $event): void {
+            if ($event->exists && $event->isDirty('theme') && ! $event->payments()->exists()) {
+                $catalog = self::themeCatalog();
+                $previous = self::normalizeTheme($event->getOriginal('theme'));
+                if ($catalog[$previous]['tier'] !== $catalog[$event->normalized_theme]['tier']) {
+                    $event->order_total = self::priceForTheme($event->theme);
+                }
+            }
+
             if ($event->auto_delete_mode !== 'disabled' && empty($event->expires_at)) {
                 $baseDate = ! empty($event->wedding_date) ? Carbon::parse($event->wedding_date) : now();
                 $months = (int) ($event->active_period_months ?: 3);
@@ -98,14 +116,67 @@ class EventSetting extends Model
         });
     }
 
-    /**
-     * Check if the event invitation has expired.
-     */
+    /** @return Builder<self> */
+    public static function clientEvents(): Builder
+    {
+        return self::whereNotIn('id', self::select('id')->where([
+            'slug' => 'rizky-dinda',
+            'client_code' => 'CL-001',
+            'client_name' => 'Pernikahan Rizky & Dinda',
+        ]));
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class, 'event_id');
+    }
+
+    public static function priceForTheme(?string $theme): ?int
+    {
+        $tier = self::themeCatalog()[self::normalizeTheme($theme)]['tier'];
+        $price = PricingPackage::collectionPrices()->get($tier)?->promo_price;
+
+        return $price > 0 ? (int) $price : null;
+    }
+
+    /** @return array{total: ?int, paid: int, remaining: ?int} */
+    public function billing(?int $catalogPrice = null): array
+    {
+        $total = $this->order_total ?? $catalogPrice;
+        $paid = array_key_exists('paid_total', $this->getAttributes())
+            ? (int) $this->paid_total : (int) $this->payments()->sum('amount');
+        $remaining = $total ? max(0, $total - $paid) : null;
+
+        return compact('total', 'paid', 'remaining');
+    }
+
+    public function syncActivation(): void
+    {
+        $this->order_total ??= self::priceForTheme($this->theme);
+        $isDemo = $this->slug === 'rizky-dinda' && $this->client_code === 'CL-001' && $this->client_name === 'Pernikahan Rizky & Dinda';
+        $this->is_active = ! $this->isExpired() && $this->activation_override !== false
+            && ($isDemo || $this->billing()['remaining'] === 0);
+        $this->save();
+    }
+
+    /** @param array<string, mixed> $data */
+    public function updateWithActivation(array $data): void
+    {
+        $mode = $data['is_active'] ?? 'keep';
+        unset($data['is_active']);
+        $this->fill($data);
+        if ($mode === 'keep') {
+            $this->save();
+
+            return;
+        }
+
+        $this->activation_override = $mode === 'auto' ? null : (bool) $mode;
+        $this->syncActivation();
+    }
+
     public function isExpired(): bool
     {
-        if (! $this->is_active) {
-            return true;
-        }
 
         if ($this->auto_delete_mode === 'disabled') {
             return false;
@@ -201,14 +272,6 @@ class EventSetting extends Model
                 'bank_name' => $this->secondary_bank_name,
                 'bank_account' => $this->secondary_bank_account ?? '',
                 'bank_holder' => $this->secondary_bank_holder ?? '',
-            ];
-        }
-
-        if (empty($list)) {
-            $list[] = [
-                'bank_name' => 'BCA',
-                'bank_account' => '8420194829',
-                'bank_holder' => 'Adinda Larasati',
             ];
         }
 
@@ -353,6 +416,32 @@ class EventSetting extends Model
         }
 
         return 'gold';
+    }
+
+    /** @return array{theme:string,background_type:string,animation_effect:string,particle_density:int,cover_overlay:int} */
+    public static function themePreset(string $theme): array
+    {
+        $key = self::normalizeTheme($theme);
+        $meta = self::themeCatalog()[$key];
+        [$effect, $density] = match ($key) {
+            'koran', 'monochrome', 'linen', 'catur', 'majalah', 'buku' => ['none', 10],
+            'ombak', 'ocean', 'pasir', 'laguna', 'ivory-pearl', 'pinisi' => ['bubbles', 15],
+            'surat', 'pita', 'hati', 'polaroid' => ['hearts', 10],
+            'jeruk', 'kincir', 'tiket', 'bianglala' => ['confetti', 15],
+            'perak', 'puncak', 'merpati' => ['snow', 15],
+            'pendopo', 'lentera', 'teratai', 'emerald', 'senja', 'kupu', 'serambi', 'buluh', 'botanical-sage' => ['fireflies', 15],
+            'purnama', 'midnight', 'rasi', 'onyx', 'nila', 'film' => ['stardust', 20],
+            'gold', 'sogan', 'tenun', 'deco', 'merak', 'arunika', 'lonceng', 'kipas', 'vitra', 'mocha', 'perangko' => ['stardust', 10],
+            default => ['petals', $meta['tier'] === 'bronze' ? 10 : 15],
+        };
+
+        return [
+            'theme' => $key,
+            'background_type' => 'preset',
+            'animation_effect' => $effect,
+            'particle_density' => $density,
+            'cover_overlay' => $meta['is_dark'] ? 70 : 55,
+        ];
     }
 
     /**

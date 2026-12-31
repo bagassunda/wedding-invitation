@@ -140,7 +140,7 @@ class PromoSetting extends Model
     public static function getDefaultOrderTemplate(): string
     {
         return "✨ *FORMULIR PEMESANAN UNDANGAN PERNIKAHAN DIGITAL* ✨\n"
-            ."Halo Admin Janjiara, saya ingin memesan undangan pernikahan digital dengan detail berikut:\n\n"
+            ."Halo Admin Janjiarsa, saya ingin memesan undangan pernikahan digital dengan detail berikut:\n\n"
             ."📋 *1. DATA PEMESAN & PILIHAN PAKET:*\n"
             ."• Nama Pemesan: \n"
             ."• No. WhatsApp: \n"

@@ -1,12 +1,7 @@
--- ====================================================================
--- DATABASE SQL SCHEMA & DUMP: WEDDING INVITATION SYSTEM
--- Kompatibel dengan PostgreSQL 12 / 13 / 14 / 15 / 16 / 17 / 18+ (pgAdmin / DBeaver / psql)
--- ====================================================================
+-- Janjiarsa | PostgreSQL | Import hanya ke database kosong.
+-- Buat akun admin dengan php artisan admin:create setelah impor.
+BEGIN;
 
--- --------------------------------------------------------
--- 1. TABEL: users (Akun Administrator)
--- --------------------------------------------------------
-DROP TABLE IF EXISTS "users" CASCADE;
 CREATE TABLE "users" (
   "id" BIGSERIAL PRIMARY KEY,
   "name" VARCHAR(255) NOT NULL,
@@ -18,22 +13,16 @@ CREATE TABLE "users" (
   "updated_at" TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 
--- Insert Akun Administrator Default
--- Email: admin@wedding.com
--- Password: password
-INSERT INTO "users" ("id", "name", "email", "email_verified_at", "password", "remember_token", "created_at", "updated_at") VALUES
-(1, 'Administrator', 'admin@wedding.com', NOW(), '$2y$10$gAnPkfCK9m73uC484geJcOsoTPrdO1r/dMj7OvQLCqHSGxqekpOw.', NULL, NOW(), NOW());
-
-
--- --------------------------------------------------------
--- 2. TABEL: event_settings (Pengaturan Acara & Desain Studio Multi-Client)
--- --------------------------------------------------------
-DROP TABLE IF EXISTS "event_settings" CASCADE;
 CREATE TABLE "event_settings" (
+  akad_maps_url TEXT NULL,
+  reception_maps_url TEXT NULL,
+  order_details JSONB NULL,
+  order_total BIGINT NULL,
+  activation_override BOOLEAN NULL,
   "id" BIGSERIAL PRIMARY KEY,
   "client_code" VARCHAR(50) UNIQUE DEFAULT 'CL-001',
   "client_name" VARCHAR(255) DEFAULT 'Pernikahan Rizky & Dinda',
-  "slug" VARCHAR(100) UNIQUE NOT NULL DEFAULT 'rizky-dinda',
+  "slug" VARCHAR(100) NOT NULL DEFAULT 'rizky-dinda',
   "is_active" BOOLEAN NOT NULL DEFAULT TRUE,
   
   -- Mempelai Pria (Groom)
@@ -139,7 +128,7 @@ INSERT INTO "event_settings" (
 -- --------------------------------------------------------
 -- 3. TABEL: guests (Tamu Undangan & Konfirmasi RSVP Terisolasi per Event)
 -- --------------------------------------------------------
-DROP TABLE IF EXISTS "guests" CASCADE;
+
 CREATE TABLE "guests" (
   "id" BIGSERIAL PRIMARY KEY,
   "event_id" BIGINT NOT NULL DEFAULT 1 REFERENCES "event_settings"("id") ON DELETE CASCADE,
@@ -167,7 +156,7 @@ INSERT INTO "guests" ("id", "event_id", "name", "slug", "phone", "group", "pax",
 -- --------------------------------------------------------
 -- 4. TABEL: wishes (Ucapan & Doa Restu Tamu Terisolasi per Event)
 -- --------------------------------------------------------
-DROP TABLE IF EXISTS "wishes" CASCADE;
+
 CREATE TABLE "wishes" (
   "id" BIGSERIAL PRIMARY KEY,
   "event_id" BIGINT NOT NULL DEFAULT 1 REFERENCES "event_settings"("id") ON DELETE CASCADE,
@@ -188,8 +177,9 @@ INSERT INTO "wishes" ("id", "event_id", "guest_name", "relationship", "message",
 -- --------------------------------------------------------
 -- 5. TABEL: pricing_packages (Paket Harga Undangan Dinamis)
 -- --------------------------------------------------------
-DROP TABLE IF EXISTS "pricing_packages" CASCADE;
+
 CREATE TABLE "pricing_packages" (
+  theme_tiers JSONB NULL,
   "id" BIGSERIAL PRIMARY KEY,
   "code" VARCHAR(50) UNIQUE NOT NULL,
   "name" VARCHAR(255) NOT NULL,
@@ -208,16 +198,16 @@ CREATE TABLE "pricing_packages" (
 );
 
 -- Insert Default Pricing Packages
-INSERT INTO "pricing_packages" ("id", "code", "name", "category_badge", "description", "original_price", "promo_price", "active_period_months", "is_popular", "order_position", "is_active", "features", "whatsapp_message_template", "created_at", "updated_at") VALUES
-(1, 'silver', 'Silver Edition', 'Paket Hemat', 'Pilihan praktis & terjangkau untuk syukuran akad atau intimate wedding sederhana.', 199000.00, 99000.00, 1, FALSE, 1, TRUE, '[{"text":"Masa Aktif 1 Bulan","included":true},{"text":"Pilihan 7 Tema Edisi Silver & Minimalist","included":true},{"text":"Profil Mempelai & Waktu Acara","included":true},{"text":"Galeri Foto (Maks. 5 Foto)","included":true},{"text":"1 Rekening Amplop Digital","included":true},{"text":"RSVP & Kolom Ucapan Doa","included":true},{"text":"Navigasi Google Maps & Countdown","included":true},{"text":"Generator Link Tamu WhatsApp","included":true},{"text":"Musik Latar YouTube","included":false},{"text":"Multi-Rekening & Kirim Kado Fisik","included":false}]'::jsonb, 'Halo Admin, saya tertarik untuk pesan *Paket Silver (Rp 99.000)*. Bisa dibantu prosesnya?', NOW(), NOW()),
-(2, 'gold', 'Gold Royal Edition', 'Paling Populer ⭐ Best Seller', 'Pilihan terfavorit dengan seluruh fitur eksklusif untuk resepsi pernikahan berkesan.', 299000.00, 149000.00, 3, TRUE, 2, TRUE, '[{"text":"Masa Aktif 3 Bulan Penuh","included":true},{"text":"Bebas Pilih 18 Katalog Tema Gold & Silver","included":true},{"text":"Alunan Musik Latar dari YouTube & MP3","included":true},{"text":"Amplop Digital Multi-Rekening (BCA, Mandiri, QRIS, dll)","included":true},{"text":"Card Kirim Kado Fisik (Alamat & No. HP Mempelai)","included":true},{"text":"Generator Link Tamu WhatsApp Single & Batch CSV","included":true},{"text":"Galeri Prewedding Lightbox (Hingga 15 Foto)","included":true},{"text":"8 Efek Animasi Melayang (Kelopak Sakura, Stardust, dll)","included":true},{"text":"Love Story Timeline & Kutipan Ayat Suci","included":true},{"text":"Revisi Bebas Hingga 3x","included":true}]'::jsonb, 'Halo Admin, saya mau pesan *Paket Gold Royal (Rp 149.000)* yang paling populer. Mohon info langkah selanjutnya ya!', NOW(), NOW()),
-(3, 'platinum', 'Platinum Sultan VIP', 'Paket Sultan VIP', 'Layanan VIP Terima Beres 100% tanpa ribet, masa aktif 1 tahun penuh, dan unlimited foto.', 499000.00, 249000.00, 12, FALSE, 3, TRUE, '[{"text":"Masa Aktif 12 Bulan (1 Tahun Penuh)","included":true},{"text":"Akses Penuh Semua 22 Tema (Termasuk Flagship Platinum Diamond & Obsidian 24K)","included":true},{"text":"Input Data 100% Dibantu Admin (Terima Beres)","included":true},{"text":"Unlimited Foto Prewedding & Video Embed","included":true},{"text":"Bebas Custom Wallpaper Background Gambar Sendiri","included":true},{"text":"Custom Nama Slug URL Eksklusif","included":true},{"text":"Revisi Bebas Tanpa Batas Sampai Hari H","included":true},{"text":"Prioritas Fast Response WhatsApp 24/7","included":true}]'::jsonb, 'Halo Admin, saya mau ambil *Paket Platinum Sultan VIP (Rp 249.000)* terima beres. Mohon dibantu ya!', NOW(), NOW());
+INSERT INTO pricing_packages (id, code, name, theme_tiers, original_price, promo_price, active_period_months, is_popular, order_position, is_active, whatsapp_message_template) VALUES
+(1, 'bronze', 'Paket Bronze', '["bronze"]', 199000, 99000, 3, FALSE, 1, TRUE, 'Halo Admin, saya ingin memesan *{nama} ({harga})*. Mohon info langkah selanjutnya.'),
+(2, 'silver', 'Paket Silver', '["silver"]', 299000, 149000, 3, TRUE, 2, TRUE, 'Halo Admin, saya ingin memesan *{nama} ({harga})*. Mohon info langkah selanjutnya.'),
+(3, 'gold', 'Paket Gold', '["gold"]', 499000, 249000, 3, FALSE, 3, TRUE, 'Halo Admin, saya ingin memesan *{nama} ({harga})*. Mohon info langkah selanjutnya.');
 
 
 -- --------------------------------------------------------
 -- 6. TABEL: promo_settings (Pengaturan Halaman Promosi)
 -- --------------------------------------------------------
-DROP TABLE IF EXISTS "promo_settings" CASCADE;
+
 CREATE TABLE "promo_settings" (
   "id" BIGSERIAL PRIMARY KEY,
   "whatsapp_number" VARCHAR(50) NOT NULL DEFAULT '6281234567890',
@@ -232,18 +222,12 @@ CREATE TABLE "promo_settings" (
   "updated_at" TIMESTAMP(0) WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 
--- Insert Default Promo Settings
-INSERT INTO "promo_settings" ("id", "whatsapp_number", "promo_banner_text", "hero_headline", "hero_subtitle", "features_showcase", "testimonials", "faqs", "created_at", "updated_at") VALUES
-(1, '6281234567890', 'PROMO SPESIAL BULAN INI — DISKON HINGGA 50%', 'Undangan Pernikahan Digital Mewah, Elegan & Bebas Kirim', 'Bagikan momen sakral pernikahan Anda dengan website undangan modern. Dilengkapi musik YouTube, 22 pilihan tema eksklusif (Platinum VIP, Gold Royal & Silver Edition), amplop digital multi-rekening, kirim kado fisik, dan generator link WhatsApp otomatis tanpa batas tamu.',
-'[{"icon":"fa-brands fa-youtube","icon_color":"text-red-400","bg_color":"bg-red-500/10 border-red-500/30","title":"Musik YouTube & MP3","desc":"Bebas pilih lagu favorit langsung dari link YouTube atau upload MP3. Musik otomatis berputar saat amplop dibuka tanpa kehalang proteksi browser."},{"icon":"fa-solid fa-palette","icon_color":"text-amber-400","bg_color":"bg-amber-500/10 border-amber-500/30","title":"22 Tema Eksklusif 3 Edisi","desc":"Tersedia 22 tema sultan berkelas: Edisi Platinum Diamond & Obsidian 24K, Gold Royal, Midnight Starlight, Emerald, Ruby Velvet, hingga Silver & Pastel."},{"icon":"fa-solid fa-wallet","icon_color":"text-emerald-400","bg_color":"bg-emerald-500/10 border-emerald-500/30","title":"Multi-Rekening & Kado Fisik","desc":"Tampilkan rekening BCA, Mandiri, BRI, QRIS, e-wallet dengan tombol salin 1-klik, serta alamat lengkap untuk pengiriman kado fisik mempelai."},{"icon":"fa-brands fa-whatsapp","icon_color":"text-green-400","bg_color":"bg-green-500/10 border-green-500/30","title":"Generator Link WhatsApp","desc":"Generator otomatis untuk membuat link khusus per nama tamu secara satuan maupun batch (impor CSV). Kirim pesan WhatsApp personal 1-klik!"},{"icon":"fa-solid fa-envelope-open-text","icon_color":"text-purple-400","bg_color":"bg-purple-500/10 border-purple-500/30","title":"RSVP & Ucapan Real-Time","desc":"Konfirmasi kehadiran tamu (Hadir / Tidak Hadir) beserta jumlah pax dan ucapan doa yang langsung tampil secara live di guestbook."},{"icon":"fa-solid fa-images","icon_color":"text-sky-400","bg_color":"bg-sky-500/10 border-sky-500/30","title":"Galeri Foto Lightbox","desc":"Pamerkan foto prewedding terbaik dengan slider lightbox interaktif yang mendukung gesture geser (swipe) di layar HP dan love story timeline."},{"icon":"fa-solid fa-location-dot","icon_color":"text-orange-400","bg_color":"bg-orange-500/10 border-orange-500/30","title":"Petunjuk Maps & Kalender","desc":"Integrasi rute Google Maps akurat ke gedung/lokasi acara, hitung mundur hari H, dan tombol simpan ke Google/Apple Calendar (.ics)."},{"icon":"fa-solid fa-wand-magic-sparkles","icon_color":"text-pink-400","bg_color":"bg-pink-500/10 border-pink-500/30","title":"8 Efek Partikel Animasi","desc":"Sentuhan estetis dengan animasi kelopak bunga mawar berjatuhan, debu emas (stardust), kunang-kunang malam, salju, dan confetti."}]'::jsonb,
-'[{"initials":"RD","names":"Rizky & Dinda","location":"Bandung • Paket Gold","message":"Bagus banget undangannya! Teman-teman pada muji tema Royal Gold-nya mewah banget. Musik YouTube-nya juga langsung jalan lancar waktu dibuka. Worth it banget!","rating":5},{"initials":"FA","names":"Fajar & Anisa","location":"Jakarta • Paket Gold","message":"Fitur generator link WhatsApp batch bener-bener penyelamat! Kirim ke 300+ tamu kantor cuma hitungan menit langsung ada nama masing-masing di undangan. Sangat recommended!","rating":5},{"initials":"DM","names":"Dimas & Maya","location":"Surabaya • Paket Platinum","message":"Ambil Paket Platinum terima beres, adminnya ramah dan fast response banget. Revisi cepat selesai dan ada kartu buat kirim kado fisik juga. Sukses terus!","rating":5}]'::jsonb,
-'[{"question":"Berapa lama proses pembuatan undangan digital?","answer":"Proses pengerjaan kilat hanya <strong>1x24 jam</strong> setelah data lengkap (nama mempelai, tanggal/lokasi acara, foto, dan lagu) kami terima."},{"question":"Apakah bisa memakai lagu pilihan sendiri dari YouTube?","answer":"<strong>Bisa banget!</strong> Anda cukup memberikan link video YouTube apapun yang diinginkan, dan sistem kami akan memutarnya secara otomatis saat tamu membuka surat undangan. Anda juga bisa mengunggah file MP3 sendiri."},{"question":"Apakah ada batasan jumlah tamu yang bisa dikirimkan link?","answer":"<strong>Tidak ada batasan (Unlimited)!</strong> Anda bebas menyebarkan link undangan ke ratusan hingga ribuan tamu sekaligus tanpa dikenakan biaya tambahan per tamu."},{"question":"Apakah bisa revisi jika ada perubahan jadwal atau lokasi?","answer":"Bisa! Kami memberikan fasilitas revisi (bebas revisi pada Paket Platinum dan hingga 3x pada Paket Gold) untuk memastikan seluruh detail pernikahan Anda sempurna."},{"question":"Apa yang terjadi jika masa aktif undangan (3 bulan) telah habis?","answer":"Setelah masa aktif habis, link undangan akan dialihkan ke halaman penutupan elegan yang menyampaikan terima kasih atas doa restu tamu. Data tamu dan ucapan Anda tetap tersimpan rapi. Anda juga bisa memperpanjang masa aktif kapan saja."}]'::jsonb,
-NOW(), NOW());
+-- PromoSetting creates the current defaults on first use.
 
 -- --------------------------------------------------------
 -- 7. TABEL: testimonials (Ulasan & Testimoni Klien)
 -- --------------------------------------------------------
-DROP TABLE IF EXISTS "testimonials" CASCADE;
+
 CREATE TABLE "testimonials" (
   "id" BIGSERIAL PRIMARY KEY,
   "names" VARCHAR(255) NOT NULL,
@@ -267,7 +251,7 @@ INSERT INTO "testimonials" ("id", "names", "wedding_city", "package_used", "rati
 -- --------------------------------------------------------
 -- 8. TABEL: sessions (Sesi Login Pengguna)
 -- --------------------------------------------------------
-DROP TABLE IF EXISTS "sessions" CASCADE;
+
 CREATE TABLE "sessions" (
   "id" VARCHAR(255) PRIMARY KEY,
   "user_id" BIGINT NULL,
@@ -282,7 +266,7 @@ CREATE INDEX "sessions_last_activity_index" ON "sessions" ("last_activity");
 -- --------------------------------------------------------
 -- 9. TABEL: password_reset_tokens
 -- --------------------------------------------------------
-DROP TABLE IF EXISTS "password_reset_tokens" CASCADE;
+
 CREATE TABLE "password_reset_tokens" (
   "email" VARCHAR(255) PRIMARY KEY,
   "token" VARCHAR(255) NOT NULL,
@@ -290,10 +274,102 @@ CREATE TABLE "password_reset_tokens" (
 );
 
 -- Reset Sequences (PostgreSQL Auto Increment Sync)
-SELECT setval(pg_get_serial_sequence('users', 'id'), coalesce(max(id), 1)) FROM "users";
+
 SELECT setval(pg_get_serial_sequence('event_settings', 'id'), coalesce(max(id), 1)) FROM "event_settings";
 SELECT setval(pg_get_serial_sequence('guests', 'id'), coalesce(max(id), 1)) FROM "guests";
 SELECT setval(pg_get_serial_sequence('wishes', 'id'), coalesce(max(id), 1)) FROM "wishes";
 SELECT setval(pg_get_serial_sequence('pricing_packages', 'id'), coalesce(max(id), 1)) FROM "pricing_packages";
-SELECT setval(pg_get_serial_sequence('promo_settings', 'id'), coalesce(max(id), 1)) FROM "promo_settings";
+
 SELECT setval(pg_get_serial_sequence('testimonials', 'id'), coalesce(max(id), 1)) FROM "testimonials";
+
+CREATE UNIQUE INDEX event_settings_slug_unique ON event_settings (slug);
+CREATE INDEX guests_event_id_name_index ON guests (event_id, name);
+CREATE INDEX wishes_event_id_is_approved_created_at_index ON wishes (event_id, is_approved, created_at);
+
+CREATE TABLE payments (
+  id BIGSERIAL PRIMARY KEY,
+  submission_id UUID NOT NULL UNIQUE,
+  event_id BIGINT NOT NULL,
+  client_name VARCHAR(255) NOT NULL,
+  package_name VARCHAR(255) NOT NULL,
+  theme_name VARCHAR(255) NOT NULL,
+  paid_on DATE NOT NULL,
+  amount BIGINT NOT NULL,
+  note VARCHAR(255) NULL,
+  deleted_at TIMESTAMP(0) NULL,
+  created_at TIMESTAMP(0) NULL,
+  updated_at TIMESTAMP(0) NULL
+);
+CREATE INDEX payments_paid_on_index ON payments (paid_on);
+CREATE INDEX payments_event_id_paid_on_index ON payments (event_id, paid_on);
+
+CREATE TABLE cache (
+  "key" VARCHAR(255) PRIMARY KEY,
+  "value" TEXT NOT NULL,
+  expiration BIGINT NOT NULL
+);
+CREATE INDEX cache_expiration_index ON cache (expiration);
+CREATE TABLE cache_locks (
+  "key" VARCHAR(255) PRIMARY KEY,
+  owner VARCHAR(255) NOT NULL,
+  expiration BIGINT NOT NULL
+);
+CREATE INDEX cache_locks_expiration_index ON cache_locks (expiration);
+
+CREATE TABLE jobs (
+  id BIGSERIAL PRIMARY KEY,
+  queue VARCHAR(255) NOT NULL,
+  payload TEXT NOT NULL,
+  attempts SMALLINT NOT NULL,
+  reserved_at INT NULL,
+  available_at INT NOT NULL,
+  created_at INT NOT NULL
+);
+CREATE INDEX jobs_queue_index ON jobs (queue);
+CREATE TABLE job_batches (
+  id VARCHAR(255) PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  total_jobs INT NOT NULL,
+  pending_jobs INT NOT NULL,
+  failed_jobs INT NOT NULL,
+  failed_job_ids TEXT NOT NULL,
+  options TEXT NULL,
+  cancelled_at INT NULL,
+  created_at INT NOT NULL,
+  finished_at INT NULL
+);
+CREATE TABLE failed_jobs (
+  id BIGSERIAL PRIMARY KEY,
+  uuid VARCHAR(255) NOT NULL UNIQUE,
+  connection VARCHAR(255) NOT NULL,
+  queue VARCHAR(255) NOT NULL,
+  payload TEXT NOT NULL,
+  exception TEXT NOT NULL,
+  failed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX failed_jobs_connection_queue_failed_at_index ON failed_jobs (connection, queue, failed_at);
+
+CREATE TABLE migrations (
+  id SERIAL PRIMARY KEY,
+  migration VARCHAR(255) NOT NULL,
+  batch INT NOT NULL
+);
+INSERT INTO migrations (migration, batch) VALUES
+  ('0001_01_01_000000_create_users_table', 1),
+  ('0001_01_01_000001_create_cache_table', 1),
+  ('0001_01_01_000002_create_jobs_table', 1),
+  ('2026_09_07_000001_create_guests_table', 1),
+  ('2026_09_07_000002_create_wishes_table', 1),
+  ('2026_09_07_000003_create_event_settings_table', 1),
+  ('2026_09_07_000004_add_multi_client_isolation', 1),
+  ('2026_09_07_000005_create_pricing_and_promo_tables', 1),
+  ('2026_09_14_140000_create_testimonials_table', 1),
+  ('2026_11_02_092712_add_missing_columns_to_event_and_promo_settings_tables', 1),
+  ('2026_12_31_110702_add_theme_tiers_to_pricing_packages_table', 1),
+  ('2026_12_31_111814_assign_exclusive_design_collections_to_pricing_packages', 1),
+  ('2026_12_31_140553_create_payments_table', 1),
+  ('2026_12_31_141745_add_order_details_to_event_settings_table', 1),
+  ('2026_12_31_153932_add_billing_to_event_settings_table', 1),
+  ('2026_12_31_162545_add_invitation_lookup_indexes', 2),
+  ('2026_12_31_163020_rename_brand_in_order_templates', 3);
+COMMIT;

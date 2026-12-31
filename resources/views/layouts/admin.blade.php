@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Admin Dashboard') - Janjiara</title>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('img/janjiara-mark.svg') }}">
+    <title>@yield('title', 'Admin Dashboard') - Janjiarsa</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('img/janjiarsa-mark.svg') }}">
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
     <!-- Admin CSS -->
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
     @stack('styles')
-    <link rel="stylesheet" href="{{ asset('css/janjiara-logo.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/janjiarsa-logo.css') }}">
 </head>
 <body>
     <div class="admin-wrapper">
@@ -22,7 +22,7 @@
         <aside class="admin-sidebar">
             <div class="sidebar-brand">
                 <div class="brand on-dark">
-                    @include('janjiara-logo')
+                    @include('janjiarsa-logo')
                 </div>
             </div>
 
@@ -35,6 +35,14 @@
                 <a href="{{ route('admin.events.index') }}" class="nav-link {{ request()->routeIs('admin.events.*') ? 'active' : '' }}">
                     <span>💍</span>
                     <span>Acara & Klien</span>
+                </a>
+                <a href="{{ route('admin.orders.import') }}" class="nav-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}">
+                    <span>📥</span>
+                    <span>Impor Pesanan</span>
+                </a>
+                <a href="{{ route('admin.reports.index') }}" class="nav-link {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}">
+                    <span>📈</span>
+                    <span>Laporan Pendapatan</span>
                 </a>
                 <a href="{{ route('admin.guests.index') }}" class="nav-link {{ request()->routeIs('admin.guests.*') ? 'active' : '' }}">
                     <span>👥</span>

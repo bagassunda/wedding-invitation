@@ -141,37 +141,37 @@ Access at `/pricing` (with aliases: `/harga`, `/promo`, `/paket`):
   * Each package dynamically constructs a pre-filled WhatsApp order URL with package name and price sent directly to the configured admin WhatsApp number.
 * **Modern Luxury Design**:
   * Dark mesh ambient glow backdrops, 22 theme preview cards across 3 editions, step-by-step ordering guides, customer testimonials, and expandable interactive FAQ accordions.
-* **Full Admin Management Panel (`/admin/pricing`)**:
+* **Full Admin Management Panel (`/{ADMIN_PATH}/pricing`)**:
   * Create, edit, reorder, toggle visibility, mark as "Paling Populer ⭐ Best Seller", and delete pricing packages.
   * Update admin WhatsApp order destination number and promotional banner text dynamically.
 
 ---
 
 ### 7. Admin Dashboard, Visual Studio Builder & Security
-Access at `/admin` (Protected by authentication middleware):
+Access at `/{ADMIN_PATH}` (Protected by authentication middleware):
 * **Real-Time Analytics Dashboard**:
   * Metrics: Total Guests, Attending, Declined, Pending, Total Attending Pax, and Wishes received.
   * Filter statistics by individual client event or global summary.
 * **Multi-Client Event Management (CRUD)**:
   * Create, edit, and delete multiple client wedding events with unique slugs (e.g., `/rizky-dinda`, `/john-jane`).
   * Strict data isolation for guests and wishes per event.
-* **Client Testimonials Moderation Panel (`/admin/testimonials`)**:
+* **Client Testimonials Moderation Panel (`/{ADMIN_PATH}/testimonials`)**:
   * Summary metrics (*Total Reviews, Approved, Pending Moderation, Featured*).
   * 1-Click Toggle Approval (Show/Hide on public landing page) and Toggle Featured highlight status.
   * Manual review entry, inline edit modal, search and delete capabilities.
-* **WhatsApp Order Message Template Manager (`/admin/whatsapp-template`)**:
+* **WhatsApp Order Message Template Manager (`/{ADMIN_PATH}/whatsapp-template`)**:
   * Customizable master WhatsApp onboarding form template matching the Admin Event Builder fields.
   * Live WhatsApp chat bubble preview with 1-click clipboard copy and reset to system default button.
-* **Pricing & Promo Management (`/admin/pricing`)**:
+* **Pricing & Promo Management (`/{ADMIN_PATH}/pricing`)**:
   * Control package items, prices, active duration, features, and marketing copy.
 * **Guest Management (CRUD)**:
   * Filter by event, category (*VIP, Family, Close Friends, Colleagues, Besties, General*), and RSVP status.
   * Instant search by guest name or phone number.
 * **Wishes & Prayers Moderation**:
   * *Toggle Approval* to display or hide specific messages on the public invitation; delete spam.
-* **Visual Studio Builder (`/admin/settings`)**:
+* **Visual Studio Builder (`/{ADMIN_PATH}/settings`)**:
   * Tabbed layout: *👰 Mempelai & Cover*, *📅 Waktu & Tempat*, *📸 Galeri Foto*, *📖 Kutipan & Amplop*, *🎨 Tema, Efek & Musik*, *⏳ Masa Aktif & Auto-Delete*.
-* **Account Security & Change Password (`/admin/password`)**:
+* **Account Security & Change Password (`/{ADMIN_PATH}/password`)**:
   * Secure administrator password update with current password validation, new password confirmation, and real-time password strength meter.
   * Update admin name and login email.
 
@@ -290,10 +290,10 @@ php artisan key:generate
 ### Step 6: Run Database Migrations & Seeders
 Run database migrations along with initial sample seeders:
 ```bash
-php artisan migrate:fresh --seed
+php artisan migrate --seed
 ```
 
-> 💡 **Seeder Info:** This creates the default admin user (`admin@wedding.com` / `password`), an active wedding event (*Pernikahan Rizky & Dinda* with slug `rizky-dinda`), 5 sample guests, and initial wishes.
+For a new installation, run `php artisan admin:create` and enter the administrator email and password when prompted. Existing accounts are unchanged.
 
 ---
 
@@ -310,13 +310,13 @@ php artisan migrate:fresh --seed
 
 ---
 
-## 🔐 Default Admin Credentials
+## Administrator access
 
 | Resource | Value / URL | Notes |
 | :--- | :--- | :--- |
-| **Login URL** | `http://localhost:8000/login` | Administrator login portal |
-| **Email** | `admin@wedding.com` | Default admin email |
-| **Password** | `password` | Default admin password (change in `/admin/password`) |
+| **Login URL** | `http://localhost:8000/{ADMIN_PATH}/login` | Replace `{ADMIN_PATH}` with the unique segment configured in `.env`. |
+| **Account** | `php artisan admin:create` | The installer does not create a default login. |
+
 
 ---
 
@@ -348,14 +348,14 @@ Run every night at midnight (00:00):
 | `/pricing` | `pricing` | Landing Page Promosi, Pricelist & Paket Harga Undangan Digital (Aliased: `/harga`, `/promo`, `/paket`). |
 | `/generator` | `generator.index` | Public Guest Invitation & WhatsApp Link Studio Generator. |
 | `/generator/{slug}` | `generator.index` | Guest Link Studio Generator scoped to a specific event. |
-| `/login` | `login` | Administrator login page. |
-| `/admin` | `admin.dashboard` | Admin analytics dashboard & guest attendance overview. |
-| `/admin/events` | `admin.events.index` | Multi-client event management (CRUD). |
-| `/admin/pricing` | `admin.pricing.index` | Pricing packages & promotional landing page manager (CRUD). |
-| `/admin/guests` | `admin.guests.index` | Guest list management, categories, and RSVP tracking. |
-| `/admin/wishes` | `admin.wishes.index` | Wishes & prayers moderation (show/hide/delete). |
-| `/admin/settings` | `admin.settings.index` | Visual Studio Builder for design, theme, and media configuration. |
-| `/admin/password` | `admin.password.edit` | Admin account security, change password, and profile settings. |
+| `/{ADMIN_PATH}/login` | `login` | Administrator login page. |
+| `/{ADMIN_PATH}` | `admin.dashboard` | Admin analytics dashboard & guest attendance overview. |
+| `/{ADMIN_PATH}/events` | `admin.events.index` | Multi-client event management (CRUD). |
+| `/{ADMIN_PATH}/pricing` | `admin.pricing.index` | Pricing packages & promotional landing page manager (CRUD). |
+| `/{ADMIN_PATH}/guests` | `admin.guests.index` | Guest list management, categories, and RSVP tracking. |
+| `/{ADMIN_PATH}/wishes` | `admin.wishes.index` | Wishes & prayers moderation (show/hide/delete). |
+| `/{ADMIN_PATH}/settings` | `admin.settings.index` | Visual Studio Builder for design, theme, and media configuration. |
+| `/{ADMIN_PATH}/password` | `admin.password.edit` | Admin account security, change password, and profile settings. |
 
 ---
 
@@ -386,7 +386,7 @@ wedding-invitation/
 ├── database/
 │   ├── migrations/                       # Database schema migrations
 │   ├── seeders/DatabaseSeeder.php        # Seeders for admin, events, guests & wishes
-│   ├── wedding_invitation.sql            # MySQL/MariaDB ready-to-import dump
+│   ├── wedding_invitation_postgres.mysql # MySQL/MariaDB ready-to-import dump
 │   └── wedding_invitation_postgres.sql   # PostgreSQL ready-to-import dump
 ├── public/
 │   ├── css/admin.css                     # Custom stylesheet for admin panel

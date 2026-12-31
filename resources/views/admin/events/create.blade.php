@@ -98,7 +98,7 @@
                     </optgroup>
                 @endforeach
             </select>
-            <small style="color: #64748b; font-size: 0.75rem;">Tema dapat diganti kembali kapan saja melalui menu Desain &amp; Pengaturan.</small>
+            <small style="color: #64748b; font-size: 0.75rem;">Warna, huruf, motif, sampul dan animasi otomatis mengikuti tema pilihan.</small>
         </div>
 
         <div style="display: flex; justify-content: flex-end; gap: 0.75rem; border-top: 1px solid #e2e8f0; padding-top: 1.25rem;">

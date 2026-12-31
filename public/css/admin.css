@@ -3,6 +3,52 @@
    Modern, elegant, high-contrast admin theme
    ========================================================================== */
 
+.login-page {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 32px 18px;
+    background: radial-gradient(ellipse at top left, #dfe7dc, transparent 55%),
+                radial-gradient(ellipse at bottom right, #eee1c8, transparent 52%), #f9f7f0;
+}
+.login-card {
+    width: min(100%, 436px);
+    min-width: 0;
+    padding: clamp(24px, 5vw, 42px);
+    border: 1px solid #e4dfd3;
+    border-radius: 22px;
+    background: #fffefb;
+    box-shadow: 0 18px 60px #3c493814, 0 2px 8px #3c493806;
+}
+.login-header { text-align: center; margin-bottom: 28px; }
+.login-page .login-header .brand { margin-bottom: 25px; }
+.login-header h1 { color: #1f3e34; font-size: 24px; letter-spacing: -.04em; }
+.login-header p { margin-top: 6px; font-size: 13px; color: #656c65; }
+.login-card .form-label { color: #293e34; margin-bottom: 7px; }
+.login-card .form-control { height: 48px; font-size: 15px; border-radius: 10px; border-color: #d7dcd5; }
+.login-card .form-control:focus { border-color: #39715d; box-shadow: 0 0 0 3px #39715d1c; }
+.login-card .form-control::placeholder { color: #818980; font-size: 14px; }
+.login-secret { position: relative; }
+.login-secret input { padding-right: 48px; }
+.login-secret button {
+    position: absolute; top: 2px; right: 2px; width: 44px; height: 44px;
+    display: grid; place-items: center; color: #52675b; background: none;
+    border: 0; border-radius: 8px; cursor: pointer;
+}
+.login-secret button[aria-pressed="false"] .eye-strike { display: none; }
+.login-remember { display: flex; align-items: center; gap: 9px; font-size: 13px; color: #48564f; cursor: pointer; }
+.login-remember input { accent-color: #245141; width: 16px; height: 16px; }
+.login-card .login-submit { margin-top: 24px; width: 100%; min-height: 48px; border-radius: 10px; background: #204b3d; color: white; font-size: 14px; }
+.login-card .login-submit:hover { background: #12392c; }
+.login-home { display: block; text-align: center; margin-top: 23px; color: #52675b; font-size: 13px; }
+.login-home:hover { text-decoration: underline; color: #204b3d; }
+.login-card .alert { overflow-wrap: anywhere; font-size: 13px; }
+@media (max-width: 520px) {
+    .login-card .form-control { font-size: 16px; }
+    .login-page { padding: 16px; }
+}
+
 :root {
     --admin-primary: #4f46e5;
     --admin-primary-hover: #4338ca;

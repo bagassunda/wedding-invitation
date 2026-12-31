@@ -103,7 +103,7 @@
         @php
             $rawCover = !empty($setting->cover_photo_url)
                 ? $setting->cover_photo_url
-                : (!empty($setting->custom_bg_url) ? $setting->custom_bg_url : '');
+                : ($hasCustomBg ? $setting->custom_bg_url : '');
             $coverPhoto = !empty($rawCover)
                 ? (str_starts_with($rawCover, 'http') ? $rawCover : asset(ltrim($rawCover, '/')))
                 : 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800&auto=format&fit=crop&q=80';
@@ -407,6 +407,7 @@
                     </section>
                 @endif
 
+                @if(!empty($setting->bank_accounts_list) || !empty($setting->gift_recipient_address))
                 <!-- AMPLOP DIGITAL & KADO -->
                 <section class="inv-section" id="sec-amplop">
                     <header class="sec-head reveal">
@@ -424,7 +425,7 @@
                                     <p class="bank-name">{{ $bank['bank_name'] }}</p>
                                     <p class="acc-no" id="bank-acc-{{ $bIdx }}">{{ $bank['bank_account'] }}</p>
                                     <p class="acc-holder">a.n. {{ $bank['bank_holder'] }}</p>
-                                    <button type="button" onclick="copyAccountNumber('{{ $bank['bank_account'] }}', '{{ $bank['bank_name'] }}')" class="btn btn-ghost">
+                                    <button type="button" onclick="copyAccountNumber(@js($bank['bank_account']), @js($bank['bank_name']))" class="btn btn-ghost">
                                         <i class="fa-regular fa-copy"></i>
                                         <span>Salin Nomor</span>
                                     </button>
@@ -446,13 +447,15 @@
                             @if(!empty($setting->gift_notes))
                                 <p class="gift-note">&ldquo;{{ $setting->gift_notes }}&rdquo;</p>
                             @endif
-                            <button type="button" onclick="copyText('{{ $setting->gift_recipient_address }}', 'Alamat pengiriman kado')" class="btn btn-ghost btn-full">
+                            <button type="button" onclick="copyText(@js($setting->gift_recipient_address), 'Alamat pengiriman kado')" class="btn btn-ghost btn-full">
                                 <i class="fa-regular fa-copy"></i>
                                 <span>Salin Alamat</span>
                             </button>
                         </div>
                     @endif
                 </section>
+
+                @endif
 
                 <!-- RSVP & UCAPAN DOA -->
                 <section class="inv-section" id="sec-ucapan">

@@ -2,12 +2,12 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use App\Models\EventSetting;
 use App\Models\Guest;
+use App\Models\PricingPackage;
+use App\Models\PromoSetting;
 use App\Models\Wish;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -16,16 +16,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // 1. Akun Administrator Default
-        User::firstOrCreate(
-            ['email' => 'admin@wedding.com'],
-            [
-                'name' => 'Administrator',
-                'password' => Hash::make('password'),
-            ]
-        );
+        $this->command?->info('Gunakan php artisan admin:create untuk membuat administrator.');
 
-        // 2. Default Event Setting
+        // Default Event Setting
         EventSetting::getSettings();
 
         // 3. Sample Guests
@@ -103,9 +96,9 @@ class DatabaseSeeder extends Seeder
         }
 
         // 5. Default Pricing Packages
-        \App\Models\PricingPackage::seedDefaultPackages();
+        PricingPackage::seedDefaultPackages();
 
         // 6. Default Promo & Promotional Settings
-        \App\Models\PromoSetting::getSettings();
+        PromoSetting::getSettings();
     }
 }

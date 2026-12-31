@@ -1,18 +1,18 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\InvitationController;
-use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\EventController;
 use App\Http\Controllers\Admin\GuestController;
-use App\Http\Controllers\Admin\WishController;
-use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\PasswordController;
 use App\Http\Controllers\Admin\PricingController;
-use App\Http\Controllers\Admin\EventController;
+use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\WhatsappTemplateController;
+use App\Http\Controllers\Admin\WishController;
+use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\GuestGeneratorController;
+use App\Http\Controllers\InvitationController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -22,11 +22,11 @@ use App\Http\Controllers\GuestGeneratorController;
 
 // File static fallback untuk folder uploads & storage (menjamin gambar langsung tampil 100% tanpa 404)
 Route::get('/uploads/{path}', function ($path) {
-    $filePath = public_path('uploads/' . $path);
+    $filePath = public_path('uploads/'.$path);
     if (file_exists($filePath)) {
         return response()->file($filePath);
     }
-    $storagePath = storage_path('app/public/' . $path);
+    $storagePath = storage_path('app/public/'.$path);
     if (file_exists($storagePath)) {
         return response()->file($storagePath);
     }
@@ -34,11 +34,11 @@ Route::get('/uploads/{path}', function ($path) {
 })->where('path', '.*');
 
 Route::get('/storage/{path}', function ($path) {
-    $storagePath = storage_path('app/public/' . $path);
+    $storagePath = storage_path('app/public/'.$path);
     if (file_exists($storagePath)) {
         return response()->file($storagePath);
     }
-    $publicPath = public_path('uploads/' . $path);
+    $publicPath = public_path('uploads/'.$path);
     if (file_exists($publicPath)) {
         return response()->file($publicPath);
     }
@@ -65,6 +65,7 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout')->midd
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     // Dashboard
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/generator/{slug}', [GuestGeneratorController::class, 'index'])->name('generator.index');
 
     // Manajemen Acara / Klien (Multi-Client)
     Route::resource('events', EventController::class);
@@ -109,17 +110,17 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::post('whatsapp-template/reset', [WhatsappTemplateController::class, 'reset'])->name('whatsapp-template.reset');
 });
 
-// Halaman Promosi, Pricelist & Paket Harga Undangan Digital
+// Halaman Utama: Buka localhost (/) langsung ke Halaman Promosi & Pricing
+Route::get('/', [InvitationController::class, 'pricing'])->name('home');
 Route::get('/pricing', [InvitationController::class, 'pricing'])->name('pricing');
 Route::post('/pricing/testimonial', [InvitationController::class, 'submitTestimonial'])->name('pricing.testimonial');
 Route::get('/harga', [InvitationController::class, 'pricing'])->name('pricing.harga');
 Route::get('/promo', [InvitationController::class, 'pricing'])->name('pricing.promo');
 Route::get('/paket', [InvitationController::class, 'pricing'])->name('pricing.paket');
 
-// Halaman Utama Undangan Pengunjung (Publik) & Undangan Khusus Acara via Slug
-Route::get('/', [InvitationController::class, 'index'])->name('invitation.index');
+// Halaman Undangan Pernikahan (Demo, Pratinjau & Slug Acara Klien)
+Route::get('/demo', [InvitationController::class, 'index'])->name('invitation.demo');
+Route::get('/undangan/{slug?}', [InvitationController::class, 'index'])->name('invitation.undangan');
 Route::post('/wish', [InvitationController::class, 'sendWish'])->name('invitation.wish');
-Route::get('/{slug}', [InvitationController::class, 'index'])->name('invitation.slug')->where('slug', '^(?!admin|generator|login|logout|pricing|harga|promo|paket|api|_debugbar).*$');
-Route::post('/{slug}/wish', [InvitationController::class, 'sendWish'])->name('invitation.slug.wish')->where('slug', '^(?!admin|generator|login|logout|pricing|harga|promo|paket|api|_debugbar).*$');
-
-
+Route::get('/{slug}', [InvitationController::class, 'index'])->name('invitation.slug')->where('slug', '^(?!admin|generator|login|logout|pricing|harga|promo|paket|demo|undangan|api|_debugbar).*$');
+Route::post('/{slug}/wish', [InvitationController::class, 'sendWish'])->name('invitation.slug.wish')->where('slug', '^(?!admin|generator|login|logout|pricing|harga|promo|paket|demo|undangan|api|_debugbar).*$');

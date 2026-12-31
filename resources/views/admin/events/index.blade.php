@@ -48,6 +48,7 @@
                     <input 
                         type="text" 
                         name="search" 
+                        data-table-search="#eventsTable"
                         value="{{ request('search') }}" 
                         placeholder="Contoh: Rizky, Dinda, rizky-dinda, CL-001..." 
                         class="form-control"
@@ -69,10 +70,15 @@
                     <label class="form-label" style="font-size: 0.8rem;">Tema Visual</label>
                     <select name="theme" class="form-control">
                         <option value="all" {{ request('theme') === 'all' || !request('theme') ? 'selected' : '' }}>Semua Tema</option>
-                        @foreach($availableThemes as $t)
-                            <option value="{{ $t }}" {{ request('theme') === $t ? 'selected' : '' }}>
-                                {{ ucwords(str_replace('-', ' ', $t)) }}
-                            </option>
+                        @php($collectionPrices = \App\Models\PricingPackage::collectionPrices())
+                @foreach($themeOptions as $groupName => $themes)
+                            <optgroup label="{{ $groupName }}">
+                                @foreach($themes as $themeMeta)
+                                    <option value="{{ $themeMeta['key'] }}" {{ request('theme') === $themeMeta['key'] ? 'selected' : '' }}>
+                                        {{ $themeMeta['name'] }} — {{ ucfirst($themeMeta['tier']) }} · {{ $collectionPrices->get($themeMeta['tier'])?->formatted_promo_price ?? 'Belum dijual' }}
+                                    </option>
+                                @endforeach
+                            </optgroup>
                         @endforeach
                     </select>
                 </div>
@@ -120,23 +126,31 @@
         <div style="font-size: 0.9rem; color: #64748b;">
             Kelola data acara, status keaktifan, pengaturan tema, dan link generator tamu tiap klien.
         </div>
-        <a href="{{ route('admin.events.create') }}" class="btn btn-primary">
-            <span>➕</span> Tambah Acara / Klien Baru
-        </a>
+        <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <button type="button" onclick="exportTableToCSV('#eventsTable', 'daftar-acara-klien-{{ date('Ymd') }}.csv')" class="btn btn-secondary" title="Export tabel ke file CSV / Excel">
+                <span>📥</span> Export CSV
+            </button>
+            <a href="{{ route('admin.events.create') }}" class="btn btn-primary">
+                <span>➕</span> Tambah Acara / Klien Baru
+            </a>
+        </div>
     </div>
 
     <div class="table-responsive">
-        <table class="table">
+        <table id="eventsTable" class="table">
             <thead>
                 <tr>
+                    <th style="width: 40px; text-align: center;">
+                        <input type="checkbox" class="select-all-rows" title="Pilih Semua Baris" style="cursor: pointer;">
+                    </th>
                     <th style="width: 50px;">#</th>
-                    <th>Nama Acara / Klien</th>
-                    <th>Status</th>
-                    <th>Slug URL</th>
-                    <th>Mempelai</th>
-                    <th>Tema</th>
-                    <th>Tanggal Acara</th>
-                    <th>Tamu &amp; Doa</th>
+                    <th class="sortable">Nama Acara / Klien</th>
+                    <th class="sortable">Status</th>
+                    <th class="sortable">Slug URL</th>
+                    <th class="sortable">Mempelai</th>
+                    <th class="sortable">Tema</th>
+                    <th class="sortable">Tanggal Acara</th>
+                    <th class="sortable">Tamu &amp; Doa</th>
                     <th>Link Generator</th>
                     <th style="text-align: right;">Aksi</th>
                 </tr>
@@ -144,6 +158,9 @@
             <tbody>
                 @forelse($events as $index => $event)
                     <tr>
+                        <td style="text-align: center;">
+                            <input type="checkbox" class="row-checkbox" value="{{ $event->id }}" data-link="{{ url('/' . $event->slug) }}" style="cursor: pointer;">
+                        </td>
                         <td>{{ $events->firstItem() + $index }}</td>
                         <td>
                             <div style="font-weight: 700; color: #1e293b;">{{ $event->client_name ?? ($event->groom_nickname . ' & ' . $event->bride_nickname) }}</div>
@@ -170,7 +187,7 @@
                         </td>
                         <td>
                             <span class="badge" style="background: #f8fafc; border: 1px solid #cbd5e1; color: #334155; font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 6px;">
-                                🎨 {{ ucwords(str_replace('-', ' ', $event->theme ?? 'gold')) }}
+                                🎨 {{ $event->theme_label }}
                             </span>
                         </td>
                         <td>{{ \Carbon\Carbon::parse($event->wedding_date)->format('d M Y') }}</td>
@@ -204,7 +221,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="10" style="text-align: center; padding: 3rem 1.5rem; color: #94a3b8;">
+                        <td colspan="11" style="text-align: center; padding: 3rem 1.5rem; color: #94a3b8;">
                             <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔍</div>
                             <div style="font-weight: 600; color: #64748b; font-size: 0.95rem; margin-bottom: 0.25rem;">Tidak ada acara klien yang sesuai dengan filter</div>
                             <p style="font-size: 0.8rem; margin: 0 0 1rem 0;">Coba ganti kata kunci pencarian atau reset filter untuk menampilkan semua acara.</p>

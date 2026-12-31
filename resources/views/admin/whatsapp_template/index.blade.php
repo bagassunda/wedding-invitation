@@ -16,7 +16,7 @@
     <div style="display: flex; gap: 0.75rem; align-items: center;">
         <button type="button" class="btn btn-primary" onclick="copyTemplateToClipboard()" style="display: inline-flex; align-items: center; gap: 0.5rem; background: #059669; border-color: #059669;">
             <span id="copyIcon">📋</span>
-            <span id="copyText">Salin Teks Format WA</span>
+            <span id="copyText">Salin Template Mentah</span>
         </button>
     </div>
 </div>
@@ -50,13 +50,14 @@
                         rows="22" 
                         class="form-control font-mono" 
                         style="font-size: 0.82rem; line-height: 1.5; background: #fafafa; border: 1px solid #cbd5e1; border-radius: 8px; resize: vertical;"
-                        oninput="updatePreview(this.value)"
-                    >{{ $template }}</textarea>
+                        maxlength="5000"
+                        oninput="updatePreview()"
+                    >{{ old('whatsapp_order_template', $template) }}</textarea>
                 </div>
 
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
                     <span style="font-size: 0.75rem; color: #64748b;">
-                        💡 <em>Tips: Template ini dirancang agar data yang diisi calon klien langsung cocok dengan form input pembuatan acara di Admin.</em>
+                        Gunakan <code>{nama}</code>, <code>{harga}</code> dan <code>{tema}</code> untuk mengisi detail sesuai paket yang dipilih.
                     </span>
                     <button type="submit" class="btn btn-primary" style="padding: 0.6rem 1.5rem; font-weight: 600;">
                         💾 Simpan Perubahan Template
@@ -77,6 +78,20 @@
                 <small style="color: #a7f3d0; font-size: 0.75rem;">Tampilan yang akan dilihat calon klien</small>
             </div>
         </div>
+        <div style="padding: 1rem;">
+            <label for="previewPackage">Desain untuk pratinjau</label>
+            <select id="previewPackage" class="form-control" onchange="updatePreview()" @disabled($packages->isEmpty())>
+                @forelse ($packages as $package)
+                    <optgroup label="{{ $package->name }} · {{ $package->formatted_promo_price }}">
+                        @foreach($package->themeNames() as $themeName)
+                            <option data-values="{{ json_encode(array_replace($package->templateValues(), ['{tema}' => $themeName])) }}">{{ $package->name }} · {{ $themeName }}</option>
+                        @endforeach
+                    </optgroup>
+                @empty
+                    <option>Belum ada paket aktif</option>
+                @endforelse
+            </select>
+        </div>
         <div class="panel-body" style="background: #efeae2; min-height: 480px; padding: 1.25rem; position: relative;">
             <!-- Chat Bubble -->
             <div style="background: #ffffff; border-radius: 12px 12px 12px 2px; padding: 1rem 1.15rem; box-shadow: 0 1px 3px rgba(0,0,0,0.12); position: relative; max-width: 100%;">
@@ -88,8 +103,8 @@
 
             <!-- Quick Action Bar -->
             <div style="margin-top: 1.25rem; text-align: center;">
-                <button type="button" class="btn" onclick="copyTemplateToClipboard()" style="background: #25d366; color: white; font-weight: 600; width: 100%; box-shadow: 0 4px 6px -1px rgba(37, 211, 102, 0.3); border: none; padding: 0.65rem 1rem;">
-                    📋 Salin Format Pesan ke Clipboard
+                <button type="button" class="btn" onclick="copyTemplateToClipboard(true)" @disabled($packages->isEmpty()) style="background: #25d366; color: white; font-weight: 600; width: 100%; box-shadow: 0 4px 6px -1px rgba(37, 211, 102, 0.3); border: none; padding: 0.65rem 1rem;">
+                    <span id="previewCopyIcon">📋</span> <span id="previewCopyText">Salin Pesan Sesuai Paket</span>
                 </button>
             </div>
         </div>
@@ -99,15 +114,22 @@
 
 @push('scripts')
 <script>
-    function updatePreview(val) {
-        document.getElementById('bubbleContent').textContent = val;
+    function updatePreview() {
+        const option = document.getElementById('previewPackage').selectedOptions[0];
+        const values = JSON.parse(option?.dataset.values || '{}');
+        let template = document.getElementById('templateTextarea').value;
+        for (const [token, label] of Object.entries({'{tema}':'Tema', '{nama}':'Paket', '{harga}':'Harga'})) {
+            if (values[token] && !template.includes(token)) template += '\n' + label + ': ' + token;
+        }
+        document.getElementById('bubbleContent').textContent = template.replace(/\{(?:nama|harga|bulan|tema)\}/g, key => values[key] ?? key);
     }
+    updatePreview();
 
-    function copyTemplateToClipboard() {
-        const text = document.getElementById('templateTextarea').value;
+    function copyTemplateToClipboard(preview = false) {
+        const text = preview ? document.getElementById('bubbleContent').textContent : document.getElementById('templateTextarea').value;
         navigator.clipboard.writeText(text).then(() => {
-            const copyIcon = document.getElementById('copyIcon');
-            const copyText = document.getElementById('copyText');
+            const copyIcon = document.getElementById(preview ? 'previewCopyIcon' : 'copyIcon');
+            const copyText = document.getElementById(preview ? 'previewCopyText' : 'copyText');
             
             const originalIcon = copyIcon.textContent;
             const originalText = copyText.textContent;

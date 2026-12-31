@@ -5,7 +5,7 @@
 
 @section('content')
 <div class="panel">
-    <div class="panel-header" style="flex-wrap: wrap; gap: 1rem;">
+    <div class="panel-header" style="flex-wrap: wrap; gap: 1rem; justify-content: space-between;">
         <form method="GET" action="{{ route('admin.guests.index') }}" class="filter-bar" style="flex-wrap: wrap;">
             <!-- Event Selector -->
             <select name="event_id" class="form-control" style="width: 220px; font-weight: 600; border-color: #4f46e5;" onchange="this.form.submit()">
@@ -17,7 +17,7 @@
                 @endforeach
             </select>
 
-            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama / WhatsApp..." class="form-control" style="width: 180px;">
+            <input type="text" name="search" data-table-search="#guestsTable" value="{{ request('search') }}" placeholder="Cari nama / WhatsApp..." class="form-control" style="width: 180px;">
             
             <select name="group" class="form-control" style="width: 140px;" onchange="this.form.submit()">
                 <option value="">Semua Kategori</option>
@@ -38,24 +38,31 @@
             @endif
         </form>
 
-        <a href="{{ route('admin.guests.create', $selectedEventId && $selectedEventId !== 'all' ? ['event_id' => $selectedEventId] : []) }}" class="btn btn-primary">
-            <span>➕</span> Tambah Tamu Baru
-        </a>
+        <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <button type="button" onclick="exportTableToCSV('#guestsTable', 'daftar-tamu-{{ date('Ymd') }}.csv')" class="btn btn-secondary" title="Export tabel ke file CSV / Excel">
+                <span>📥</span> Export CSV
+            </button>
+            <a href="{{ route('admin.guests.create', $selectedEventId && $selectedEventId !== 'all' ? ['event_id' => $selectedEventId] : []) }}" class="btn btn-primary">
+                <span>➕</span> Tambah Tamu Baru
+            </a>
+        </div>
     </div>
 
     <div class="table-responsive">
-        <table class="table">
+        <table id="guestsTable" class="table">
             <thead>
                 <tr>
-                    <th style="width: 40px;">#</th>
-                    <th>Nama Tamu</th>
+                    <th style="width: 40px; text-align: center;">
+                        <input type="checkbox" class="select-all-rows" title="Pilih Semua Baris" style="cursor: pointer;">
+                    </th>
+                    <th class="sortable">Nama Tamu</th>
                     @if(!$selectedEventId || $selectedEventId === 'all')
-                        <th>Klien / Acara</th>
+                        <th class="sortable">Klien / Acara</th>
                     @endif
-                    <th>Kategori</th>
-                    <th>WhatsApp</th>
-                    <th>Pax</th>
-                    <th>Status RSVP</th>
+                    <th class="sortable">Kategori</th>
+                    <th class="sortable">WhatsApp</th>
+                    <th class="sortable">Pax</th>
+                    <th class="sortable">Status RSVP</th>
                     <th>Link Undangan</th>
                     <th style="text-align: right;">Aksi</th>
                 </tr>
@@ -63,7 +70,9 @@
             <tbody>
                 @forelse($guests as $index => $guest)
                     <tr>
-                        <td>{{ $guests->firstItem() + $index }}</td>
+                        <td style="text-align: center;">
+                            <input type="checkbox" class="row-checkbox" value="{{ $guest->id }}" data-link="{{ $guest->invitation_url }}" style="cursor: pointer;">
+                        </td>
                         <td>
                             <div style="font-weight: 600; color: #1e293b;">{{ $guest->name }}</div>
                             @if($guest->notes)

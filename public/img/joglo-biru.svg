@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 368" width="720" height="368">
+<title>Pendopo di tepi telaga</title>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#b3ccdb"/><stop offset=".68" stop-color="#f8ead0"/><stop offset="1" stop-color="#f8f5eb"/>
+  </linearGradient>
+  <linearGradient id="roof" x2="0" y2="1">
+    <stop stop-color="#0e3156"/><stop offset=".7" stop-color="#345f86"/><stop offset="1" stop-color="#17385b"/>
+  </linearGradient>
+  <linearGradient id="water" x2="0" y2="1">
+    <stop stop-color="#83a6b7"/><stop offset="1" stop-color="#c9d9df" stop-opacity="0"/>
+  </linearGradient>
+  <pattern id="tile" width="8" height="5" patternUnits="userSpaceOnUse">
+    <path d="M0 1Q4 6 8 1" stroke="#aac3d2" stroke-width=".8" fill="none"/>
+  </pattern>
+  <clipPath id="vista"><path d="M46 286Q54 190 148 178C160-35 554-43 573 161Q686 185 679 286Z"/></clipPath>
+  <path id="ridge" d="M210 177Q293 162 324 99Q360 106 396 99Q427 162 510 177L495 186H225Z"/>
+  <path id="eave" d="M130 213Q209 200 246 176H474Q511 200 590 213L571 224H149Z"/>
+  <g id="post">
+    <path fill="#142f4f" d="M-7 221H7L5 278H-5Z"/>
+    <path fill="#c49254" d="M-9 228H9V232H-9ZM-7 264H7V268H-7Z"/>
+    <path fill="#193756" d="M-10 271H10L13 281H-13Z"/>
+    <path d="M-33 223Q-8 228 0 250Q8 228 33 223" stroke="#1c446b" stroke-width="5" fill="none"/>
+  </g>
+  <g id="bamboo">
+    <path d="M0 0Q-10-59 24-132M1-27Q-6-79-44-89M6-80Q27-98 51-92" stroke="currentColor" stroke-width="3" fill="none"/>
+    <path fill="currentColor" d="M19-115Q17-148 44-160Q40-135 19-115Q22-150 5-154Q4-131 19-115Q-11-125-27-119Q-13-105 19-115M-23-76Q-32-111-66-111Q-52-86-23-76Q-60-89-76-71Q-46-72-23-76Q-57-64-51-44Q-24-67-23-76M26-92Q43-128 66-118Q57-104 26-92Q72-101 82-83Q50-78 26-92Q63-75 48-53Q32-68 26-92M1-38Q17-71 31-66Q31-49 1-38Q34-52 49-36Q36-29 1-38Z"/>
+  </g>
+  <g id="bird" fill="#193959">
+    <path class="wing" d="M0 0Q-8-12-24-8Q-8-7 0 4Q7-9 21-11Q7-13 0 0"/>
+  </g>
+</defs>
+<style>
+@media (prefers-reduced-motion:no-preference) {
+  .mist {animation:drift 12s ease-in-out infinite alternate}
+  .flock {animation:fly 17s linear infinite}
+  .wing {animation:beat 1.6s ease-in-out infinite alternate}
+  .reeds {animation:wind 4s ease-in-out infinite alternate; transform-box:fill-box;transform-origin:50% 100%}
+  .ripple {animation:drift 3.8s ease-in-out infinite alternate}
+  .sun {animation:rise 7s ease-in-out infinite alternate}
+  .late {animation-delay:-2.7s}
+}
+@keyframes drift {from{transform:translateX(-17px)}to{transform:translateX(18px)}}
+@keyframes rise {to{transform:translateY(-12px)}}
+@keyframes fly {0%{transform:translate(-100px,23px);opacity:0}12%,83%{opacity:1}100%{transform:translate(315px,-20px);opacity:0}}
+@keyframes beat {to{transform:scaleY(-.42)}}
+@keyframes wind {from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+</style>
+<g clip-path="url(#vista)">
+  <path fill="url(#sky)" d="M0 0h720v300H0z"/>
+  <g class="sun"><circle cx="445" cy="93" r="51" fill="#fff5cd" opacity=".48"/><circle cx="445" cy="93" r="42" fill="#ffe2a0"/></g>
+  <path fill="#93adbe" d="M25 222L117 168 179 162 253 103 284 126 311 139 359 163 395 143 428 153 497 105 571 142 710 229Z"/>
+  <path fill="#d5e0db" d="M162 183L253 103 219 153 235 146 191 186M410 178L497 105 471 146 490 134 456 187Z"/>
+  <g class="mist" fill="#fff7e3" opacity=".8">
+    <path d="M83 151H306Q252 147 225 146Q204 121 173 139Q148 131 127 148ZM401 127H636Q602 119 565 120Q544 96 519 114Q496 108 480 122Z"/>
+    <path d="M159 87H330Q303 85 289 82Q271 63 250 80Q225 73 211 84Z"/>
+  </g>
+  <path fill="#547b9b" d="M0 162Q142 153 242 205T474 198T720 149V300H0Z"/>
+  <path fill="#375b7d" d="M0 216Q149 183 243 254T507 239T720 193V304H0Z"/>
+  <g class="flock"><use href="#bird" x="243" y="74"/><use href="#bird" transform="translate(200 94) scale(.65)"/><use href="#bird" transform="translate(279 53) scale(.75)"/></g>
+</g>
+<path fill="url(#water)" d="M37 285H684L542 354H184Z"/>
+<path fill="#1e4065" d="M15 282Q77 267 167 273H560Q640 263 706 282L659 288H63Z"/>
+<path fill="#f5d699" d="M215 222H505V276H215Z"/>
+<path fill="#ad7142" d="M311 224H409V278H311Z"/>
+<path stroke="#583e31" stroke-width="3" fill="none" d="M320 278V232H400V278M331 278V240H389V278M360 240V278"/>
+<g fill="#132f4f"><path d="M165 220H555V231H165ZM153 278H567V285H153ZM299 285H421L433 299H287Z"/></g>
+<g stroke="#e6bf80" stroke-width="2"><path d="M299 286H421M295 291H425M291 296H429M165 225H555"/></g>
+<use href="#post" x="185"/><use href="#post" x="246"/><use href="#post" x="303"/><use href="#post" x="417"/><use href="#post" x="474"/><use href="#post" x="535"/>
+<g fill="url(#roof)" stroke="#163454" stroke-width="3"><use href="#ridge"/><use href="#eave"/></g>
+<g fill="url(#tile)" opacity=".5"><use href="#ridge"/><use href="#eave"/></g>
+<path fill="none" stroke="#173756" stroke-width="5" d="M311 85Q315 111 360 101Q405 111 409 85M120 203Q127 219 166 220H554Q593 219 600 203"/>
+<path stroke="#ebbc74" stroke-width="3" fill="none" d="M138 216H582M222 176H498M324 101Q360 112 396 101M324 103Q301 173 258 214M396 103Q419 173 462 214"/>
+<g color="#204567"><g transform="translate(100 283)"><use class="reeds" href="#bamboo"/></g><g transform="translate(608 283) scale(-1 1.15)"><use class="reeds late" href="#bamboo"/></g></g>
+<g color="#112f50"><use href="#bamboo" transform="translate(155 286) scale(.6)"/><use href="#bamboo" transform="translate(571 286) scale(-.54 .54)"/></g>
+<g stroke-linecap="round" stroke-width="3" fill="none">
+  <path class="ripple" stroke="#6387a4" d="M152 300h95m-41 16h106m45-9h134m-44-11h117m-265 40h93"/>
+  <path class="ripple late" stroke="#fff9ed" d="M123 306h63m48-3h64m56 14h72m-21 14h66m-40-29h98m-268 22h52"/>
+</g>
+</svg>

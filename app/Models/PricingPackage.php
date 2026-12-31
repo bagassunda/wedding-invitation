@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -9,22 +10,25 @@ class PricingPackage extends Model
 {
     use HasFactory;
 
+    public const REVISION_POLICY = 'Revisi bebas hingga 3x';
+
+    public const REVISION_ANSWER = self::REVISION_POLICY.' untuk semua paket. Hubungi kami jika jadwal atau lokasi berubah.';
+
     protected $fillable = [
         'code',
         'name',
-        'category_badge',
-        'description',
         'original_price',
         'promo_price',
         'active_period_months',
         'is_popular',
         'order_position',
         'is_active',
-        'features',
+        'theme_tiers',
         'whatsapp_message_template',
     ];
 
     protected $casts = [
+        'theme_tiers' => 'array',
         'features' => 'array',
         'is_popular' => 'boolean',
         'is_active' => 'boolean',
@@ -39,7 +43,7 @@ class PricingPackage extends Model
      */
     public function getFormattedOriginalPriceAttribute(): string
     {
-        return 'Rp ' . number_format($this->original_price, 0, ',', '.');
+        return 'Rp '.number_format($this->original_price, 0, ',', '.');
     }
 
     /**
@@ -47,118 +51,122 @@ class PricingPackage extends Model
      */
     public function getFormattedPromoPriceAttribute(): string
     {
-        return 'Rp ' . number_format($this->promo_price, 0, ',', '.');
+        return 'Rp '.number_format($this->promo_price, 0, ',', '.');
     }
 
     /**
      * Generate WhatsApp Order URL.
      */
-    public function getWhatsAppUrl(?string $phone = null): string
+    public function getWhatsAppUrl(?string $phone = null, ?string $theme = null): string
     {
         $adminPhone = preg_replace('/[^0-9]/', '', $phone ?: '6281234567890');
-        $message = !empty($this->whatsapp_message_template)
+        $message = ! empty($this->whatsapp_message_template)
             ? $this->whatsapp_message_template
             : "Halo Admin, saya tertarik untuk memesan *{$this->name}* ({$this->formatted_promo_price}). Mohon info langkah pemesanannya ya!";
-        
-        return "https://wa.me/{$adminPhone}?text=" . urlencode($message);
+
+        return "https://wa.me/{$adminPhone}?text=".urlencode($this->renderTemplate($message, $theme));
     }
 
-    /**
-     * Seed or return active packages.
-     */
-    public static function getActivePackages()
+    /** @return list<string> */
+    public function themeNames(): array
     {
-        $packages = self::where('is_active', true)->orderBy('order_position')->get();
-        if ($packages->count() > 0) {
-            return $packages;
+        $tiers = $this->theme_tiers ?? [];
+        $themes = array_filter(EventSetting::themeCatalog(), static fn (array $theme): bool => in_array($theme['tier'], $tiers, true));
+
+        return array_column($themes, 'name');
+    }
+
+    public function themeSummary(): string
+    {
+        $labels = array_map('ucfirst', $this->theme_tiers ?? []);
+
+        return count($this->themeNames()).' tema · '.implode(' + ', $labels);
+    }
+
+    public function renderTemplate(string $template, ?string $theme = null): string
+    {
+        $values = $this->templateValues();
+        if ($theme !== null) {
+            $values['{tema}'] = $theme;
+            foreach (['{tema}' => 'Tema', '{nama}' => 'Paket', '{harga}' => 'Harga'] as $token => $label) {
+                if (! str_contains($template, $token)) {
+                    $template .= "\n".$label.': '.$token;
+                }
+            }
         }
 
-        return self::seedDefaultPackages();
+        return strtr($template, $values);
     }
 
-    /**
-     * Seed initial default pricing packages into database.
-     */
-    public static function seedDefaultPackages()
+    /** @return array<string, string> */
+    public function templateValues(): array
+    {
+        return [
+            '{nama}' => $this->name,
+            '{harga}' => $this->formatted_promo_price,
+            '{bulan}' => (string) $this->active_period_months,
+            '{tema}' => implode(' / ', $this->themeNames()) ?: 'Sesuai kesepakatan',
+        ];
+    }
+
+    /** @return Collection<string, self> */
+    public static function collectionPrices(): Collection
+    {
+        return self::getActivePackages()
+            ->filter(static fn (self $package): bool => count($package->theme_tiers ?? []) === 1)
+            ->keyBy(static fn (self $package): string => $package->theme_tiers[0]);
+    }
+
+    /** @return Collection<int, self> */
+    public static function getActivePackages(): Collection
+    {
+        return self::where('is_active', true)->orderBy('order_position')->orderBy('id')->get();
+    }
+
+    /** @return Collection<int, self> */
+    public static function seedDefaultPackages(): Collection
     {
         $defaults = [
             [
-                'code' => 'silver',
-                'name' => 'Silver Edition',
-                'category_badge' => 'Paket Hemat',
-                'description' => 'Pilihan praktis & terjangkau untuk syukuran akad atau intimate wedding sederhana.',
+                'code' => 'bronze',
+                'theme_tiers' => ['bronze'],
+                'name' => 'Paket Bronze',
                 'original_price' => 199000,
                 'promo_price' => 99000,
-                'active_period_months' => 1,
+                'active_period_months' => 3,
                 'is_popular' => false,
                 'order_position' => 1,
                 'is_active' => true,
-                'features' => [
-                    ['text' => 'Masa Aktif 1 Bulan', 'included' => true],
-                    ['text' => 'Pilihan 3 Tema Standar', 'included' => true],
-                    ['text' => 'Profil Mempelai & Waktu Acara', 'included' => true],
-                    ['text' => 'Galeri Foto (Maks. 5 Foto)', 'included' => true],
-                    ['text' => '1 Rekening Amplop Digital', 'included' => true],
-                    ['text' => 'RSVP & Kolom Ucapan Doa', 'included' => true],
-                    ['text' => 'Navigasi Google Maps & Countdown', 'included' => true],
-                    ['text' => 'Generator Link Tamu WhatsApp', 'included' => true],
-                    ['text' => 'Musik Latar YouTube', 'included' => false],
-                    ['text' => 'Multi-Rekening & Kirim Kado Fisik', 'included' => false],
-                ],
-                'whatsapp_message_template' => "Halo Admin, saya tertarik untuk pesan *Paket Silver (Rp 99.000)*. Bisa dibantu prosesnya?",
+                'whatsapp_message_template' => 'Halo Admin, saya ingin memesan *{nama} ({harga})*. Mohon info langkah selanjutnya.',
             ],
             [
-                'code' => 'gold',
-                'name' => 'Gold Royal Edition',
-                'category_badge' => 'Paling Populer ⭐ Best Seller',
-                'description' => 'Pilihan terfavorit dengan seluruh fitur eksklusif untuk resepsi pernikahan berkesan.',
+                'code' => 'silver',
+                'theme_tiers' => ['silver'],
+                'name' => 'Paket Silver',
                 'original_price' => 299000,
                 'promo_price' => 149000,
                 'active_period_months' => 3,
                 'is_popular' => true,
                 'order_position' => 2,
                 'is_active' => true,
-                'features' => [
-                    ['text' => 'Masa Aktif 3 Bulan Penuh', 'included' => true],
-                    ['text' => 'Bebas Pilih Semua 17 Katalog Tema Sultan', 'included' => true],
-                    ['text' => 'Alunan Musik Latar dari YouTube & MP3', 'included' => true],
-                    ['text' => 'Amplop Digital Multi-Rekening (BCA, Mandiri, QRIS, dll)', 'included' => true],
-                    ['text' => 'Card Kirim Kado Fisik (Alamat & No. HP Mempelai)', 'included' => true],
-                    ['text' => 'Generator Link Tamu WhatsApp Single & Batch CSV', 'included' => true],
-                    ['text' => 'Galeri Prewedding Lightbox (Hingga 15 Foto)', 'included' => true],
-                    ['text' => '8 Efek Animasi Melayang (Kelopak Sakura, Stardust, dll)', 'included' => true],
-                    ['text' => 'Love Story Timeline & Kutipan Ayat Suci', 'included' => true],
-                    ['text' => 'Revisi Bebas Hingga 3x', 'included' => true],
-                ],
-                'whatsapp_message_template' => "Halo Admin, saya mau pesan *Paket Gold Royal (Rp 149.000)* yang paling populer. Mohon info langkah selanjutnya ya!",
+                'whatsapp_message_template' => 'Halo Admin, saya ingin memesan *{nama} ({harga})*. Mohon info langkah selanjutnya.',
             ],
             [
-                'code' => 'platinum',
-                'name' => 'Platinum Sultan VIP',
-                'category_badge' => 'Paket Sultan VIP',
-                'description' => 'Layanan VIP Terima Beres 100% tanpa ribet, masa aktif 1 tahun penuh, dan unlimited foto.',
+                'code' => 'gold',
+                'theme_tiers' => ['gold'],
+                'name' => 'Paket Gold',
                 'original_price' => 499000,
                 'promo_price' => 249000,
-                'active_period_months' => 12,
+                'active_period_months' => 3,
                 'is_popular' => false,
                 'order_position' => 3,
                 'is_active' => true,
-                'features' => [
-                    ['text' => 'Masa Aktif 12 Bulan (1 Tahun Penuh)', 'included' => true],
-                    ['text' => 'Semua Fitur Lengkap Paket Gold', 'included' => true],
-                    ['text' => 'Input Data 100% Dibantu Admin (Terima Beres)', 'included' => true],
-                    ['text' => 'Unlimited Foto Prewedding & Video Embed', 'included' => true],
-                    ['text' => 'Bebas Custom Wallpaper Background Gambar Sendiri', 'included' => true],
-                    ['text' => 'Custom Nama Slug URL Eksklusif', 'included' => true],
-                    ['text' => 'Revisi Bebas Tanpa Batas Sampai Hari H', 'included' => true],
-                    ['text' => 'Prioritas Fast Response WhatsApp 24/7', 'included' => true],
-                ],
-                'whatsapp_message_template' => "Halo Admin, saya mau ambil *Paket Platinum Sultan VIP (Rp 249.000)* terima beres. Mohon dibantu ya!",
-            ]
+                'whatsapp_message_template' => 'Halo Admin, saya ingin memesan *{nama} ({harga})*. Mohon info langkah selanjutnya.',
+            ],
         ];
 
         foreach ($defaults as $pkg) {
-            self::updateOrCreate(['code' => $pkg['code']], $pkg);
+            self::firstOrCreate(['code' => $pkg['code']], $pkg);
         }
 
         return self::orderBy('order_position')->get();

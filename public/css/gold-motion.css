@@ -1,0 +1,237 @@
+/* Ornamen di luar area baca. */
+html[data-collection="gold"] .inv-hero { position: relative; }
+html[data-collection="gold"] #cover-screen { overflow-x: hidden; }
+html[data-theme="senja"] #cover-screen .cover-photo { animation: none; }
+.gold-motion {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    color: var(--foil);
+    contain: paint;
+    z-index: 1;
+    mask-image: linear-gradient(90deg, black 5%, transparent 32%, transparent 68%, black 95%);
+}
+.gold-motion .gold-vignette {
+    position: absolute;
+    width: min(36%, 255px);
+    height: auto;
+    opacity: .85;
+}
+.gold-start { top: 0; left: 0; }
+.gold-end { bottom: 0; right: 0; transform: rotate(180deg); }
+.gold-motion[data-motif="pendopo"] .gold-end { transform: scaleX(-1); }
+.gold-motion[data-motif="senja"] { color: #ffdc99; }
+.gold-motion[data-motif="senja"] .gold-end { display: none; }
+.gold-motion i {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background: currentColor;
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+.gold-motion[data-motif="burgundy"] i,
+.gold-motion[data-motif="emerald"] i {
+    clip-path: none;
+    border-radius: 100% 0;
+    width: 9px;
+    height: 15px;
+}
+.gold-motion[data-motif="burgundy"] i { background: #e28f96; }
+.gold-motion[data-motif="tenun"] i { clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%); }
+.inv-hero .gold-motion { opacity: .65; }
+.theme-card .banner .gold-motion .gold-vignette { width: 26%; display: block; }
+.theme-card .gold-motion i { width: 6px; height: 6px; }
+.theme-card .gold-motion i:nth-child(n+7) { display: none; }
+@media (min-width: 850px) {
+    .photo-cover .gold-motion { left: 50%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .gold-motion .cloud-bank { animation: gold-cloud 8s ease-in-out infinite alternate; }
+    .gold-motion .flight { animation: gold-flight 7s ease-in-out infinite; }
+    .gold-motion .thread, .gold-motion .facet, .gold-motion .constellation {
+        stroke-dasharray: 95 12;
+        animation: gold-trace 6s linear infinite;
+    }
+    .gold-motion .star { animation: gold-star 3s ease-in-out infinite; }
+    .gold-motion .meteor { stroke-dasharray: 15 80; animation: gold-meteor 5s ease-out infinite; }
+    .gold-motion .compass { animation: gold-turn 32s linear infinite; }
+    .gold-motion .gem, .gold-motion .kawung, .gold-motion .rose, .gold-motion .sunset {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: gold-turn 24s linear infinite;
+    }
+    .gold-motion .sunset { animation-duration: 60s; }
+    .gold-motion .rose { animation: gold-bloom 5s ease-in-out infinite alternate; }
+    .gold-motion .kawung { animation: gold-weave 8s ease-in-out infinite; }
+    .gold-motion .frond { transform-origin: 4px 84px; animation: gold-sway 5s ease-in-out alternate infinite; }
+    .gold-motion i { animation: gold-glint 6s ease-in-out infinite; }
+    .gold-motion:is([data-motif="burgundy"],[data-motif="emerald"]) i { animation: gold-fall 9s ease-in-out infinite; }
+    .gold-motion [style*="--phase"] { animation-delay: var(--phase); }
+    .gold-motion .gold-end * { animation-direction: reverse; }
+    html[data-theme="tenun"] .illustrated-cover::before,
+    html[data-theme="tenun"] .illustrated-cover::after { animation: gold-loom 9s linear infinite; }
+    html[data-theme="tenun"] .illustrated-cover::after { animation-direction: reverse; }
+    html[data-collection="gold"] #cover-screen .cover-inner,
+    html[data-collection="gold"] .inv-hero .hero-names { animation: gold-arrive 1.1s ease-out both; }
+    html[data-collection="gold"] #cover-screen .cover-inner + .cover-inner { animation-delay: .18s; }
+    html[data-collection="gold"] .inv-hero .hero-names { animation-delay: .65s; }
+}
+@keyframes gold-arrive { from { opacity: 0; transform: translateY(14px); } }
+@keyframes gold-cloud { from { transform: translateX(-16px); } to { transform: translateX(18px); } }
+@keyframes gold-flight {
+    0% { opacity: 0; transform: translate(-40px, 14px); }
+    25%, 65% { opacity: 1; }
+    100% { opacity: 0; transform: translate(12px,-12px); }
+}
+@keyframes gold-trace { to { stroke-dashoffset: -107; } }
+@keyframes gold-star { 50% { opacity: .15; } }
+@keyframes gold-meteor {
+    0% { stroke-dashoffset: 16; opacity: 0; }
+    10% { opacity: 1; }
+    30%, 100% { stroke-dashoffset: -52; opacity: 0; }
+}
+@keyframes gold-turn { to { transform: rotate(360deg); } }
+@keyframes gold-weave { 25%, 100% { transform: rotate(90deg); } }
+@keyframes gold-bloom { from { transform: scale(.8) rotate(-8deg); } to { transform: scale(1.08) rotate(12deg); } }
+@keyframes gold-sway { from { transform: rotate(-5deg); } to { transform: rotate(8deg); } }
+@keyframes gold-glint {
+    0%, 100% { opacity: 0; transform: translateY(24px) scale(.45); }
+    48% { opacity: 1; transform: translateY(-3px) scale(1.3) rotate(45deg); }
+    92% { opacity: 0; transform: translateY(-30px) scale(.5) rotate(90deg); }
+}
+@keyframes gold-fall {
+    0% { opacity: 0; transform: translate(-7px,-90px) rotate(20deg); }
+    30% { opacity: .8; }
+    60% { transform: translate(10px,20px) rotate(140deg); }
+    100% { opacity: 0; transform: translate(-8px,100px) rotate(225deg); }
+}
+@keyframes gold-loom { to { background-position: calc(50% + 32px) center; } }
+
+/* Motif utama di sampul, pembuka, dan kartu katalog */
+.gold-emblem {
+    display: block;
+    flex: none;
+    margin: 12px auto 0;
+    width: min(95%, 30svh, 280px);
+    height: auto;
+    color: var(--accent);
+    pointer-events: none;
+    overflow: visible;
+}
+.theme-card .banner .gold-emblem {
+    color: inherit;
+    width: 136px;
+    height: 68px;
+    margin: 0;
+    opacity: 1;
+    order: -1;
+}
+.theme-card[data-tier="gold"] .banner { height: 212px; }
+.inv-hero .gold-emblem { width: min(64%, 184px); margin: 22px auto; }
+#cover-screen .illustrated-cover .gold-emblem { width: min(100%, 43svh, 356px); margin-top: 3svh; }
+#cover-screen.photo-cover .gold-emblem { order: -1; margin: 0 auto 1.6svh; width: min(78%, 25svh, 280px); }
+html[data-theme="senja"] #cover-screen .gold-emblem { margin-left: 0; color: #ffdf9a; }
+html[data-theme="senja"] #cover-screen .gold-motion .sunset { display: none; }
+html[data-theme="tenun"] #cover-screen .illustrated-cover { gap: 12px; }
+html[data-theme="pendopo"] .illustrated-cover .cover-art img { width: 100%; height: auto; }
+.hero-sample img { width: 100%; height: auto; }
+@media (max-width:849px) {
+    #cover-screen.photo-cover:has(.gold-emblem) { gap: 1.65svh; }
+    #cover-screen.photo-cover:has(.gold-emblem) :is(.cover-photo,.cover-overlay) { height: 34svh; }
+    #cover-screen.photo-cover:has(.gold-emblem) .cover-inner:has(.cover-kicker) { padding-top: 32svh; }
+    #cover-screen.photo-cover .gold-emblem { width: min(70%, 20svh); }
+}
+@media (max-height:700px) {
+    #cover-screen .illustrated-cover .gold-emblem { width: min(80%, 30svh); }
+    #cover-screen.photo-cover:has(.gold-emblem) .cover-bottom { gap: 10px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+    .gold-emblem .batik-wheel { animation: gold-turn 28s linear infinite; }
+    .gold-emblem .batik-core { animation: gold-turn 14s linear reverse infinite; }
+    .gold-emblem .silk-petal { animation: unfurl 5s ease-in-out var(--delay) alternate infinite; }
+    .gold-emblem .laurel { transform-origin: 0 48px; animation: laurel-breeze 4.5s ease-in-out infinite alternate; }
+    .gold-emblem .cut-stone { animation: emerald-light 3s ease-in-out alternate infinite; }
+    .gold-emblem .clock-ring { animation: gold-turn 32s linear reverse infinite; }
+    .gold-emblem .north-star { animation: compass-bearing 12s ease-in-out infinite; }
+    .gold-emblem .lunar-disc { animation: lunar-tilt 6s ease-in-out infinite alternate; }
+    .gold-emblem .satellite { animation: orbit-x 8s ease-in-out infinite; }
+    .gold-emblem .satellite circle { animation: orbit-y 8s -6s ease-in-out infinite; }
+    .gold-emblem .flare { transform-origin: 16px -12px; animation: flare-pulse 2.4s ease-in-out infinite alternate; }
+    .gold-emblem .woven-diamond { animation: shuttle 5s cubic-bezier(.45,0,.55,1) var(--delay) infinite; }
+    .gold-emblem .rising-disc { animation: sunrise 7s ease-in-out infinite alternate; }
+    .gold-emblem .dusk-wave { stroke-dasharray: 17 9 3 5; animation: tide 3s linear var(--delay) infinite; }
+    .gold-emblem .prism { animation: gold-turn 38s linear infinite; }
+    .gold-emblem .prism-face { animation: facet-light 4s linear var(--delay) infinite; }
+    .gold-emblem .foil-spark { animation: foil-pass 4s ease-in-out infinite; }
+    #cover-screen .gold-emblem { animation: crest-entry 1.6s cubic-bezier(.16,1,.3,1) both; }
+    html[data-collection="gold"] #cover-screen.opened {
+        transform: none !important;
+        clip-path: inset(50% 0 50% 0);
+        transition: clip-path .82s cubic-bezier(.7,0,.3,1), opacity .85s ease-in;
+    }
+    html[data-collection="gold"] #cover-screen:not(.opened) { clip-path: inset(0); }
+    html[data-collection="gold"] .inv-hero .gold-emblem { animation: crest-entry 1.6s .5s both; }
+    html[data-collection="gold"] .event-card.revealed { animation: gold-arrive .85s ease-out both; }
+}
+@keyframes crest-entry { from { opacity: 0; transform: scale(.65) translateY(10px); } }
+@keyframes unfurl { from { transform: scale(.66) rotate(-14deg); } to { transform: scale(1.04) rotate(7deg); } }
+@keyframes laurel-breeze { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes emerald-light { from { transform: translateY(4px); fill-opacity:.4; } to { transform: translateY(-4px); fill-opacity:1; } }
+@keyframes compass-bearing { 0%,100% { transform:rotate(-25deg); } 40% { transform:rotate(85deg); } 64% { transform:rotate(54deg); } }
+@keyframes lunar-tilt { from { transform:rotate(-8deg); } to { transform:rotate(9deg); } }
+@keyframes orbit-x { 0%,100% { transform:translateX(74px); } 50% { transform:translateX(-74px); } }
+@keyframes orbit-y { 0%,100% { transform:translateY(19px); } 50% { transform:translateY(-19px); } }
+@keyframes flare-pulse { from { opacity:.45; transform:scale(.38); } to { transform:scale(1) rotate(90deg); } }
+@keyframes shuttle { 0%,100% { transform:translateY(0); } 25% { transform:translateY(-7px) scaleX(.7); } 75% { transform:translateY(7px) scaleX(.9); } }
+@keyframes sunrise { from { transform:translateY(4px); } to { transform:translateY(-5px); } }
+@keyframes tide { to { stroke-dashoffset:-34; } }
+@keyframes facet-light { 0%,100% { fill-opacity:.15; } 24% { fill-opacity:1; } 54% { fill-opacity:.3; } }
+@keyframes foil-pass { 0%,100% { transform: translateX(-15px); opacity:0; } 50% { opacity:1; } 90% { transform:translateX(26px); opacity:0; } }
+
+/* Koleksi animasi kedua */
+html[data-theme="teratai"] .event-card { border-radius:50px 50px 0 0; }
+html[data-theme="pinisi"] .illustrated-cover::after { border:3px double var(--line); border-radius:46% 46% 0 0 / 19% 19% 0 0; }
+html[data-theme="lentera"] .illustrated-cover::after { border-inline:5px double var(--line); border-block:0; }
+html[data-theme="merak"] .illustrated-cover { background:radial-gradient(ellipse at 50% 28%,#1d6266,transparent 46%),var(--paper); }
+html[data-theme="bianglala"] .illustrated-cover::after { border:3px dotted var(--line); border-radius:36px; }
+html[data-theme="rasi"] .illustrated-cover::after { background:radial-gradient(#f1eaff70 .9px,transparent 1px) 0 0/53px 67px,radial-gradient(#e8d9ff55 .7px,transparent 1px) 0 0/91px 77px; border:0; }
+html[data-theme="deco"] :is(.illustrated-cover::after,.event-card) { border:5px double var(--line); outline:1px solid var(--line); outline-offset:4px; }
+html[data-theme="deco"] #cover-screen .cover-names { text-transform:uppercase; font-size:clamp(28px,8.4vw,40px); }
+html[data-theme="kupu"] .illustrated-cover::after { border-radius:50% 50% 0 0 / 24% 24% 0 0; }
+html[data-theme="arunika"] #cover-screen .illustrated-cover { background:linear-gradient(170deg,#231c40,#793449 51%,#402238); }
+html[data-theme="lonceng"] .illustrated-cover::after { border-radius:110px 110px 0 0; border:4px double var(--line); }
+.gold-emblem .fair-seat { transform-origin:0 0; }
+.gold-emblem .lotus-petal { transform-origin:0 21px; }
+.gold-emblem .lotus-ring,.gold-emblem .fan-feather { transform-origin:0 31px; }
+.gold-emblem .clapper { transform-origin:0 36px; }
+@media (prefers-reduced-motion:no-preference) {
+    .gold-emblem .lotus-petal { animation:lotus-open 4.8s ease-in-out var(--delay) infinite alternate; }
+    .gold-emblem .lotus-ring { animation:lotus-water 4.5s linear var(--delay) infinite; }
+    .gold-emblem .sailing { animation:sail 4s ease-in-out infinite alternate; }
+    .gold-emblem .lantern { animation:swing 3.4s ease-in-out var(--delay) infinite alternate; }
+    .gold-emblem .lamp { animation:lamp-light 2s ease-in-out infinite alternate; }
+    .gold-emblem .fan-feather { animation:merak-fan 4s ease-in-out var(--delay) infinite alternate; }
+    .gold-emblem .fair-wheel { animation:gold-turn 22s linear infinite; }
+    .gold-emblem .fair-seat { animation:gold-turn 22s linear infinite reverse; }
+    .gold-emblem .planet { animation:gold-turn var(--period) linear var(--delay) infinite; }
+    .gold-emblem .deco-arch { stroke-dasharray:360; animation:deco-line 6s ease-in-out var(--delay) infinite; }
+    .gold-emblem .lace-wing { animation:lace-wing 1.45s ease-in-out infinite alternate; }
+    .gold-emblem .butterfly { animation:float-wing 4s ease-in-out infinite alternate; }
+    .gold-emblem .dawn { animation:daybreak 7s ease-in-out infinite alternate; }
+    .gold-emblem .ridge { animation:ridge 6s ease-in-out var(--delay) infinite alternate; }
+    .gold-emblem .wedding-bell { animation:ring-bell 2.4s ease-in-out infinite; }
+    .gold-emblem .clapper { animation:swing 1.2s ease-in-out infinite alternate-reverse; }
+}
+@keyframes lotus-open { from { transform:scale(.72,.9); } to { transform:scale(1.14,1.05); } }
+@keyframes lotus-water { from { opacity:.9; transform:scale(.25); } to { opacity:0; transform:scale(1.15); } }
+@keyframes sail { from { transform:translate(-10px,2px) rotate(-4deg); } to { transform:translate(10px,-4px) rotate(3deg); } }
+@keyframes swing { from { transform:rotate(-8deg); } to { transform:rotate(8deg); } }
+@keyframes lamp-light { from { fill-opacity:.32; } to { fill-opacity:1; } }
+@keyframes merak-fan { from { transform:scale(.86,.76); } to { transform:scale(1); } }
+@keyframes deco-line { 0%,100% { stroke-dashoffset:310; opacity:.4; } 40%,70% { stroke-dashoffset:0; opacity:1; } }
+@keyframes lace-wing { from { transform:scaleX(.42); } to { transform:scaleX(1.12); } }
+@keyframes float-wing { from { transform:translate(-6px,6px) rotate(-6deg); } to { transform:translate(6px,-5px) rotate(6deg); } }
+@keyframes daybreak { from { transform:translateY(5px); } to { transform:translateY(-25px); } }
+@keyframes ridge { from { transform:translateX(-11px); } to { transform:translateX(11px); } }
+@keyframes ring-bell { 0%,100% { transform:rotate(-5deg); } 50% { transform:rotate(-29deg); } }

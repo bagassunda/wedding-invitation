@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\GuestImport;
 use App\Models\EventSetting;
 use App\Models\Guest;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
+use Illuminate\Support\Facades\DB;
 
 class GuestGeneratorController extends Controller
 {
@@ -15,17 +17,21 @@ class GuestGeneratorController extends Controller
     public function index(Request $request, ?string $slug = null)
     {
         $eventSlug = $slug ?? $request->input('event');
-        $setting = EventSetting::getSettings($eventSlug);
-        $allEvents = EventSetting::where('is_active', true)->orderBy('client_name')->get();
+        $setting = $eventSlug === null
+            ? EventSetting::getSettings()
+            : EventSetting::where('slug', $eventSlug)->firstOrFail();
+        $allEvents = $request->routeIs('admin.generator.index')
+            ? EventSetting::where('is_active', true)->orWhereKey($setting->id)->orderBy('client_name')->get()
+            : null;
         $groups = ['VIP', 'Keluarga', 'Teman Dekat', 'Teman Kantor', 'Sahabat', 'Umum'];
-        
+
         $query = Guest::where('event_id', $setting->id);
 
         if ($request->filled('search')) {
             $search = $request->input('search');
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'ilike', "%{$search}%")
-                  ->orWhere('phone', 'like', "%{$search}%");
+                    ->orWhere('phone', 'like', "%{$search}%");
             });
         }
 
@@ -54,8 +60,8 @@ class GuestGeneratorController extends Controller
         ]);
 
         $eventSlug = $slug ?? $request->input('event');
-        $setting = !empty($validated['event_id']) 
-            ? EventSetting::find($validated['event_id']) 
+        $setting = ! empty($validated['event_id'])
+            ? EventSetting::find($validated['event_id'])
             : EventSetting::getSettings($eventSlug);
 
         $eventId = $setting->id;
@@ -108,110 +114,75 @@ class GuestGeneratorController extends Controller
     }
 
     /**
-     * Generate batch guest invitation links from multiline text or uploaded CSV.
+     * Generate batch guest invitation links from text or a guest file.
      */
-    public function generateBatch(Request $request, ?string $slug = null)
+    public function generateBatch(Request $request, GuestImport $import, ?string $slug = null): JsonResponse
     {
-        $eventSlug = $slug ?? $request->input('event');
-        $setting = $request->filled('event_id')
-            ? EventSetting::find($request->input('event_id'))
-            : EventSetting::getSettings($eventSlug);
-
-        $eventId = $setting->id;
-        $defaultGroup = $request->input('default_group', 'Umum');
-        $defaultPax = (int)$request->input('default_pax', 1);
-        $generatedList = [];
-        $createdCount = 0;
-        $updatedCount = 0;
-
-        // 1. Cek jika input via file upload (CSV / TXT)
-        if ($request->hasFile('batch_file') && $request->file('batch_file')->isValid()) {
-            $file = $request->file('batch_file');
-            $content = file_get_contents($file->getRealPath());
-            $lines = preg_split('/\r\n|\r|\n/', $content);
-        } 
-        // 2. Cek jika input via textarea teks
-        elseif ($request->filled('raw_batch_text')) {
-            $lines = preg_split('/\r\n|\r|\n/', $request->input('raw_batch_text'));
-        } else {
-            return response()->json([
-                'success' => false,
-                'message' => 'Harap isi teks nama tamu atau unggah file CSV.',
-            ], 422);
-        }
-
-        foreach ($lines as $lineIndex => $line) {
-            $line = trim($line);
-            if (empty($line)) continue;
-
-            // Abaikan header jika ada di baris pertama
-            if ($lineIndex === 0 && (stripos($line, 'nama') !== false || stripos($line, 'name') !== false)) {
-                continue;
-            }
-
-            // Parse kolom: pemisah koma, titik koma, atau tab
-            $delimiter = str_contains($line, ';') ? ';' : (str_contains($line, "\t") ? "\t" : ',');
-            $cols = str_getcsv($line, $delimiter);
-
-            $name = trim($cols[0] ?? '');
-            if (empty($name)) continue;
-
-            $phone = !empty($cols[1]) ? trim($cols[1]) : null;
-            $group = !empty($cols[2]) ? trim($cols[2]) : $defaultGroup;
-            $pax = (!empty($cols[3]) && is_numeric($cols[3])) ? (int)$cols[3] : $defaultPax;
-            $notes = !empty($cols[4]) ? trim($cols[4]) : null;
-
-            $guest = Guest::where('event_id', $eventId)->where('name', $name)->first();
-            if ($guest) {
-                $guest->update([
-                    'phone' => $phone ?? $guest->phone,
-                    'group' => $group ?? $guest->group,
-                    'pax' => $pax > 0 ? $pax : $guest->pax,
-                    'notes' => $notes ?? $guest->notes,
-                ]);
-                $updatedCount++;
-            } else {
-                $guest = Guest::create([
-                    'event_id' => $eventId,
-                    'name' => $name,
-                    'phone' => $phone,
-                    'group' => $group,
-                    'pax' => $pax > 0 ? $pax : 1,
-                    'status' => 'pending',
-                    'notes' => $notes,
-                ]);
-                $createdCount++;
-            }
-
-            $generatedList[] = [
-                'id' => $guest->id,
-                'event_id' => $guest->event_id,
-                'name' => $guest->name,
-                'group' => $guest->group,
-                'phone' => $guest->phone ?? '-',
-                'pax' => $guest->pax,
-                'status' => $guest->status,
-                'invitation_url' => $guest->invitation_url,
-                'whatsapp_text' => $guest->whatsapp_share_text,
-                'whatsapp_link' => $guest->whatsapp_direct_link,
-            ];
-        }
-
-        if (count($generatedList) === 0) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Tidak ada data nama tamu yang valid ditemukan.',
-            ], 422);
-        }
-
-        return response()->json([
-            'success' => true,
-            'message' => "Berhasil memproses " . count($generatedList) . " tamu ({$createdCount} tamu baru, {$updatedCount} diperbarui).",
-            'total_processed' => count($generatedList),
-            'created_count' => $createdCount,
-            'updated_count' => $updatedCount,
-            'guests' => $generatedList,
+        $request->validate([
+            'event_id' => 'nullable|integer',
+            'event' => 'nullable|string',
+            'batch_file' => 'nullable|required_without:raw_batch_text|file|max:2048|extensions:xlsx,csv,txt',
+            'raw_batch_text' => 'nullable|required_without:batch_file|string',
+            'default_group' => 'nullable|string|max:50',
+            'default_pax' => 'nullable|integer|min:1|max:10',
+        ], [
+            'batch_file.max' => 'Ukuran file maksimal 2 MB.',
+            'batch_file.extensions' => 'Pilih file .xlsx, .csv atau .txt.',
+            'batch_file.required_without' => 'Isi daftar tamu atau unggah file.',
         ]);
+
+        $eventSlug = $slug ?? $request->input('event');
+        $setting = $eventSlug || $request->filled('event_id')
+            ? EventSetting::query()->when($eventSlug, fn ($query) => $query->where('slug', $eventSlug))
+                ->when($request->filled('event_id'), fn ($query) => $query->whereKey($request->integer('event_id')))->firstOrFail()
+            : EventSetting::getSettings();
+        $rows = $import->read($request->file('batch_file'), $request->input('raw_batch_text'));
+        $defaultGroup = $request->input('default_group');
+        $defaultPax = $request->input('default_pax');
+
+        return DB::transaction(function () use ($rows, $setting, $defaultGroup, $defaultPax): JsonResponse {
+            $generatedList = [];
+            $createdCount = 0;
+            $updatedCount = 0;
+            foreach ($rows as $row) {
+                $guest = Guest::firstOrNew(['event_id' => $setting->id, 'name' => $row['name']]);
+                if ($guest->exists) {
+                    $updatedCount++;
+                } else {
+                    $guest->status = 'pending';
+                    $createdCount++;
+                }
+                $guest->fill([
+                    'phone' => $row['phone'] ?? $guest->phone,
+                    'group' => $row['group'] ?? $defaultGroup ?? $guest->group ?? 'Umum',
+                    'pax' => $row['pax'] ?? $defaultPax ?? $guest->pax ?? 1,
+                    'notes' => $row['notes'] ?? $guest->notes,
+                ])->save();
+                $guest->setRelation('event', $setting);
+
+                $generatedList[] = [
+                    'id' => $guest->id,
+                    'event_id' => $guest->event_id,
+                    'name' => $guest->name,
+                    'group' => $guest->group,
+                    'phone' => $guest->phone ?? '-',
+                    'pax' => $guest->pax,
+                    'status' => $guest->status,
+                    'invitation_url' => $guest->invitation_url,
+                    'whatsapp_text' => $guest->whatsapp_share_text,
+                    'whatsapp_link' => $guest->whatsapp_direct_link,
+                ];
+            }
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Berhasil memproses '.count($generatedList)." tamu ({$createdCount} tamu baru, {$updatedCount} diperbarui).",
+                'total_processed' => count($generatedList),
+                'created_count' => $createdCount,
+                'updated_count' => $updatedCount,
+                'guests' => $generatedList,
+            ]);
+        });
     }
 
     /**
@@ -221,22 +192,28 @@ class GuestGeneratorController extends Controller
     {
         $eventSlug = $slug ?? $request->input('event');
         $setting = EventSetting::getSettings($eventSlug);
+        if ($request->query('format') === 'xlsx') {
+            return response()->download(resource_path('template-tamu.xlsx'), "template_tamu_{$setting->slug}.xlsx", [
+                'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            ]);
+        }
+
         $filename = "template_tamu_{$setting->slug}.csv";
 
         $headers = [
-            "Content-Type" => "text/csv; charset=UTF-8",
-            "Content-Disposition" => "attachment; filename=\"{$filename}\"",
-            "Pragma" => "no-cache",
-            "Cache-Control" => "must-revalidate, post-check=0, pre-check=0",
-            "Expires" => "0"
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+            'Pragma' => 'no-cache',
+            'Cache-Control' => 'must-revalidate, post-check=0, pre-check=0',
+            'Expires' => '0',
         ];
 
-        $callback = function() {
+        $callback = function () {
             $file = fopen('php://output', 'w');
-            fputs($file, "\xEF\xBB\xBF");
+            fwrite($file, "\xEF\xBB\xBF");
 
             // Header Kolom
-            fputcsv($file, ['Nama_Tamu', 'Nomor_WhatsApp', 'Kategori', 'Jumlah_Pax', 'Catatan']);
+            fputcsv($file, ['Nama_Tamu', 'Nomor_WhatsApp', 'Kategori', 'Jumlah_Pax', 'Catatan'], escape: '');
 
             // Contoh Data Tamu
             $examples = [
@@ -248,7 +225,7 @@ class GuestGeneratorController extends Controller
             ];
 
             foreach ($examples as $row) {
-                fputcsv($file, $row);
+                fputcsv($file, $row, escape: '');
             }
 
             fclose($file);
@@ -264,19 +241,19 @@ class GuestGeneratorController extends Controller
     {
         $eventSlug = $slug ?? $request->input('event');
         $setting = EventSetting::getSettings($eventSlug);
-        $filename = "daftar_link_undangan_{$setting->slug}_" . date('Y-m-d_His') . ".csv";
+        $filename = "daftar_link_undangan_{$setting->slug}_".date('Y-m-d_His').'.csv';
 
         $headers = [
-            "Content-Type" => "text/csv; charset=UTF-8",
-            "Content-Disposition" => "attachment; filename=\"{$filename}\"",
-            "Pragma" => "no-cache",
-            "Cache-Control" => "must-revalidate, post-check=0, pre-check=0",
-            "Expires" => "0"
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+            'Pragma' => 'no-cache',
+            'Cache-Control' => 'must-revalidate, post-check=0, pre-check=0',
+            'Expires' => '0',
         ];
 
-        $callback = function() use ($setting) {
+        $callback = function () use ($setting) {
             $file = fopen('php://output', 'w');
-            fputs($file, "\xEF\xBB\xBF");
+            fwrite($file, "\xEF\xBB\xBF");
 
             // Header Kolom CSV
             fputcsv($file, ['ID', 'Nama Tamu', 'Kategori', 'Nomor WhatsApp', 'Pax', 'Status RSVP', 'Link Undangan', 'Teks Share WhatsApp']);

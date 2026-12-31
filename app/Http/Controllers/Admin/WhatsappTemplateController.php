@@ -3,27 +3,32 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\PricingPackage;
 use App\Models\PromoSetting;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class WhatsappTemplateController extends Controller
 {
     /**
      * Display WhatsApp order template management page.
      */
-    public function index()
+    public function index(): View
     {
         $promoSettings = PromoSetting::getSettings();
         $template = $promoSettings->getOrderTemplate();
         $whatsappNumber = $promoSettings->whatsapp_number;
 
-        return view('admin.whatsapp_template.index', compact('promoSettings', 'template', 'whatsappNumber'));
+        $packages = PricingPackage::collectionPrices();
+
+        return view('admin.whatsapp_template.index', compact('promoSettings', 'template', 'whatsappNumber', 'packages'));
     }
 
     /**
      * Update the WhatsApp order message template.
      */
-    public function update(Request $request)
+    public function update(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'whatsapp_order_template' => 'required|string|max:5000',
@@ -38,7 +43,7 @@ class WhatsappTemplateController extends Controller
     /**
      * Reset the WhatsApp template to default format.
      */
-    public function reset()
+    public function reset(): RedirectResponse
     {
         $promoSettings = PromoSetting::getSettings();
         $promoSettings->update([

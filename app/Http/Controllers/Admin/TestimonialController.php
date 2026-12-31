@@ -3,10 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\PricingPackage;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Schema;
 
 class TestimonialController extends Controller
 {
@@ -15,10 +16,11 @@ class TestimonialController extends Controller
      */
     public function index(Request $request)
     {
+        $packages = PricingPackage::orderBy('order_position')->orderBy('id')->get();
         $status = $request->input('status', 'all');
 
         try {
-            if (!Schema::hasTable('testimonials')) {
+            if (! Schema::hasTable('testimonials')) {
                 $testimonials = new LengthAwarePaginator([], 0, 15);
                 $stats = [
                     'total' => 0,
@@ -26,7 +28,8 @@ class TestimonialController extends Controller
                     'pending' => 0,
                     'featured' => 0,
                 ];
-                return view('admin.testimonials.index', compact('testimonials', 'stats', 'status'));
+
+                return view('admin.testimonials.index', compact('testimonials', 'stats', 'status', 'packages'));
             }
 
             $query = Testimonial::query();
@@ -67,7 +70,7 @@ class TestimonialController extends Controller
             ];
         }
 
-        return view('admin.testimonials.index', compact('testimonials', 'stats', 'status'));
+        return view('admin.testimonials.index', compact('testimonials', 'stats', 'status', 'packages'));
     }
 
     /**
@@ -86,8 +89,8 @@ class TestimonialController extends Controller
             'is_featured' => 'nullable|boolean',
         ]);
 
-        $validated['is_approved'] = $request->has('is_approved');
-        $validated['is_featured'] = $request->has('is_featured');
+        $validated['is_approved'] = $request->boolean('is_approved');
+        $validated['is_featured'] = $request->boolean('is_featured');
 
         Testimonial::create($validated);
 
@@ -110,8 +113,8 @@ class TestimonialController extends Controller
             'is_featured' => 'nullable|boolean',
         ]);
 
-        $validated['is_approved'] = $request->has('is_approved');
-        $validated['is_featured'] = $request->has('is_featured');
+        $validated['is_approved'] = $request->boolean('is_approved');
+        $validated['is_featured'] = $request->boolean('is_featured');
 
         $testimonial->update($validated);
 
@@ -124,10 +127,11 @@ class TestimonialController extends Controller
     public function toggleApproval(Testimonial $testimonial)
     {
         $testimonial->update([
-            'is_approved' => !$testimonial->is_approved,
+            'is_approved' => ! $testimonial->is_approved,
         ]);
 
         $statusText = $testimonial->is_approved ? 'disetujui & ditampilkan di web' : 'disembunyikan (pending)';
+
         return back()->with('success', "Status testimoni '{$testimonial->names}' berhasil diubah menjadi {$statusText}.");
     }
 
@@ -137,10 +141,11 @@ class TestimonialController extends Controller
     public function toggleFeatured(Testimonial $testimonial)
     {
         $testimonial->update([
-            'is_featured' => !$testimonial->is_featured,
+            'is_featured' => ! $testimonial->is_featured,
         ]);
 
         $statusText = $testimonial->is_featured ? 'dijadikan sorotan utama' : 'dihapus dari sorotan utama';
+
         return back()->with('success', "Testimoni '{$testimonial->names}' berhasil {$statusText}.");
     }
 

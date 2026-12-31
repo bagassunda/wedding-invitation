@@ -58,7 +58,7 @@
                     @foreach($events as $ev)
                         <div 
                             class="dash-combobox-item" 
-                            data-search="{{ strtolower($ev->client_code . ' ' . $ev->client_name . ' ' . $ev->groom_nickname . ' ' . $ev->bride_nickname . ' ' . $ev->slug) }}"
+                            data-search="{{ strtolower($ev->client_code . ' ' . $ev->client_name . ' ' . $ev->groom_nickname . ' ' . $ev->bride_nickname . ' ' . $ev->slug . ' ' . $ev->theme_label) }}"
                             data-url="{{ route('admin.dashboard', ['event_id' => $ev->id]) }}"
                             onclick="selectDashComboboxItem('{{ route('admin.dashboard', ['event_id' => $ev->id]) }}')"
                             style="padding: 0.65rem 0.85rem; border-bottom: 1px solid #f1f5f9; cursor: pointer; {{ $selectedEvent && $selectedEvent->id === $ev->id ? 'background: #eef2ff;' : '' }}"
@@ -75,7 +75,7 @@
                                 {{ $ev->client_name }}
                             </div>
                             <div style="font-size: 0.75rem; color: #64748b; display: flex; justify-content: space-between; margin-top: 0.1rem;">
-                                <span>{{ $ev->groom_nickname }} &amp; {{ $ev->bride_nickname }}</span>
+                                <span>{{ $ev->groom_nickname }} &amp; {{ $ev->bride_nickname }} &bull; {{ $ev->theme_label }}</span>
                                 <span style="color: #c59b4e;">/{{ $ev->slug }}</span>
                             </div>
                         </div>
@@ -115,14 +115,14 @@
                     {{ $selectedEvent->groom_nickname }} & {{ $selectedEvent->bride_nickname }}'s Wedding
                 </h2>
                 <p style="color: #e0e7ff; font-size: 0.925rem; margin: 0;">
-                    🗓️ Tanggal: <strong>{{ \Carbon\Carbon::parse($selectedEvent->wedding_date)->translatedFormat('l, d F Y') }}</strong> &bull; 📍 Lokasi: {{ $selectedEvent->akad_location }}
+                    🗓️ Tanggal: <strong>{{ \Carbon\Carbon::parse($selectedEvent->wedding_date)->translatedFormat('l, d F Y') }}</strong> &bull; 🎨 Tema: <strong>{{ $selectedEvent->theme_label }}</strong> &bull; 📍 Lokasi: {{ $selectedEvent->akad_location }}
                 </p>
             </div>
             <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
                 <a href="{{ route('admin.guests.create', ['event_id' => $selectedEvent->id]) }}" class="btn" style="background: #fff; color: #4f46e5; font-weight: 600; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
                     ➕ Tambah Tamu
                 </a>
-                <a href="{{ url('/generator/' . $selectedEvent->slug) }}" target="_blank" class="btn" style="background: rgba(255,255,255,0.2); color: #fff; font-weight: 600; border: 1px solid rgba(255,255,255,0.4);">
+                <a href="{{ route('admin.generator.index', $selectedEvent->slug) }}" target="_blank" class="btn" style="background: rgba(255,255,255,0.2); color: #fff; font-weight: 600; border: 1px solid rgba(255,255,255,0.4);">
                     ✨ Studio Generator
                 </a>
                 <a href="{{ url('/' . $selectedEvent->slug) }}" target="_blank" class="btn" style="background: rgba(255,255,255,0.2); color: #fff; font-weight: 600; border: 1px solid rgba(255,255,255,0.4);">
@@ -225,11 +225,11 @@
             <table class="table">
                 <thead>
                     <tr>
-                        <th>Kode</th>
-                        <th>Nama Klien / Pasangan</th>
-                        <th>Tanggal Acara</th>
-                        <th>Jumlah Tamu</th>
-                        <th>Ucapan</th>
+                        <th class="sortable">Kode</th>
+                        <th class="sortable">Nama Klien / Pasangan</th>
+                        <th class="sortable">Tanggal Acara</th>
+                        <th class="sortable">Jumlah Tamu</th>
+                        <th class="sortable">Ucapan</th>
                         <th>Link Generator Klien</th>
                         <th>Halaman Undangan</th>
                         <th style="text-align: right;">Aksi</th>
@@ -245,7 +245,7 @@
                             </td>
                             <td>
                                 <strong>{{ $eventItem->client_name }}</strong>
-                                <br><small style="color: #64748b;">{{ $eventItem->groom_nickname }} & {{ $eventItem->bride_nickname }}</small>
+                                <br><small style="color: #64748b;">{{ $eventItem->groom_nickname }} & {{ $eventItem->bride_nickname }} &bull; 🎨 {{ $eventItem->theme_label }}</small>
                             </td>
                             <td>{{ \Carbon\Carbon::parse($eventItem->wedding_date)->format('d M Y') }}</td>
                             <td>
@@ -300,10 +300,10 @@
             <table class="table">
                 <thead>
                     <tr>
-                        <th>Nama Tamu</th>
-                        @if(!$selectedEvent) <th>Klien</th> @endif
-                        <th>Kategori</th>
-                        <th>Status</th>
+                        <th class="sortable">Nama Tamu</th>
+                        @if(!$selectedEvent) <th class="sortable">Klien</th> @endif
+                        <th class="sortable">Kategori</th>
+                        <th class="sortable">Status</th>
                         <th>Link</th>
                     </tr>
                 </thead>

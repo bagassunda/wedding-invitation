@@ -1,0 +1,106 @@
+/* Kartu katalog dan tata letak sampul */
+.theme-card:is([data-cover="photo"], [data-cover="sketch"]) .banner > svg { order:-1; width:52px; height:52px; }
+.theme-card[data-cover="emblem"] .banner .gold-emblem { width:162px; height:81px; }
+.theme-card[data-cover="emblem"] .banner .names { font-size:28px; }
+.theme-card:is([data-design="catur"],[data-design="tiket"],[data-design="majalah"]) .banner .names {
+    font:700 25px/1.2 Arial,sans-serif; text-transform:uppercase; letter-spacing:-.05em;
+}
+.theme-card:is([data-design="hati"],[data-design="kamelia"],[data-design="polaroid"],[data-design="buku"]) .names { font-style:italic; }
+.theme-card:is([data-design="perangko"],[data-design="tiket"]) .banner { outline:2px dashed; outline-offset:-12px; }
+.theme-card:is([data-design="puncak"],[data-design="pasir"],[data-design="buluh"]) .banner > svg { order:1; }
+.theme-card[data-design="linen"] .banner { outline:4px double; outline-offset:-14px; }
+.theme-card[data-design="perangko"] .names { font:22px/1.2 monospace; }
+html[data-cover="photo"] #cover-screen .cover-art { order:-1; width:85%; }
+html[data-cover="photo"] .cover-art img { height:clamp(115px,29svh,306px); object-position:50% 43%; }
+html[data-cover="photo"] #cover-screen .illustrated-cover { gap:14px; padding-block:28px; }
+html[data-cover="photo"] #cover-screen .cover-names { line-height:1.18; font-size:clamp(29px,9vw,44px); }
+html[data-cover="sketch"] .cover-art { order:-1; }
+html[data-cover="sketch"] .cover-art svg { width:min(152px,19svh); stroke-width:1; }
+html:is([data-cover="sketch"],[data-cover="photo"],[data-cover="emblem"]) .illustrated-cover::after {
+    position:absolute; inset:12px; pointer-events:none; content:""; z-index:-1; border:1px solid var(--line);
+}
+html:is([data-cover="sketch"],[data-cover="photo"],[data-cover="emblem"]) .inv-hero .ornament svg { width:62px; height:auto; }
+html[data-cover="photo"] .gallery-grid button:nth-child(5n+1) { grid-column:1/-1; aspect-ratio:1.65; }
+html[data-cover="emblem"] .illustrated-cover { background-image:radial-gradient(ellipse at 50% 25%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 58%); }
+html[data-cover="emblem"] .btn-open-cover { border-radius:40px; }
+html[data-cover="emblem"] .sec-head .title { color:var(--accent); }
+html[data-cover="emblem"] .gallery-grid button { border:1px solid var(--line); padding:3px; }
+
+/* Bronze */
+html[data-theme="daisy"] .illustrated-cover::after { border-radius:48% 48% 10px 10px / 22% 22% 10px 10px; border:2px solid #d6a83e; }
+html[data-theme="daisy"] .cover-art svg { fill:white; stroke:#b97c10; }
+html[data-theme="daisy"] :is(.event-card,.btn-open-cover) { border-radius:40px; }
+html[data-theme="puncak"] .illustrated-cover .cover-art { order:2; }
+html[data-theme="puncak"] .cover-art svg { width:min(72vw,26svh); stroke-width:.55; }
+html[data-theme="puncak"] .illustrated-cover { background-image:linear-gradient(transparent 48%,#bfd6cd 95%); }
+html[data-theme="puncak"] .event-card { border:0; border-top:3px double; text-align:left; }
+html[data-theme="perangko"] #cover-screen .cover-art { padding:10px; background:white; border:5px dotted var(--paper); transform:rotate(-3deg); box-shadow:2px 4px 14px #27171425; }
+html[data-theme="perangko"] .cover-art::after { content:""; position:absolute; inset:auto -14px -15px auto; width:73px; aspect-ratio:1; background:var(--motif) center/contain; border:3px double var(--accent); border-radius:50%; transform:rotate(22deg); }
+html[data-theme="perangko"] :is(.event-card,.illustrated-cover::after) { border:1px dashed var(--accent); }
+html[data-theme="perangko"] .cover-date { font-family:monospace; }
+html[data-theme="linen"] .illustrated-cover { background-image:linear-gradient(115deg,transparent 50%,#89774816 50.2%,transparent 52%); }
+html[data-theme="linen"] .cover-art svg { width:min(24vw,13svh); }
+html[data-theme="linen"] :is(.illustrated-cover::after,.event-card) { border:4px double var(--line); }
+html[data-theme="linen"] .cover-names .amp { display:block; font-size:.6em; }
+html[data-theme="kincir"] .illustrated-cover::after { border:0; background:repeating-conic-gradient(#b84a5f19 0 25%,transparent 0 50%) center/32px 32px; mask-image:linear-gradient(black,transparent 27%,transparent 73%,black); }
+html[data-theme="kincir"] .cover-art svg { fill:#e897a5; transform:rotate(12deg); }
+html[data-theme="kincir"] .event-card { box-shadow:5px 5px var(--accent); }
+html[data-theme="pasir"] .cover-art svg { fill:#f6d5ad; }
+html[data-theme="pasir"] :is(.illustrated-cover::after,.event-card) { border-radius:46% 46% 0 0 / 14% 14% 0 0; border:3px double var(--line); }
+html[data-theme="pasir"] .cover-names { letter-spacing:.04em; }
+html[data-theme="catur"] .illustrated-cover::after, html[data-theme="catur"] .inv-hero::before {
+    content:"";display:block; height:24px; inset:0 0 auto; background:repeating-conic-gradient(var(--accent) 0 25%,transparent 0 50%) center/24px 24px; border:0;
+}
+html[data-theme="catur"] #cover-screen .cover-art img { height:min(54vw,29svh); width:auto; aspect-ratio:1; box-shadow:8px 8px var(--accent); }
+html[data-theme="catur"] :is(.cover-names,.hero-names,.sec-head .title) { font-weight:700; text-transform:uppercase; letter-spacing:-.05em; }
+html[data-theme="merpati"] .illustrated-cover::after { border-radius:48%; outline:4px double var(--line); outline-offset:5px; }
+html[data-theme="merpati"] .cover-art svg { fill:#fff; }
+html[data-theme="merpati"] .event-card { border-radius:90px 90px 0 0; padding-top:52px; }
+html[data-theme="buluh"] #cover-screen .illustrated-cover { padding-inline:12%; text-align:left; }
+html[data-theme="buluh"] #cover-screen .cover-inner { align-items:start; }
+html[data-theme="buluh"] .illustrated-cover::after { border:none; width:9%; background:var(--motif) center/36px; }
+html[data-theme="buluh"] #cover-screen .cover-art { width:100%; order:1; }
+html[data-theme="buluh"] .event-card { border-inline-start:5px solid var(--accent); text-align:left; }
+html[data-theme="hati"] .illustrated-cover { background-image:repeating-linear-gradient(transparent 0 30px,#a34b3a17 30px 31px); }
+html[data-theme="hati"] .cover-art svg { transform:rotate(-12deg); width:min(35vw,15svh); }
+html[data-theme="hati"] :is(.cover-names,.hero-names) { transform:rotate(-3deg); color:var(--accent); }
+html[data-theme="hati"] .event-card { border:0; border-bottom:2px dashed var(--accent); }
+
+/* Silver */
+html[data-theme="polaroid"] #cover-screen .cover-art { background:#fff; padding:10px 10px 33px; transform:rotate(-4deg); box-shadow:0 6px 20px #33241530; width:76%; }
+html[data-theme="polaroid"] .cover-art::before { content:""; position:absolute; top:-10px; width:32%; height:24px; transform:rotate(7deg); background:#b3986270; }
+html[data-theme="polaroid"] .gallery-grid button { border:7px solid white; border-bottom-width:16px; transform:rotate(-2deg); }
+html[data-theme="polaroid"] .gallery-grid button:nth-child(even) { transform:rotate(3deg); }
+html[data-theme="majalah"] #cover-screen .cover-art { order:2; width:100%; }
+html[data-theme="majalah"] .illustrated-cover::after { border:none; }
+html[data-theme="majalah"] .cover-kicker::before { content:"VOL. 01   /   "; color:var(--accent); }
+html[data-theme="majalah"] :is(.cover-names,.hero-names,.sec-head .title) { text-transform:uppercase; letter-spacing:-.055em; border-block:1px solid; }
+html[data-theme="majalah"] .event-card { text-align:left; border:0; border-left:2px solid; }
+html[data-theme="tiket"] #cover-screen .cover-art { position:relative; width:100%; border-block:2px dashed; padding-block:12px; }
+html[data-theme="tiket"] .cover-art img { height:min(24svh,200px); }
+html[data-theme="tiket"] .cover-art::after { content:"A01  /  A02"; position:absolute; bottom:12px; right:0; background:var(--paper); padding:5px 11px; letter-spacing:.2em; font:13px monospace; }
+html[data-theme="tiket"] .cover-names { text-transform:uppercase; }
+html[data-theme="tiket"] .event-card { border-block:2px dashed; border-inline:0; }
+html[data-theme="buku"] .illustrated-cover::after { border-left:6px double var(--line); }
+html[data-theme="buku"] .illustrated-cover::before { content:""; position:absolute; right:11%; top:0; width:25px; height:12%; background:var(--accent); clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%); z-index:1; }
+html[data-theme="buku"] #cover-screen .cover-art { order:1; width:68%; border:4px double; padding:4px; }
+html[data-theme="buku"] :is(.cover-names,.hero-names,.sec-head .title) { font-style:italic; }
+html[data-theme="kamelia"] #cover-screen .cover-art { width:min(74%,27svh); position:relative; }
+html[data-theme="kamelia"] .cover-art img { border-radius:50%; outline:4px double var(--accent); outline-offset:5px; }
+html[data-theme="kamelia"] .illustrated-cover::after { border:0; background:var(--motif) center/52px; mask-image:linear-gradient(90deg,black,transparent 26% 74%,black); }
+html[data-theme="kamelia"] .event-card { border-radius:50% 50% 0 0 / 42px 42px 0 0; padding-top:48px; }
+html[data-theme="wisteria-lengkung"] #cover-screen .cover-art { border-radius:50% 50% 0 0 / 80% 80% 0 0; overflow:hidden; width:75%; }
+html[data-theme="wisteria-lengkung"] .illustrated-cover::after { background:var(--motif) top/54px repeat-x; border:0; }
+html[data-theme="wisteria-lengkung"] .gallery-grid button { border-radius:60px 60px 0 0; }
+html[data-theme="beludru"] #cover-screen .cover-art { outline:1px solid var(--accent); outline-offset:6px; border:5px double var(--accent); padding:6px; width:72%; }
+html[data-theme="beludru"] :is(.cover-art,.gallery-grid) img { filter:grayscale(1) contrast(1.15); }
+html[data-theme="beludru"] .event-card { border:4px double; }
+html[data-theme="laguna"] #cover-screen .cover-art img { height:min(28svh,55vw); width:auto; aspect-ratio:1; border-radius:50%; border:7px double var(--accent); outline:1px dashed; outline-offset:6px; }
+html[data-theme="laguna"] .cover-date { letter-spacing:.35em; }
+html[data-theme="laguna"] .event-card { border-radius:28px; border-bottom:5px solid var(--accent); }
+html[data-theme="vitra"] #cover-screen .cover-art { width:min(80%,32svh); }
+html[data-theme="vitra"] .cover-art img { clip-path:polygon(0 100%,0 35%,8% 22%,27% 10%,50% 0,73% 10%,92% 22%,100% 35%,100% 100%); }
+html[data-theme="vitra"] :is(.event-card,.illustrated-cover::after) { border:4px double var(--accent); }
+html[data-theme="kipas"] .illustrated-cover::after { background:repeating-conic-gradient(from -45deg at 50% 100%,#b54d1417 0 6deg,transparent 6deg 12deg); mask-image:linear-gradient(transparent 52%,black); }
+html[data-theme="kipas"] #cover-screen .cover-art { width:78%; padding:6px; outline:1px solid var(--accent); outline-offset:5px; border:2px solid var(--accent); }
+html[data-theme="kipas"] .event-card { box-shadow:0 6px var(--paper),0 7px var(--accent); }

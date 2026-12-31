@@ -17,37 +17,48 @@
                 @endforeach
             </select>
 
-            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama pengirim / isi doa..." class="form-control" style="width: 260px;">
+            <input type="text" name="search" data-table-search="#wishesTable" value="{{ request('search') }}" placeholder="Cari nama pengirim / isi doa..." class="form-control" style="width: 260px;">
             <button type="submit" class="btn btn-secondary btn-sm">Cari</button>
             @if(request()->hasAny(['search', 'event_id']))
                 <a href="{{ route('admin.wishes.index') }}" class="btn btn-secondary btn-sm">Reset</a>
             @endif
         </form>
 
-        <span style="font-size: 0.9rem; color: #64748b;">
-            Total: <strong>{{ $wishes->total() }}</strong> ucapan
-        </span>
+        <div style="display: flex; gap: 0.75rem; align-items: center;">
+            <button type="button" onclick="exportTableToCSV('#wishesTable', 'daftar-ucapan-doa-{{ date('Ymd') }}.csv')" class="btn btn-secondary" title="Export tabel ke file CSV / Excel">
+                <span>📥</span> Export CSV
+            </button>
+            <span style="font-size: 0.9rem; color: #64748b;">
+                Total: <strong>{{ $wishes->total() }}</strong> ucapan
+            </span>
+        </div>
     </div>
 
     <div class="table-responsive">
-        <table class="table">
+        <table id="wishesTable" class="table">
             <thead>
                 <tr>
+                    <th style="width: 40px; text-align: center;">
+                        <input type="checkbox" class="select-all-rows" title="Pilih Semua Baris" style="cursor: pointer;">
+                    </th>
                     <th style="width: 40px;">#</th>
-                    <th>Nama Pengirim</th>
+                    <th class="sortable">Nama Pengirim</th>
                     @if(!$selectedEventId || $selectedEventId === 'all')
-                        <th>Klien / Acara</th>
+                        <th class="sortable">Klien / Acara</th>
                     @endif
-                    <th>Hubungan</th>
+                    <th class="sortable">Hubungan</th>
                     <th>Pesan Ucapan & Doa</th>
-                    <th>Waktu Dikirim</th>
-                    <th>Status Tampil</th>
+                    <th class="sortable">Waktu Dikirim</th>
+                    <th class="sortable">Status Tampil</th>
                     <th style="text-align: right;">Aksi</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse($wishes as $index => $wish)
                     <tr>
+                        <td style="text-align: center;">
+                            <input type="checkbox" class="row-checkbox" value="{{ $wish->id }}" style="cursor: pointer;">
+                        </td>
                         <td>{{ $wishes->firstItem() + $index }}</td>
                         <td><strong>{{ $wish->guest_name }}</strong></td>
                         @if(!$selectedEventId || $selectedEventId === 'all')
@@ -83,7 +94,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="{{ (!$selectedEventId || $selectedEventId === 'all') ? 8 : 7 }}" style="text-align: center; padding: 3rem; color: #94a3b8;">
+                        <td colspan="{{ (!$selectedEventId || $selectedEventId === 'all') ? 9 : 8 }}" style="text-align: center; padding: 3rem; color: #94a3b8;">
                             Belum ada ucapan & doa restu yang masuk dari para tamu.
                         </td>
                     </tr>

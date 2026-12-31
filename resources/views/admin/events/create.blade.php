@@ -70,7 +70,7 @@
             </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
             <div>
                 <label class="form-label">Tanggal Pernikahan *</label>
                 <input type="date" name="wedding_date" value="{{ old('wedding_date', date('Y-m-d', strtotime('+3 months'))) }}" required class="form-control">
@@ -79,6 +79,26 @@
                 <label class="form-label">Lokasi / Gedung Resepsi</label>
                 <input type="text" name="reception_location" value="{{ old('reception_location') }}" placeholder="Grand Ballroom Hotel Aston" class="form-control">
             </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+            <label class="form-label">🎨 Tema Visual Undangan *</label>
+            <select name="theme" class="form-control" required>
+                @php
+                    $selectedTheme = \App\Models\EventSetting::normalizeTheme(old('theme', 'gold'));
+                @endphp
+                @php($collectionPrices = \App\Models\PricingPackage::collectionPrices())
+                @foreach($themeOptions as $groupName => $themes)
+                    <optgroup label="{{ $groupName }}">
+                        @foreach($themes as $themeMeta)
+                            <option value="{{ $themeMeta['key'] }}" {{ $selectedTheme === $themeMeta['key'] ? 'selected' : '' }}>
+                                {{ $themeMeta['name'] }} — {{ ucfirst($themeMeta['tier']) }} · {{ $collectionPrices->get($themeMeta['tier'])?->formatted_promo_price ?? 'Belum dijual' }}
+                            </option>
+                        @endforeach
+                    </optgroup>
+                @endforeach
+            </select>
+            <small style="color: #64748b; font-size: 0.75rem;">Tema dapat diganti kembali kapan saja melalui menu Desain &amp; Pengaturan.</small>
         </div>
 
         <div style="display: flex; justify-content: flex-end; gap: 0.75rem; border-top: 1px solid #e2e8f0; padding-top: 1.25rem;">

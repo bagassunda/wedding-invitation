@@ -12,10 +12,25 @@
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Master Stylesheet (Modular SCSS Source: resources/scss/style.scss) -->
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <style>
+        body.bg-pattern {
+            background-color: #0f1219;
+            background-image: radial-gradient(circle at 20% 20%, rgba(212, 168, 83, 0.08) 0%, transparent 45%),
+                              radial-gradient(circle at 80% 80%, rgba(212, 168, 83, 0.05) 0%, transparent 45%);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        .font-script { font-family: 'Great Vibes', cursive; }
+        .glass-card {
+            background: rgba(20, 25, 36, 0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(212, 168, 83, 0.22);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+    </style>
 </head>
 <body class="bg-pattern min-h-screen text-slate-100 flex items-center justify-center p-4 selection:bg-amber-500 selection:text-black font-sans">
     

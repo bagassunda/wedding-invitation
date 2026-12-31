@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\EventSetting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class EventController extends Controller
 {
@@ -21,12 +22,12 @@ class EventController extends Controller
             $search = trim($request->input('search'));
             $query->where(function ($q) use ($search) {
                 $q->where('client_name', 'like', "%{$search}%")
-                  ->orWhere('client_code', 'like', "%{$search}%")
-                  ->orWhere('slug', 'like', "%{$search}%")
-                  ->orWhere('groom_name', 'like', "%{$search}%")
-                  ->orWhere('groom_nickname', 'like', "%{$search}%")
-                  ->orWhere('bride_name', 'like', "%{$search}%")
-                  ->orWhere('bride_nickname', 'like', "%{$search}%");
+                    ->orWhere('client_code', 'like', "%{$search}%")
+                    ->orWhere('slug', 'like', "%{$search}%")
+                    ->orWhere('groom_name', 'like', "%{$search}%")
+                    ->orWhere('groom_nickname', 'like', "%{$search}%")
+                    ->orWhere('bride_name', 'like', "%{$search}%")
+                    ->orWhere('bride_nickname', 'like', "%{$search}%");
             });
         }
 
@@ -42,7 +43,9 @@ class EventController extends Controller
 
         // 3. Theme Filter
         if ($request->filled('theme') && $request->input('theme') !== 'all') {
-            $query->where('theme', $request->input('theme'));
+            $selectedTheme = EventSetting::normalizeTheme($request->input('theme'));
+            $aliases = EventSetting::themeAliases()[$selectedTheme] ?? [$selectedTheme];
+            $query->whereIn('theme', $aliases);
         }
 
         // 4. Sort Ordering
@@ -75,14 +78,14 @@ class EventController extends Controller
         $totalClientsCount = EventSetting::count();
         $activeClientsCount = EventSetting::where('is_active', true)->count();
         $inactiveClientsCount = EventSetting::where('is_active', false)->count();
-        $availableThemes = EventSetting::distinct()->whereNotNull('theme')->pluck('theme')->toArray();
+        $themeOptions = EventSetting::groupedThemeCatalog();
 
         return view('admin.events.index', compact(
             'events',
             'totalClientsCount',
             'activeClientsCount',
             'inactiveClientsCount',
-            'availableThemes'
+            'themeOptions'
         ));
     }
 
@@ -91,7 +94,9 @@ class EventController extends Controller
      */
     public function create()
     {
-        return view('admin.events.create');
+        $themeOptions = EventSetting::groupedThemeCatalog();
+
+        return view('admin.events.create', compact('themeOptions'));
     }
 
     /**
@@ -102,6 +107,7 @@ class EventController extends Controller
         $validated = $request->validate([
             'client_name' => 'required|string|max:255',
             'slug' => 'required|string|max:100|unique:event_settings,slug',
+            'theme' => ['nullable', 'string', Rule::in(EventSetting::validThemeKeys())],
             'groom_name' => 'required|string|max:255',
             'groom_nickname' => 'required|string|max:100',
             'groom_parents' => 'nullable|string|max:255',
@@ -116,21 +122,21 @@ class EventController extends Controller
         ]);
 
         $count = EventSetting::count() + 1;
-        $clientCode = 'CL-' . str_pad($count, 3, '0', STR_PAD_LEFT);
+        $clientCode = 'CL-'.str_pad((string) $count, 3, '0', STR_PAD_LEFT);
 
         $defaultGallery = [
             [
                 'url' => 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format&fit=crop&q=80',
-                'caption' => 'Momen Sakral'
+                'caption' => 'Momen Sakral',
             ],
             [
                 'url' => 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&auto=format&fit=crop&q=80',
-                'caption' => 'Janji Suci'
+                'caption' => 'Janji Suci',
             ],
             [
                 'url' => 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&auto=format&fit=crop&q=80',
-                'caption' => 'Senyuman Bahagia'
-            ]
+                'caption' => 'Senyuman Bahagia',
+            ],
         ];
 
         $event = EventSetting::create([
@@ -158,7 +164,7 @@ class EventController extends Controller
             'bank_name' => $validated['bank_name'] ?? 'BCA',
             'bank_account' => $validated['bank_account'] ?? '1234567890',
             'bank_holder' => $validated['bank_holder'] ?? $validated['bride_nickname'],
-            'theme' => 'gold',
+            'theme' => EventSetting::normalizeTheme($validated['theme'] ?? 'gold'),
             'animation_effect' => 'petals',
             'particle_density' => 35,
             'cover_photo_url' => 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&auto=format&fit=crop&q=80',
@@ -174,7 +180,9 @@ class EventController extends Controller
      */
     public function edit(EventSetting $event)
     {
-        return view('admin.events.edit', compact('event'));
+        $themeOptions = EventSetting::groupedThemeCatalog();
+
+        return view('admin.events.edit', compact('event', 'themeOptions'));
     }
 
     /**
@@ -184,7 +192,8 @@ class EventController extends Controller
     {
         $validated = $request->validate([
             'client_name' => 'required|string|max:255',
-            'slug' => 'required|string|max:100|unique:event_settings,slug,' . $event->id,
+            'slug' => 'required|string|max:100|unique:event_settings,slug,'.$event->id,
+            'theme' => ['nullable', 'string', Rule::in(EventSetting::validThemeKeys())],
             'is_active' => 'required|boolean',
             'groom_name' => 'required|string|max:255',
             'groom_nickname' => 'required|string|max:100',
@@ -194,6 +203,11 @@ class EventController extends Controller
         ]);
 
         $validated['slug'] = Str::slug($validated['slug']);
+        if (! empty($validated['theme'])) {
+            $validated['theme'] = EventSetting::normalizeTheme($validated['theme']);
+        } else {
+            unset($validated['theme']);
+        }
         $event->update($validated);
 
         return redirect()->route('admin.events.index')->with('success', "Data klien '{$event->client_name}' berhasil diperbarui!");

@@ -1,1244 +1,738 @@
+@php
+    $themeGroups = \App\Models\EventSetting::groupedThemeCatalog();
+    $themeCount = array_sum(array_map('count', $themeGroups));
+    $tiers = \App\Models\EventSetting::tierCatalog();
+    $collections = collect(\App\Models\EventSetting::themeCatalog())->groupBy('tier');
+    $collectionKeys = $packages->keys()->merge(array_keys($tiers))->unique();
+@endphp
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paket Harga & Promo Undangan Pernikahan Digital | The Wedding Invitation</title>
-    <meta name="description" content="Pilihan paket harga undangan pernikahan digital website terlengkap, mewah, dan elegan. Dilengkapi musik YouTube, 22 tema eksklusif (Silver, Gold & Platinum VIP), multi-rekening amplop digital, dan generator link WhatsApp tanpa batas.">
-    
-    <!-- Open Graph / SEO -->
-    <meta property="og:title" content="Paket Harga & Promo Undangan Pernikahan Digital">
-    <meta property="og:description" content="Undangan pernikahan digital mewah dengan 22 pilihan tema eksklusif (Silver, Gold, Platinum VIP), musik YouTube, multi-rekening, dan kirim WhatsApp otomatis.">
-    <meta property="og:type" content="website">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Undangan Pernikahan Digital Elegan — Paket &amp; Harga | {{ config('app.name', 'Janjiara') }}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('img/janjiara-mark.svg') }}">
 
-    <!-- Google Fonts: Editorial Serif & Contemporary Sans -->
+    <!-- Meta SEO -->
+    <meta name="description" content="Layanan pembuatan undangan pernikahan digital yang tertata seperti kartu cetakan: {{ $themeCount }} tema dalam tiga kelas kualitas (Bronze, Silver, Gold), musik latar, amplop digital multi-rekening, RSVP & doa restu, galeri foto, dan generator link WhatsApp tanpa batas tamu.">
+
+    <!-- Tipografi -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS & FontAwesome -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            dark: '#0c0d12',
-                            darker: '#07080b',
-                            card: '#12141c',
-                            border: 'rgba(255, 255, 255, 0.08)',
-                            primary: '#ffffff',
-                            slate: '#64748b',
-                        }
-                    },
-                    fontFamily: {
-                        serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
-                        editorial: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
-                        cormorant: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-                        script: ['"Great Vibes"', 'cursive'],
-                    }
-                }
-            }
-        }
+        const displayPreference = 'janjiara.promo.mode';
+        let initialMode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        try {
+            const savedMode = localStorage.getItem(displayPreference);
+            if (savedMode === 'light' || savedMode === 'dark') initialMode = savedMode;
+        } catch {}
+        document.documentElement.dataset.mode = initialMode;
     </script>
-
-    <!-- Early Theme Initializer to Prevent Flash -->
-    <script>
-        (function() {
-            const savedTheme = localStorage.getItem('pricing_theme') || 'dark';
-            if (savedTheme === 'light') {
-                document.documentElement.classList.add('theme-light');
-            } else {
-                document.documentElement.classList.remove('theme-light');
-            }
-        })();
-    </script>
-
-    <!-- Master Stylesheet (Modular SCSS Source: resources/scss/style.scss) -->
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/janjiara-logo.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/site.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/gold-motion.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/collection.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/portrait.css') }}">
 </head>
-<body class="antialiased selection:bg-white selection:text-slate-950 bg-[#07080b] text-slate-100 transition-colors duration-300">
+<body>
 
     @php
-        $demoSlug = $defaultEvent->slug ?? 'rizky-dinda';
-        $demoUrl = url('/' . $demoSlug);
-        $generatorUrl = url('/generator/' . $demoSlug);
-        $adminPhone = $promoSettings->whatsapp_number ?? '6281234567890';
+        $waNumber = preg_replace('/[^0-9]/', '', $promoSettings->whatsapp_number ?? '6281234567890');
+        $orn = '<svg width="60" height="14" viewBox="0 0 60 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M30 1.5C26.5 5 22.5 6 18 7c4.5 1 8.5 2 12 5.5 3.5-3.5 7.5-4.5 12-5.5-4.5-1-8.5-2-12-5.5z"/><circle cx="30" cy="7" r="1" fill="currentColor" stroke="none"/></svg>';
     @endphp
 
-    <!-- ================= MODERN NAVIGATION ================= -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-[#0a0b0f]/80 backdrop-blur-xl border-b border-white/[0.06] transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Brand Identity -->
-            <a href="{{ url('/pricing') }}" class="flex items-center gap-3.5 group">
-                <div class="brand-logo-box w-10 h-10 rounded-xl bg-white/[0.08] border border-white/20 flex items-center justify-center text-white shadow-sm transition-transform duration-300 group-hover:scale-105">
-                    <span class="font-cormorant text-xl font-bold tracking-tight">W</span>
-                </div>
-                <div>
-                    <span class="font-editorial brand-name text-lg font-semibold tracking-wide text-white block leading-tight">The Wedding</span>
-                    <span class="brand-sub text-[10px] tracking-[0.2em] uppercase text-slate-400 font-medium block">Digital Invitation</span>
-                </div>
+    {{-- 1. Pita promo --}}
+    @if(!empty($promoSettings->promo_banner_text))
+    <div class="promo-strip">
+        <strong>{{ $promoSettings->promo_banner_text }}</strong>
+        &nbsp;&middot;&nbsp;
+        <a href="#packages">Lihat paket &amp; harga</a>
+    </div>
+    @endif
+
+    {{-- 2. Header --}}
+    <header class="site-header">
+        <div class="container inner">
+            <a href="{{ url('/') }}" class="brand">
+                @include('janjiara-logo')
             </a>
 
-            <!-- Navigation Links -->
-            <nav class="hidden md:flex items-center gap-8 text-[13px] font-medium text-slate-300/90">
-                <a href="#fitur" class="hover:text-white transition-colors">Fitur</a>
-                <a href="#tema" class="hover:text-white transition-colors">22 Tema Pilihan</a>
-                <a href="#pricing" class="hover:text-white transition-colors font-semibold text-slate-100">Paket Harga</a>
-                <a href="#cara-pesan" class="hover:text-white transition-colors">Cara Pesan</a>
-                <a href="#testimonials" class="hover:text-white transition-colors">Ulasan</a>
-                <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+            <nav class="main-nav">
+                <a href="#features">Keunggulan</a>
+                <a href="#themes">Tema</a>
+                <a href="#packages">Paket &amp; Harga</a>
+                <a href="#how-it-works">Cara Pesan</a>
+                <a href="#testimonials">Ulasan</a>
+                <a href="#faqs">FAQ</a>
             </nav>
 
-            <!-- Quick Action CTA & Theme Toggle -->
-            <div class="flex items-center gap-2.5">
-                <!-- Dark / Light Mode Switcher -->
-                <button 
-                    type="button" 
-                    id="themeToggleBtn" 
-                    onclick="togglePricingTheme()" 
-                    class="theme-toggle-btn px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-medium text-slate-200 transition flex items-center gap-1.5" 
-                    title="Ganti Mode Gelap / Terang"
-                >
-                    <span id="themeToggleIcon" class="text-sm">🌙</span>
-                    <span id="themeToggleText" class="hidden sm:inline text-xs font-semibold">Mode Gelap</span>
+            <div class="header-actions">
+                <a href="https://wa.me/{{ $waNumber }}?text={{ urlencode('Halo Admin Janjiara, saya ingin konsultasi pemesanan undangan digital.') }}" target="_blank" rel="noopener" class="btn btn-wa" id="contact-link" aria-label="WhatsApp">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                    <span>WhatsApp</span>
+                </a>
+                <button type="button" id="display-mode" aria-label="Mode gelap" aria-pressed="false">
+                    <i class="fa-regular fa-moon" aria-hidden="true"></i>
+                    <i class="fa-regular fa-sun" aria-hidden="true"></i>
                 </button>
-
-                <a href="{{ $demoUrl }}" target="_blank" class="live-demo-nav-btn hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-medium text-slate-200 transition">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span>Live Demo</span>
-                </a>
-                <a href="#pricing" class="btn-primary-action px-4 sm:px-5 py-2 rounded-xl text-xs tracking-wider uppercase inline-flex items-center gap-2">
-                    <span>Pilih Paket</span>
-                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                </a>
             </div>
         </div>
     </header>
 
-    <!-- ================= CANVAS ATMOSPHERIC BACKGROUND SYSTEM ================= -->
-    <div class="pricing-canvas-wrap overflow-hidden">
-        <div class="bg-canvas-pattern"></div>
-        <div class="bg-canvas-grid-lines"></div>
-
-        <!-- ================= HERO SECTION ================= -->
-        <section class="pt-32 pb-20 md:pt-40 md:pb-28 relative overflow-hidden pricing-section-base">
-            <!-- Background Editorial Watermark -->
-            <div class="editorial-bg-watermark top-16 left-1/2 -translate-x-1/2 opacity-35">ATELIER</div>
-
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-                    
-                    <!-- Left Column: Copywriting -->
-                    <div class="lg:col-span-7 text-center lg:text-left">
-                        <!-- Bespoke Section Tag Pill -->
-                        <div class="section-tag-pill mb-6">
-                            <span>✨</span>
-                            <span>{{ $promoSettings->promo_banner_text ?? 'Penawaran Spesial Bulan Ini — Diskon Hingga 50%' }}</span>
-                        </div>
-
-                        <!-- Headline with Editorial Typography -->
-                        <h1 class="font-editorial text-3xl sm:text-5xl lg:text-6xl font-semibold text-white leading-[1.15] mb-6">
-                            {{ $promoSettings->hero_headline ?? 'Undangan Pernikahan Digital Mewah, Elegan & Bebas Kirim' }}
-                        </h1>
-
-                        <!-- Subtitle -->
-                        <p class="text-sm sm:text-base text-slate-300/80 font-normal max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
-                            {{ $promoSettings->hero_subtitle ?? 'Bagikan momen sakral pernikahan Anda dengan website undangan modern. Dilengkapi musik latar YouTube, 22 pilihan tema estetis, amplop digital multi-rekening, kirim kado fisik, dan generator link WhatsApp otomatis tanpa batas tamu.' }}
-                        </p>
-
-                        <!-- Trust Metrics -->
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-8 border-t border-white/[0.08]">
-                            <div>
-                                <div class="font-editorial text-2xl font-bold text-white">{{ number_format($happyCouplesCount ?? 500) }}+</div>
-                                <div class="text-[11px] text-slate-400 mt-0.5">Pasangan Pengantin</div>
-                            </div>
-                            <div>
-                                <div class="font-editorial text-2xl font-bold text-white">22 Tema</div>
-                                <div class="text-[11px] text-slate-400 mt-0.5">Visual Eksklusif</div>
-                            </div>
-                            <div>
-                                <div class="font-editorial text-2xl font-bold text-white">100%</div>
-                                <div class="text-[11px] text-slate-400 mt-0.5">Responsif Smartphone</div>
-                            </div>
-                            <div>
-                                <div class="font-editorial text-2xl font-bold text-white">1x24 Jam</div>
-                                <div class="text-[11px] text-slate-400 mt-0.5">Proses Cepat &amp; Rapi</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right Column: Interactive Phone Preview Mockup -->
-                    <div class="lg:col-span-5 flex justify-center relative">
-                        <!-- Phone Frame -->
-                        <div class="phone-mockup-frame w-[280px] sm:w-[320px] rounded-[40px] p-3 shadow-2xl relative z-10 animate-float-subtle">
-                            <!-- Dynamic Island -->
-                            <div class="w-24 h-4 bg-stone-950 rounded-full mx-auto mb-2 flex items-center justify-center">
-                                <div class="w-2.5 h-2.5 rounded-full bg-stone-900 border border-stone-800 mr-2"></div>
-                                <div class="w-8 h-1 rounded-full bg-stone-800"></div>
-                            </div>
-
-                            <!-- Inner Screen Content Mockup -->
-                            <div class="phone-mockup-screen rounded-[30px] overflow-hidden p-5 text-center relative">
-                                <!-- Monogram & Header -->
-                                <div class="phone-screen-tag text-[10px] tracking-[0.25em] uppercase mb-1 font-medium">The Wedding Celebration</div>
-                                <div class="phone-screen-title font-script text-3xl my-1">Rizky &amp; Dinda</div>
-                                <p class="phone-screen-date text-[10px] mb-4">Minggu, 20 Oktober 2026</p>
-
-                                <!-- Mini Countdown Box -->
-                                <div class="phone-countdown-box grid grid-cols-4 gap-1.5 p-2 rounded-xl mb-4 text-[10px]">
-                                    <div><span class="phone-cd-number font-bold block text-xs">120</span><span class="phone-cd-label text-[8px]">Hari</span></div>
-                                    <div><span class="phone-cd-number font-bold block text-xs">14</span><span class="phone-cd-label text-[8px]">Jam</span></div>
-                                    <div><span class="phone-cd-number font-bold block text-xs">35</span><span class="phone-cd-label text-[8px]">Menit</span></div>
-                                    <div><span class="phone-cd-number font-bold block text-xs">50</span><span class="phone-cd-label text-[8px]">Detik</span></div>
-                                </div>
-
-                                <!-- Mini Interactive Features Pill -->
-                                <div class="space-y-2 mb-4 text-left">
-                                    <div class="phone-feature-pill flex items-center gap-2 p-2 rounded-lg text-[11px]">
-                                        <span>🎵</span>
-                                        <span class="phone-feat-text truncate">Musik Latar YouTube Otomatis</span>
-                                    </div>
-                                    <div class="phone-feature-pill flex items-center gap-2 p-2 rounded-lg text-[11px]">
-                                        <span class="text-emerald-400">💳</span>
-                                        <span class="phone-feat-text truncate">Amplop Digital &amp; QRIS / Bank</span>
-                                    </div>
-                                    <div class="phone-feature-pill flex items-center gap-2 p-2 rounded-lg text-[11px]">
-                                        <span class="text-sky-400">📍</span>
-                                        <span class="phone-feat-text truncate">Peta Navigasi Google Maps</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
+    {{-- 3. Hero --}}
+    <section class="hero">
+        <div class="container">
+            <div class="hero-copy">
+                <p class="kicker">Undangan Pernikahan Digital</p>
+                <h1>{{ $promoSettings->hero_headline ?? 'Satu undangan untuk hari istimewa kalian' }}</h1>
+                <p class="sub">
+                    {{ str_replace('{jumlah_tema}', (string) $themeCount, $promoSettings->hero_subtitle ?? '') }}
+                </p>
+                <div class="cta-row">
+                    <a href="#themes" class="btn btn-solid">
+                        <span>Jelajahi {{ $themeCount }} tema</span>
+                        <i class="fa-solid fa-arrow-down"></i>
+                    </a>
+                    <a href="{{ route('invitation.demo') }}" target="_blank" rel="noopener" class="btn btn-ghost">
+                        <i class="fa-regular fa-eye"></i>
+                        <span>Contoh Undangan</span>
+                    </a>
                 </div>
             </div>
-        </section>
-
-        <!-- Hairline Section Divider -->
-        <div class="section-hairline-divider"></div>
-
-        <!-- ================= FITUR UNGGULAN (BENTO GRID MODERN) ================= -->
-        <section id="fitur" class="py-24 relative pricing-section-alt overflow-hidden">
-            <!-- Background Editorial Watermark -->
-            <div class="editorial-bg-watermark -top-8 -right-12 opacity-25">CRAFT</div>
-
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <!-- Section Header -->
-                <div class="text-center max-w-2xl mx-auto mb-16">
-                    <span class="section-tag-pill mb-3">Segala Keunggulan</span>
-                    <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-white mb-4">Fitur Lengkap &amp; Teruji</h2>
-                    <p class="text-sm text-slate-400 leading-relaxed">
-                        Dirancang dengan teliti agar setiap tamu merasakan kemewahan dan kemudahan saat mengakses undangan pernikahan Anda.
-                    </p>
+            <div class="hero-showcase" aria-hidden="true">
+                <div class="hero-photo">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900&amp;auto=format&amp;fit=crop&amp;q=80" alt="" fetchpriority="high">
                 </div>
-
-            <!-- Bento Grid of Features -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                @php
-                    $featuresShowcase = $promoSettings->features_showcase ?? [];
-                @endphp
-
-                @foreach($featuresShowcase as $ft)
-                    <div class="luxury-card rounded-2xl p-6 flex flex-col justify-between group">
-                        <div>
-                            <div class="feature-icon-box w-11 h-11 rounded-xl flex items-center justify-center text-lg mb-5 transition-transform group-hover:scale-110">
-                                <i class="{{ $ft['icon'] ?? 'fa-solid fa-star' }}"></i>
-                            </div>
-                            <h3 class="text-base font-semibold text-white mb-2 tracking-wide">{{ $ft['title'] ?? '' }}</h3>
-                            <p class="text-xs text-slate-400 leading-relaxed">
-                                {{ $ft['desc'] ?? '' }}
-                            </p>
-                        </div>
-                    </div>
-                @endforeach
+                <div class="hero-sample">
+                    <span>Undangan<br><em>Pernikahan</em></span>
+                    <img src="{{ asset('img/joglo-biru.svg') }}" alt="">
+                    {!! $orn !!}
+                </div>
+            </div>
+            <div class="proof">
+                @if($averageRating !== null)
+                    <a href="#testimonials" class="item">
+                        <i class="fa-solid fa-star" aria-hidden="true"></i>
+                        <strong>{{ number_format($averageRating, 2, ',', '.') }} / 5</strong>
+                        dari {{ $testimonials->count() }} ulasan
+                    </a>
+                    <span class="sep"></span>
+                @endif
+                @if($happyCouplesCount > 0)
+                    <span class="item">
+                        <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        <strong>{{ number_format($happyCouplesCount, 0, ',', '.') }} pasangan</strong> terdaftar
+                    </span>
+                    <span class="sep"></span>
+                @endif
+                <span class="item">
+                    <i class="fa-regular fa-clock"></i>
+                    <strong>Proses 1&times;24 jam</strong> setelah data lengkap
+                </span>
             </div>
         </div>
     </section>
 
-    <!-- Hairline Section Divider -->
-    <div class="section-hairline-divider"></div>
+    {{-- 4. Katalog tema --}}
+    <section id="themes" class="section">
+        <div class="container">
+            <header class="section-head">
+                <p class="kicker">Koleksi Tema Undangan</p>
+                <h2 class="section-title">{{ $themeCount }} tema dalam {{ count($themeGroups) }} gaya</h2>
+                <div class="ornament">{!! $orn !!}</div>
+                <p class="lede">Pilih satu desain. Harga yang tertera berlaku untuk semua tema dalam koleksi yang sama.</p>
+            </header>
 
-    <!-- ================= PAKET HARGA & PRICELIST ================= -->
-    <section id="pricing" class="py-24 relative pricing-section-base overflow-hidden">
-        <!-- Background Editorial Watermark -->
-        <div class="editorial-bg-watermark top-12 -left-10 opacity-25">EDITIONS</div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <!-- Section Header -->
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="section-tag-pill mb-3">Investasi Bahagia</span>
-                <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-white mb-4">Pilihan Paket Transparan</h2>
-                <p class="text-sm text-slate-400 leading-relaxed">
-                    Satu kali bayar untuk masa aktif leluasa. Tanpa biaya tersembunyi, tanpa batasan kirim jumlah tamu.
-                </p>
+            <div class="theme-filters" aria-label="Filter tema" role="group">
+                <button type="button" data-tier="" aria-pressed="true">Semua koleksi</button>
+                @foreach($collectionKeys as $key)
+                    <button type="button" data-tier="{{ $key }}" aria-pressed="false">{{ ucfirst($key) }} · {{ $collections[$key]->count() }}</button>
+                @endforeach
+                <select id="theme-style" aria-label="Filter gaya tema">
+                    <option value="">Semua gaya</option>
+                    @foreach($themeGroups as $groupName => $themes)
+                        <option value="{{ $groupName }}">{{ $groupName }}</option>
+                    @endforeach
+                </select>
             </div>
-
-            <!-- Pricing Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-{{ count($packages) > 0 ? min(count($packages), 3) : 3 }} gap-8 items-stretch justify-center max-w-6xl mx-auto">
-                
-                @foreach($packages as $pkg)
-                    @php
-                        $isPopular = $pkg->is_popular;
-                        $pkgWaUrl = $pkg->getWhatsAppUrl($adminPhone);
-                    @endphp
-
-                    <div class="{{ $isPopular ? 'luxury-card-featured rounded-3xl p-8 flex flex-col justify-between lg:-translate-y-2 z-20' : 'luxury-card rounded-3xl p-8 flex flex-col justify-between' }}">
-                        
-                        <!-- Ribbon for Popular Package -->
-                        @if($isPopular)
-                            <div class="featured-ribbon absolute -top-3.5 left-1/2 -translate-x-1/2 font-bold text-[10px] tracking-widest uppercase px-4 py-1 rounded-full shadow-md flex items-center gap-1.5">
-                                <i class="fa-solid fa-crown text-[10px]"></i>
-                                <span>{{ $pkg->category_badge ?: 'Paling Diminati ⭐' }}</span>
-                            </div>
-                        @endif
-
-                        <div>
-                            <!-- Header: Badge & Duration -->
-                            <div class="flex justify-between items-center mb-4 {{ $isPopular ? 'mt-2' : '' }}">
-                                <span class="text-xs font-semibold tracking-wider {{ $isPopular ? 'text-white' : 'text-slate-400' }} uppercase">
-                                    {{ $pkg->category_badge ?: 'Paket Undangan' }}
-                                </span>
-                                <span class="duration-pill text-[11px] px-3 py-1 rounded-full font-medium">
-                                    {{ $pkg->active_period_months }} Bulan Aktif
-                                </span>
-                            </div>
-
-                            <!-- Package Title & Desc -->
-                            <h3 class="font-editorial text-2xl font-bold text-white mb-2">{{ $pkg->name }}</h3>
-                            <p class="text-xs {{ $isPopular ? 'text-slate-300' : 'text-slate-400' }} mb-6 leading-relaxed">
-                                {{ $pkg->description }}
-                            </p>
-
-                            <!-- Price Block -->
-                            <div class="price-divider mb-8 pb-6 border-b {{ $isPopular ? 'border-white/15' : 'border-white/[0.08]' }}">
-                                @if($pkg->original_price > $pkg->promo_price)
-                                    <span class="text-xs {{ $isPopular ? 'text-slate-400' : 'text-slate-500' }} line-through block mb-1">
-                                        {{ $pkg->formatted_original_price }}
-                                    </span>
+            <p id="theme-result" role="status">{{ $themeCount }} tema</p>
+            @foreach($collectionKeys as $key)
+                @php $package = $packages->get($key); @endphp
+                <div class="theme-group" data-tier="{{ $key }}">
+                    <h3>{{ $tiers[$key]['label'] }} <span>{{ $package?->formatted_promo_price ?? 'Pratinjau saja' }}</span></h3>
+                    <p class="collection-note">{{ $tiers[$key]['note'] }} @if($key === 'gold')Setiap desain punya animasi khas di sampul dan halaman pembuka.@endif</p>
+                    <div class="theme-grid">
+                    @foreach($collections[$key] as $t)
+                        <article class="theme-card" data-tier="{{ $key }}" data-style="{{ $t['group'] }}" data-design="{{ $t['key'] }}" data-cover="{{ $t['cover'] ?? '' }}">
+                            <a href="{{ route('invitation.demo', ['theme' => $t['key']]) }}" target="_blank" rel="noopener" aria-label="Pratinjau {{ $t['name'] }}" class="banner" style="--swatch: {{ $t['bg'] }}; background-color: {{ $t['bg'] }}; color: {{ $t['ink'] }}; background-image: {{ $t['motif_svg'] }}; background-repeat: repeat; background-size: 44px 44px;">
+                                @isset($t['preview_photo'])
+                                    <img class="portrait-sample" src="{{ $t['preview_photo'] }}" alt="" loading="lazy">
+                                @endisset
+                                @if($key === 'gold')
+                                    @include('gold-motion', ['design' => $t['key'], 'foil' => $t['accent']])
                                 @endif
-                                <div class="flex items-baseline gap-1.5">
-                                    <span class="font-editorial text-3xl sm:text-4xl font-bold text-white">
-                                        {{ $pkg->formatted_promo_price }}
-                                    </span>
-                                    <span class="text-xs text-slate-400">/ acara</span>
-                                </div>
-                            </div>
-
-                            <!-- Features List -->
-                            <ul class="space-y-3.5 text-xs mb-8">
-                                @if(is_array($pkg->features))
-                                    @foreach($pkg->features as $feat)
-                                        @php
-                                             $isIncluded = is_array($feat) ? ($feat['included'] ?? true) : true;
-                                            $featText = is_array($feat) ? ($feat['text'] ?? '') : $feat;
-                                        @endphp
-                                        @if($isIncluded)
-                                            <li class="flex items-start gap-3 {{ $isPopular ? 'text-slate-200' : 'text-slate-300' }}">
-                                                <i class="fa-solid fa-check text-emerald-400 text-xs mt-0.5"></i>
-                                                <span class="leading-tight">{!! $featText !!}</span>
-                                            </li>
-                                        @else
-                                            <li class="flex items-start gap-3 text-slate-500">
-                                                <i class="fa-solid fa-xmark text-slate-600 text-xs mt-0.5"></i>
-                                                <span class="line-through leading-tight">{!! $featText !!}</span>
-                                            </li>
-                                        @endif
-                                    @endforeach
-                                @endif
-                            </ul>
-                        </div>
-
-                        <!-- CTA Action -->
-                        @if($isPopular)
-                            <a href="{{ $pkgWaUrl }}" target="_blank" class="w-full py-3.5 px-6 rounded-xl btn-primary-action text-xs tracking-wider uppercase text-center flex items-center justify-center gap-2">
-                                <i class="fa-brands fa-whatsapp text-sm"></i>
-                                <span>Pesan {{ $pkg->name }}</span>
-                            </a>
-                        @else
-                            <a href="{{ $pkgWaUrl }}" target="_blank" class="w-full py-3.5 px-6 rounded-xl btn-secondary-action pricing-card-btn-sec text-xs tracking-wider uppercase text-center transition flex items-center justify-center gap-2">
-                                <i class="fa-brands fa-whatsapp text-xs text-emerald-400"></i>
-                                <span>Pilih {{ $pkg->name }}</span>
-                            </a>
-                        @endif
-
-                    </div>
-                @endforeach
-
-            </div>
-
-            <!-- Concierge WO / Custom Domain Banner -->
-            <div class="wo-partner-banner mt-14 p-6 sm:p-8 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left max-w-6xl mx-auto">
-                <div class="flex items-center gap-4">
-                    <div class="feature-icon-box w-12 h-12 rounded-xl flex items-center justify-center text-lg flex-shrink-0">
-                        🤝
-                    </div>
-                    <div>
-                        <h4 class="text-sm sm:text-base font-semibold text-white mb-0.5">Kemitraan Wedding Organizer &amp; Custom Domain (.com)</h4>
-                        <p class="text-xs text-slate-400">Tersedia paket multi-acara, reseller khusus WO, dan fasilitas domain khusus pernikahan Anda.</p>
-                    </div>
-                </div>
-                <a href="https://wa.me/{{ $adminPhone }}?text=Halo%20Admin,%20saya%20ingin%20konsultasi%20paket%20Custom%20Domain%20/%20Kemitraan%20Wedding%20Organizer." target="_blank" class="btn-secondary-action px-5 py-2.5 rounded-xl text-xs font-medium whitespace-nowrap transition">
-                    Konsultasi Kemitraan ↗
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Hairline Section Divider -->
-    <div class="section-hairline-divider"></div>
-
-    <!-- ================= 22 TEMA SHOWCASE KATALOG ================= -->
-    <section id="tema" class="py-24 relative pricing-section-alt overflow-hidden">
-        <!-- Background Editorial Watermark -->
-        <div class="editorial-bg-watermark top-16 -right-10 opacity-25">GALLERY</div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <!-- Header -->
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="section-tag-pill mb-3">Katalog Visual</span>
-                <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-white mb-4">22 Pilihan Tema Visual Eksklusif</h2>
-                <p class="text-sm text-slate-400 leading-relaxed">
-                    Tersedia dalam 3 kategori edisi: <strong class="text-slate-300">💎 Platinum VIP</strong>, <strong class="text-slate-300">👑 Gold Royal</strong>, dan <strong class="text-slate-300">🥈 Silver Minimalist</strong>.
-                </p>
-            </div>
-
-            <!-- Filter Pills -->
-            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
-                <button type="button" onclick="filterThemeEditions('all', this)" class="theme-filter-btn active-filter-btn">
-                    Semua Tema (22)
-                </button>
-                <button type="button" onclick="filterThemeEditions('platinum', this)" class="theme-filter-btn">
-                    💎 Platinum VIP (4)
-                </button>
-                <button type="button" onclick="filterThemeEditions('gold', this)" class="theme-filter-btn">
-                    👑 Gold Royal (11)
-                </button>
-                <button type="button" onclick="filterThemeEditions('silver', this)" class="theme-filter-btn">
-                    🥈 Silver Minimalist (7)
-                </button>
-            </div>
-
-            <!-- Theme Cards Responsive Grid -->
-            <div id="theme-cards-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                @php
-                    $allShowcaseThemes = [
-                        // 💎 PLATINUM SULTAN VIP (4)
-                        [
-                            'edition' => 'platinum',
-                            'key' => 'platinum-diamond',
-                            'name' => 'Platinum Diamond VIP',
-                            'badge' => '💎 Platinum VIP',
-                            'badge_bg' => 'bg-white/10 text-white border-white/20',
-                            'tag' => '💎 Flagship Diamond',
-                            'desc' => 'Gemerlap kristal berlian holografik & frosted glass ultra mewah berkelas tinggi.',
-                            'motif' => 'Kristal Berlian Holografik',
-                            'border' => '#818cf8',
-                            'accent' => '#e0e7ff',
-                            'swatches' => ['#e0e7ff', '#818cf8', '#0b0f19'],
-                        ],
-                        [
-                            'edition' => 'platinum',
-                            'key' => 'obsidian-gold',
-                            'name' => 'Obsidian Gold VIP',
-                            'badge' => '💎 Platinum VIP',
-                            'badge_bg' => 'bg-white/10 text-white border-white/20',
-                            'tag' => '👑 Sultan 24K Gold',
-                            'desc' => 'Latar onyx pekat ningrat & lelehan emas murni 24K kilau abadi.',
-                            'motif' => 'Bunga Damask Emas 24K',
-                            'border' => '#f59e0b',
-                            'accent' => '#fbbf24',
-                            'swatches' => ['#fbbf24', '#f59e0b', '#070709'],
-                        ],
-                        [
-                            'edition' => 'platinum',
-                            'key' => 'amethyst-vip',
-                            'name' => 'Imperial Amethyst VIP',
-                            'badge' => '💎 Platinum VIP',
-                            'badge_bg' => 'bg-white/10 text-white border-white/20',
-                            'tag' => '💜 Imperial Purple',
-                            'desc' => 'Ungu beludru ningrat kerajaan & sulur emas arsitektur barok bangsawan.',
-                            'motif' => 'Sulur Mawar Amethyst Barok',
-                            'border' => '#c084fc',
-                            'accent' => '#f3e8ff',
-                            'swatches' => ['#f3e8ff', '#c084fc', '#11071c'],
-                        ],
-                        [
-                            'edition' => 'platinum',
-                            'key' => 'baroque-gold',
-                            'name' => 'Grand Palace Baroque VIP',
-                            'badge' => '💎 Platinum VIP',
-                            'badge_bg' => 'bg-white/10 text-white border-white/20',
-                            'tag' => '🏰 Grand Palace',
-                            'desc' => 'Kemegahan istana Versailles Eropa & ornamen emas arsitektur barok klasik.',
-                            'motif' => 'Ornamen Versailles Barok',
-                            'border' => '#d97706',
-                            'accent' => '#fef3c7',
-                            'swatches' => ['#fef3c7', '#d97706', '#140d05'],
-                        ],
-
-                        // 👑 GOLD ROYAL LUXURY (11)
-                        [
-                            'edition' => 'gold',
-                            'key' => 'gold',
-                            'name' => 'Royal Gold Luxury',
-                            'badge' => '👑 Gold Royal',
-                            'badge_bg' => 'bg-white/10 text-white border-white/20',
-                            'tag' => '👑 #1 Paling Diminati',
-                            'desc' => 'Emas berkilau klasik & latar gading mewah — tema paling banyak disukai pengantin.',
-                            'motif' => 'Bunga Mawar Damask Emas',
-                            'border' => '#c59d3f',
-                            'accent' => '#f5df9a',
-                            'swatches' => ['#f5df9a', '#c59d3f', '#282115'],
-                        ],
-                        [
-                            'edition' => 'gold',
-                            'key' => 'midnight',
-                            'name' => 'Midnight Royal',
-                            'badge' => '👑 Gold Royal',
-                            'badge_bg' => 'bg-white/10 text-white border-white/20',
-                            'tag' => '✨ Dark Luxury',
-                            'desc' => 'Malam bertabur stardust emas bangsawan yang anggun, elegan dan memikat.',
-                            'motif' => 'Melati Malam & Stardust',
-                            'border' => '#e6c35c',
-                            'accent' => '#ffe082',
-                            'swatches' => ['#ffe082', '#e6c35c', '#0f121b'],
-                        ],
-                        [
-                            'edition' => 'gold',
-                            'key' => 'emerald',
-                            'name' => 'Emerald Grandeur',
-                            'badge' => '👑 Gold Royal',
-                            'badge_bg' => 'bg-white/10 text-white border-white/20',
-                            'tag' => '💎 Sultan Emerald',
-                            'desc' => 'Zamrud kerajaan megah berpadu kaligrafi arabesque emas yang berwibawa.',
-                            'motif' => 'Teratai Zamrud Arabesque',
-                            'border' => '#10b981',
-                            'accent' => '#6ee7b7',
-                            'swatches' => ['#6ee7b7', '#10b981', '#0a1813'],
-                        ],
-                        [
-                            'edition' => 'gold',
-                            'key' => 'ruby-velvet',
-                            'name' => 'Ruby Velvet',
-                            'badge' => '👑 Gold Royal',
-                            'badge_bg' => 'bg-white/10 text-white border-white/20',
-                            'tag' => '🌹 Imperial Red',
-                            'desc' => 'Merah marun beludru romantis & kilau emas ningrat yang menyala penuh cinta.',
-                            'motif' => 'Buket Mawar Victorian',
-                            'border' => '#e11d48',
-                            'accent' => '#fda4af',
-                            'swatches' => ['#fda4af', '#e11d48', '#18090f'],
-                        ],
-                        [
-                            'edition' => 'gold',
-                            'key' => 'sapphire-starlight',
-                            'name' => 'Celestial Sapphire',
-                            'badge' => '👑 Gold Royal',
-                            'badge_bg' => 'bg-white/10 text-white border-white/20',
-                            'tag' => '🌌 Starlight',
-                            'desc' => 'Biru safir malam bertabur gemerlap bintang kosmik yang puitis dan dalam.',
-                            'motif' => 'Lily Kosmik Safir',
-                            'border' => '#0284c7',
-                            'accent' => '#7dd3fc',
-                            'swatches' => ['#7dd3fc', '#0284c7', '#091322'],
-                        ],
-                        [
-                            'edition' => 'gold',
-                            'key' => 'rose',
-                            'name' => 'Rose Velvet',
-                            'badge' => '👑 Gold Royal',
-                            'badge_bg' => 'bg-white/10 text-white border-white/20',
-                            'tag' => '💖 Romantis',
-                            'desc' => 'Mawar merah muda lembut & puitis yang memancarkan kehangatan asmara.',
-                            'motif' => 'Mawar Renda Mekar',
-                            'border' => '#db2777',
-                            'accent' => '#fbcfe8',
-                            'swatches' => ['#fbcfe8', '#db2777', '#fffafd'],
-                        ],
-                        [
-                            'edition' => 'gold',
-                            'key' => 'cherry-blossom',
-                            'name' => 'Sakura Romance',
-                            'badge' => '👑 Gold Royal',
-                            'badge_bg' => 'bg-white/10 text-white border-white/20',
-                            'tag' => '🌸 Spring Blossom',
-                            'desc' => 'Kelopak bunga sakura mekar di musim semi dengan sentuhan cinta murni.',
-                            'motif' => 'Sakura Mekar & Kelopak',
-                            'border' => '#ec4899',
-                            'accent' => '#fbcfe8',
-                            'swatches' => ['#fbcfe8', '#ec4899', '#fff6f9'],
-                        ],
-                        [
-                            'edition' => 'gold',
-                            'key' => 'lavender',
-                            'name' => 'Lavender Dream',
-                            'badge' => '👑 Gold Royal',
-                            'badge_bg' => 'bg-white/10 text-white border-white/20',
-                            'tag' => '💜 Poetic',
-                            'desc' => 'Ungu lavender anggun, manis & syahdu khas perkebunan bunga Provence.',
-                            'motif' => 'Lavender Provence',
-                            'border' => '#9333ea',
-                            'accent' => '#d8b4fe',
-                            'swatches' => ['#d8b4fe', '#9333ea', '#faf7ff'],
-                        ],
-                        [
-                            'edition' => 'gold',
-                            'key' => 'peach-sunset',
-                            'name' => 'Peach Sunset',
-                            'badge' => '👑 Gold Royal',
-                            'badge_bg' => 'bg-white/10 text-white border-white/20',
-                            'tag' => '🌅 Golden Dusk',
-                            'desc' => 'Kehangatan temaram senja peach & jingga keemasan yang menawan hati.',
-                            'motif' => 'Dahlia Bohemian Senja',
-                            'border' => '#ea580c',
-                            'accent' => '#fed7aa',
-                            'swatches' => ['#fed7aa', '#ea580c', '#fffaf5'],
-                        ],
-                        [
-                            'edition' => 'gold',
-                            'key' => 'sweet-magenta',
-                            'name' => 'Orchid Magenta',
-                            'badge' => '👑 Gold Royal',
-                            'badge_bg' => 'bg-white/10 text-white border-white/20',
-                            'tag' => '🌺 Cinta Abadi',
-                            'desc' => 'Pesona anggrek magenta romantis lambang kesetiaan dan cinta abadi.',
-                            'motif' => 'Anggrek Tropis Kasih',
-                            'border' => '#c026d3',
-                            'accent' => '#f0abfc',
-                            'swatches' => ['#f0abfc', '#c026d3', '#fdf8ff'],
-                        ],
-                        [
-                            'edition' => 'gold',
-                            'key' => 'forest-mist',
-                            'name' => 'Deep Forest & Pine',
-                            'badge' => '👑 Gold Royal',
-                            'badge_bg' => 'bg-white/10 text-white border-white/20',
-                            'tag' => '🌲 Enchanted',
-                            'desc' => 'Hutan pinus misterius & bias sinar emas alami yang menyejukkan mata.',
-                            'motif' => 'Melati Hutan & Pakis Hijau',
-                            'border' => '#16a34a',
-                            'accent' => '#86efac',
-                            'swatches' => ['#86efac', '#16a34a', '#091711'],
-                        ],
-
-                        // 🥈 SILVER EDITION (7)
-                        [
-                            'edition' => 'silver',
-                            'key' => 'silver',
-                            'name' => 'Silver Monochrome',
-                            'badge' => '🥈 Silver Edition',
-                            'badge_bg' => 'bg-white/5 text-slate-300 border-white/10',
-                            'tag' => '🥈 Modern Chrome',
-                            'desc' => 'Perak chrome elegan & kristal frosted glass minimalis modern kontemporer.',
-                            'motif' => 'Camellia Perak Chrome',
-                            'border' => '#94a3b8',
-                            'accent' => '#f1f5f9',
-                            'swatches' => ['#f1f5f9', '#cbd5e1', '#64748b'],
-                        ],
-                        [
-                            'edition' => 'silver',
-                            'key' => 'classic-ivory',
-                            'name' => 'Pure Minimalist Ivory',
-                            'badge' => '🥈 Silver Edition',
-                            'badge_bg' => 'bg-white/5 text-slate-300 border-white/10',
-                            'tag' => '🕊️ Clean Luxury',
-                            'desc' => 'Putih gading minimalis modern, anggun, bersih & bernuansa champagne.',
-                            'motif' => 'Magnolia Line-Art Ivory',
-                            'border' => '#b39050',
-                            'accent' => '#f2ebd9',
-                            'swatches' => ['#f2ebd9', '#c9a764', '#1f1d18'],
-                        ],
-                        [
-                            'edition' => 'silver',
-                            'key' => 'sage',
-                            'name' => 'Botanical Sage',
-                            'badge' => '🥈 Silver Edition',
-                            'badge_bg' => 'bg-white/5 text-slate-300 border-white/10',
-                            'tag' => '🌿 Nature Fresh',
-                            'desc' => 'Hijau zaitun segar menenangkan, sejuk & nuansa botanical alami.',
-                            'motif' => 'Peony & Eukaliptus',
-                            'border' => '#628c74',
-                            'accent' => '#eef4f0',
-                            'swatches' => ['#eef4f0', '#628c74', '#273d30'],
-                        ],
-                        [
-                            'edition' => 'silver',
-                            'key' => 'ocean-breeze',
-                            'name' => 'Ocean Pearl Azure',
-                            'badge' => '🥈 Silver Edition',
-                            'badge_bg' => 'bg-white/5 text-slate-300 border-white/10',
-                            'tag' => '🌊 Coastal Breeze',
-                            'desc' => 'Biru laut segar, kilau mutiara pesisir & hembusan angin sepoi pantai.',
-                            'motif' => 'Kamboja & Teratai Laut',
-                            'border' => '#0284c7',
-                            'accent' => '#e0f2fe',
-                            'swatches' => ['#e0f2fe', '#38bdf8', '#0284c7'],
-                        ],
-                        [
-                            'edition' => 'silver',
-                            'key' => 'mocha-latte',
-                            'name' => 'Vintage Mocha Latte',
-                            'badge' => '🥈 Silver Edition',
-                            'badge_bg' => 'bg-white/5 text-slate-300 border-white/10',
-                            'tag' => '☕ Warm Classic',
-                            'desc' => 'Cokelat espresso hangat & nostalgia manis bernuansa vintage bersahaja.',
-                            'motif' => 'Camellia & Sulur Kopi',
-                            'border' => '#8d5b3b',
-                            'accent' => '#f3ece3',
-                            'swatches' => ['#f3ece3', '#b08968', '#59361e'],
-                        ],
-                        [
-                            'edition' => 'silver',
-                            'key' => 'terracotta',
-                            'name' => 'Rustic Terracotta',
-                            'badge' => '🥈 Silver Edition',
-                            'badge_bg' => 'bg-white/5 text-slate-300 border-white/10',
-                            'tag' => '🍂 Boho Earthy',
-                            'desc' => 'Bata terakota hangat berbalut nuansa rustic & bohemian estetik masa kini.',
-                            'motif' => 'Daisy & Matahari Boho',
-                            'border' => '#c2593f',
-                            'accent' => '#f8ede4',
-                            'swatches' => ['#f8ede4', '#e07a5f', '#8c321c'],
-                        ],
-                        [
-                            'edition' => 'silver',
-                            'key' => 'monochrome-luxe',
-                            'name' => 'Monochrome Noir',
-                            'badge' => '🥈 Silver Edition',
-                            'badge_bg' => 'bg-white/5 text-slate-300 border-white/10',
-                            'tag' => '🖤 Haute Couture',
-                            'desc' => 'Hitam putih modern editorial bergaya majalah fashion dan tipografi chic.',
-                            'motif' => 'Lotus Art Deco Noir',
-                            'border' => '#ffffff',
-                            'accent' => '#fafafa',
-                            'swatches' => ['#ffffff', '#a1a1aa', '#121214'],
-                        ],
-                    ];
-                @endphp
-
-                @foreach($allShowcaseThemes as $st)
-                    <div 
-                        class="pricing-theme-card luxury-card flex flex-col justify-between p-5 rounded-2xl relative overflow-hidden transition-all duration-300" 
-                        data-edition="{{ $st['edition'] }}"
-                    >
-                        <div>
-                            <!-- Header: Badge & Color Swatches -->
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="theme-card-badge text-[10px] font-bold px-2.5 py-0.5 rounded-full tracking-wide">
-                                    {{ $st['badge'] }}
-                                </span>
-
-                                <div class="theme-swatches-box flex items-center gap-1 px-2 py-1 rounded-full">
-                                    @foreach($st['swatches'] as $c)
-                                        <span class="w-2.5 h-2.5 rounded-full border border-black/30 inline-block" style="background: {{ $c }};"></span>
-                                    @endforeach
-                                </div>
-                            </div>
-
-                            <!-- Tag & Title -->
-                            <div class="mb-2">
-                                <span class="theme-card-tag text-[11px] font-semibold block mb-0.5">{{ $st['tag'] }}</span>
-                                <h4 class="font-editorial theme-card-title text-base font-semibold leading-snug tracking-wide mb-2">
-                                    {{ $st['name'] }}
-                                </h4>
-                            </div>
-
-                            <!-- Description -->
-                            <p class="theme-card-desc text-xs leading-relaxed mb-4">
-                                {{ $st['desc'] }}
-                            </p>
-                        </div>
-
-                        <div>
-                            <!-- Motif Indicator -->
-                            <div class="theme-motif-box flex items-center gap-1.5 text-[11px] px-2.5 py-1.5 rounded-lg mb-3.5">
-                                <span>🌸</span>
-                                <span class="truncate">Motif: <strong>{{ $st['motif'] }}</strong></span>
-                            </div>
-
-                            <!-- Action Button -->
-                            <a href="{{ $demoUrl }}?theme={{ $st['key'] }}" target="_blank" class="theme-demo-btn w-full py-2 px-3 rounded-xl text-xs font-medium text-center transition flex items-center justify-center gap-2 group/btn">
-                                <span>Lihat Demo Tema</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] transition-transform group-hover/btn:translate-x-0.5"></i>
-                            </a>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    <!-- Theme Filter Tab Script -->
-    <script>
-        function filterThemeEditions(edition, btn) {
-            const cards = document.querySelectorAll('.pricing-theme-card');
-            const buttons = document.querySelectorAll('.theme-filter-btn');
-            
-            buttons.forEach(b => b.classList.remove('active-filter-btn'));
-            btn.classList.add('active-filter-btn');
-            
-            cards.forEach(card => {
-                if (edition === 'all' || card.dataset.edition === edition) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-    </script>
-
-    <!-- Hairline Section Divider -->
-    <div class="section-hairline-divider"></div>
-
-    <!-- ================= CARA PEMESANAN MUDAH ================= -->
-    <section id="cara-pesan" class="py-24 relative pricing-section-base overflow-hidden">
-        <!-- Background Editorial Watermark -->
-        <div class="editorial-bg-watermark top-10 left-1/2 -translate-x-1/2 opacity-25">PROCESS</div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="section-tag-pill mb-3">Proses Praktis</span>
-                <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-white mb-4">3 Langkah Mudah &amp; Cepat</h2>
-                <p class="text-sm text-slate-400 leading-relaxed">
-                    Kami mendampingi proses dari persiapan data hingga undangan siap Anda sebar ke seluruh tamu.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-                <!-- Step 1 -->
-                <div class="luxury-card rounded-3xl p-8 text-center relative">
-                    <div class="step-badge w-12 h-12 rounded-2xl font-editorial font-bold text-xl flex items-center justify-center mx-auto mb-6">
-                        1
-                    </div>
-                    <h3 class="text-base font-semibold text-white mb-2">Pilih Paket &amp; Konsultasi</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Tentukan paket yang sesuai impian Anda, lalu klik tombol pesan untuk langsung terhubung dengan tim admin kami via WhatsApp.
-                    </p>
-                </div>
-
-                <!-- Step 2 -->
-                <div class="luxury-card rounded-3xl p-8 text-center relative">
-                    <div class="step-badge w-12 h-12 rounded-2xl font-editorial font-bold text-xl flex items-center justify-center mx-auto mb-6">
-                        2
-                    </div>
-                    <h3 class="text-base font-semibold text-white mb-2">Kirim Data &amp; Foto Acara</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed mb-4">
-                        Isi form detail nama mempelai, tanggal &amp; lokasi acara, lagu pilihan, foto galeri, serta nomor rekening digital gift.
-                    </p>
-                    <button type="button" onclick="openOrderTemplateModal()" class="step-action-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition">
-                        <span>📋</span>
-                        <span>Lihat Format Pesan WA</span>
-                    </button>
-                </div>
-
-                <!-- Step 3 -->
-                <div class="luxury-card rounded-3xl p-8 text-center relative">
-                    <div class="step-badge w-12 h-12 rounded-2xl font-editorial font-bold text-xl flex items-center justify-center mx-auto mb-6">
-                        3
-                    </div>
-                    <h3 class="text-base font-semibold text-white mb-2">Siap Dibagikan Seketika!</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        Dalam waktu 1x24 jam website undangan Anda live. Buat link undangan berlabel nama tamu otomatis lewat fitur generator link.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Hairline Section Divider -->
-    <div class="section-hairline-divider"></div>
-
-    <!-- ================= TESTIMONI PENGANTIN ================= -->
-    <section id="testimonials" class="py-24 relative pricing-section-alt overflow-hidden">
-        <!-- Background Editorial Watermark -->
-        <div class="editorial-bg-watermark top-10 -right-8 opacity-25">STORIES</div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-                <div class="max-w-xl">
-                    <span class="section-tag-pill mb-3">Kisah Bahagia</span>
-                    <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-white mb-3">Apa Kata Pasangan Pengantin?</h2>
-                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                        Ulasan asli dari pasangan yang telah mempercayakan undangan pernikahan digital mereka bersama kami.
-                    </p>
-                </div>
-                <div class="flex-shrink-0">
-                    <button type="button" onclick="openTestimonialModal()" class="btn-primary-action px-5 py-2.5 rounded-xl text-xs tracking-wider uppercase inline-flex items-center gap-2">
-                        <span>✍️</span>
-                        <span>Beri Ulasan / Testimoni</span>
-                    </button>
-                </div>
-            </div>
-
-            @if(session('success'))
-                <div class="mb-8 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs sm:text-sm flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-2">
-                        <span>🎉</span>
-                        <span>{{ session('success') }}</span>
-                    </div>
-                    <button type="button" onclick="this.parentElement.remove()" class="text-emerald-400 hover:text-white font-bold">&times;</button>
-                </div>
-            @endif
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                @forelse($testimonials as $testi)
-                    <div class="luxury-card rounded-2xl p-6 flex flex-col justify-between">
-                        <div>
-                            <!-- Stars & Package Pill -->
-                            <div class="flex items-center justify-between mb-4">
-                                <div class="flex text-amber-400 text-xs gap-1">
-                                    @for($i = 1; $i <= 5; $i++)
-                                        @if($i <= ($testi->rating ?? 5))
-                                            <i class="fa-solid fa-star"></i>
-                                        @else
-                                            <i class="fa-regular fa-star text-slate-600"></i>
-                                        @endif
-                                    @endfor
-                                </div>
-                                @if($testi->is_featured ?? false)
-                                    <span class="testi-badge px-2 py-0.5 rounded-full text-[10px] font-semibold text-pink-400 border-pink-500/30">
-                                        ⭐ Sorotan
-                                    </span>
+                                <span class="names" style="color: {{ $t['ink'] }};">Rizky <span class="amp" style="color: {{ $t['accent'] }};">&amp;</span> Dinda</span>
+                                @if($key === 'gold' && $t['key'] !== 'pendopo')
+                                    @include('gold-emblem', ['design' => $t['key'], 'placement' => 'catalog'])
                                 @else
-                                    <span class="testi-badge px-2 py-0.5 rounded-full text-[10px] font-medium">
-                                        {{ $testi->package_used ?? 'Gold Edition' }}
-                                    </span>
+                                    {!! $t['card_ornament_svg'] !!}
                                 @endif
-                            </div>
-
-                            <p class="testi-message text-xs sm:text-sm leading-relaxed mb-6 italic">
-                                "{{ $testi->message ?? '' }}"
-                            </p>
-                        </div>
-
-                        <div class="flex items-center gap-3 pt-4 border-t border-white/[0.08]">
-                            <div class="client-avatar w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0">
-                                {{ $testi->initials ?? 'W' }}
-                            </div>
-                            <div class="overflow-hidden">
-                                <div class="client-name text-xs font-semibold truncate">{{ $testi->names ?? 'Pasangan Bahagia' }}</div>
-                                <div class="client-meta text-[10px] flex items-center gap-1.5 truncate">
-                                    <span>📍 {{ $testi->wedding_city ?? 'Indonesia' }}</span>
-                                    <span>•</span>
-                                    <span class="text-emerald-500 font-medium">✓ Terverifikasi</span>
+                                <span class="label" style="color: {{ $t['ink'] }};">Undangan Pernikahan</span>
+                            </a>
+                            <div class="body">
+                                <span class="tagline">{{ $t['tag'] }} · {{ $key === 'gold' ? 'Gold Animasi' : ucfirst($key) }}</span>
+                                <h4>{{ $t['name'] }}</h4>
+                                <p>{{ $t['desc'] }}</p>
+                                <div class="design-actions">
+                                    <a class="open" href="{{ route('invitation.demo', ['theme' => $t['key']]) }}" target="_blank" rel="noopener">Lihat demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                    @if($package)
+                                        <button type="button" class="design-order" aria-haspopup="dialog"
+                                            data-order-url="{{ $package->getWhatsAppUrl($promoSettings->whatsapp_number, $t['name']) }}"
+                                            data-template="{{ $package->renderTemplate($orderTemplate, $t['name']) }}"
+                                            data-package="{{ $t['name'] }} · {{ $package->name }} · {{ $package->formatted_promo_price }}"
+                                            onclick="openOrderModal(this)">Pilih · {{ $package->formatted_promo_price }}</button>
+                                    @else
+                                        <span>Belum dijual</span>
+                                    @endif
                                 </div>
                             </div>
+                        </article>
+                    @endforeach
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </section>
+
+    {{-- 5. Keunggulan --}}
+    <section id="features" class="section section-on-white">
+        <div class="container">
+            <header class="section-head">
+                <p class="kicker">Yang Anda Dapatkan</p>
+                <h2 class="section-title">Fitur lengkap, dieksekusi dengan rapi</h2>
+                <div class="ornament">{!! $orn !!}</div>
+            </header>
+
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <span class="num">01</span>
+                    <div>
+                        <h3><i class="fa-solid fa-music"></i>Musik Latar Pilihan Anda</h3>
+                        <p>Gunakan lagu favorit dari YouTube atau berkas MP3. Musik berputar otomatis saat undangan dibuka, lengkap dengan tombol pemutar yang bisa dijeda.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="num">02</span>
+                    <div>
+                        <h3><i class="fa-solid fa-wallet"></i>Amplop Digital &amp; Kado</h3>
+                        <p>Tampilkan banyak rekening bank, QRIS, atau e-wallet dengan tombol salin satu-klik — ditambah alamat pengiriman kado fisik.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="num">03</span>
+                    <div>
+                        <h3><i class="fa-brands fa-whatsapp"></i>Generator Link Tamu</h3>
+                        <p>Buat ratusan link undangan bertamu perorangan dalam sekali klik — satuan maupun impor CSV — siap disebar lewat WhatsApp.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="num">04</span>
+                    <div>
+                        <h3><i class="fa-solid fa-palette"></i>{{ $themeCount }} Tema Undangan Digital</h3>
+                        <p>Mulai dari Classic Ivory dan Sogan Keraton hingga Peach Blossom, Mocha Latte, dan Black Onyx — setiap tema punya palet warna, ornamen, dan tata letak tersendiri, disusun bertingkat Bronze, Silver, dan Gold.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="num">05</span>
+                    <div>
+                        <h3><i class="fa-regular fa-comments"></i>RSVP &amp; Doa Restu</h3>
+                        <p>Tamu mengonfirmasi kehadiran beserta jumlah orang, lalu menuliskan doa yang langsung tampil di buku tamu secara real-time.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="num">06</span>
+                    <div>
+                        <h3><i class="fa-regular fa-images"></i>Galeri &amp; Kisah Kami</h3>
+                        <p>Foto prewedding tampil dalam galeri lightbox yang nyaman dilihat, ditemani linimasa perjalanan kisah Anda berdua.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="num">07</span>
+                    <div>
+                        <h3><i class="fa-solid fa-location-dot"></i>Peta &amp; Simpan Tanggal</h3>
+                        <p>Petunjuk lokasi Google Maps untuk akad dan resepsi, hitung mundur hari H, serta tombol simpan ke Google Calendar.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="num">08</span>
+                    <div>
+                        <h3><i class="fa-solid fa-wand-magic-sparkles"></i>Efek Partikel Halus</h3>
+                        <p>Kelopak bunga gugur, debu emas, kunang-kunang, atau salju — bisa dipilih dan disesuaikan intensitasnya saat mengatur undangan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 6. Paket & harga --}}
+    <section id="packages" class="section section-on-white">
+        <div class="container">
+            <header class="section-head">
+                <p class="kicker">Pilihan Paket</p>
+                <h2 class="section-title">Harga per koleksi desain</h2>
+                <div class="ornament">{!! $orn !!}</div>
+                <p class="lede">Semua paket mencakup fitur dan layanan yang sama. Harga mengikuti koleksi desain yang kamu pilih.</p>
+            </header>
+
+            <div class="package-grid">
+                @forelse($packages as $pkg)
+                @php $isPopular = $pkg->is_popular; @endphp
+                <div class="package-card {{ $isPopular ? 'popular' : '' }}">
+                    @if($isPopular)
+                    <span class="popular-flag">Paling Populer</span>
+                    @endif
+
+                    <div>
+                        <div class="package-heading">
+                            <h3 class="p-name">{{ $pkg->name }}</h3>
+                            <span class="p-period">{{ count($pkg->themeNames()) }} tema</span>
                         </div>
+
+                        <div class="price-block">
+                            @if($pkg->original_price > $pkg->promo_price)
+                            <div class="price-old">{{ $pkg->formatted_original_price }}</div>
+                            @endif
+                            <span class="price-now">{{ $pkg->formatted_promo_price }}</span>
+                            <span class="price-note">/ acara</span>
+                        </div>
+
+                        <p class="package-style">{{ $tiers[$pkg->theme_tiers[0]]['description'] }}</p>
                     </div>
+
+                    <div class="order-zone">
+                        <p class="p-desc"><i class="fa-solid fa-check" aria-hidden="true"></i> {{ \App\Models\PricingPackage::REVISION_POLICY }}</p>
+                        <a class="btn {{ $isPopular ? 'btn-gold' : 'btn-solid' }}" href="#themes"
+                            onclick="showCollection('{{ $pkg->theme_tiers[0] }}')">
+                            Lihat tema {{ ucfirst($pkg->theme_tiers[0]) }}
+                        </a>
+                    </div>
+                </div>
                 @empty
-                    <div class="col-span-full text-center py-12 p-6 luxury-card rounded-2xl">
-                        <div class="text-2xl mb-2">💬</div>
-                        <h4 class="text-sm font-semibold text-white mb-1">Belum Ada Ulasan Ditampilkan</h4>
-                        <p class="text-xs text-slate-400 mb-4">Jadilah pasangan pertama yang membagikan cerita dan pengalaman bahagia Anda bersama kami.</p>
-                        <button type="button" onclick="openTestimonialModal()" class="btn-primary-action px-4 py-2 rounded-xl text-xs tracking-wider uppercase">
-                            Tulis Ulasan Sekarang
-                        </button>
-                    </div>
+                    <p class="empty-packages">Belum ada paket aktif. Hubungi kami lewat WhatsApp untuk informasi pemesanan.</p>
                 @endforelse
             </div>
         </div>
     </section>
 
-    <!-- Hairline Section Divider -->
-    <div class="section-hairline-divider"></div>
+    {{-- 7. Cara pesan --}}
+    <section id="how-it-works" class="section">
+        <div class="container">
+            <header class="section-head">
+                <p class="kicker">Alur Pemesanan</p>
+                <h2 class="section-title">Empat langkah, selesai dalam sehari</h2>
+                <div class="ornament">{!! $orn !!}</div>
+            </header>
 
-    <!-- ================= FAQ ACCORDION ================= -->
-    <section id="faq" class="py-24 relative pricing-section-base overflow-hidden">
-        <!-- Background Editorial Watermark -->
-        <div class="editorial-bg-watermark top-8 -left-8 opacity-25">QUESTIONS</div>
+            <div class="steps-grid">
+                <div class="step">
+                    <span class="s-num">01</span>
+                    <h4>Pilih desain</h4>
+                    <p>Buka demo, lalu pilih desain favorit. Harga dan nama tema otomatis masuk ke pesan pesanan.</p>
+                </div>
+                <div class="step">
+                    <span class="s-num">02</span>
+                    <h4>Kirim data acara</h4>
+                    <p>Nama mempelai, jadwal akad &amp; resepsi, link maps, foto, dan lagu — cukup lewat WhatsApp.</p>
+                </div>
+                <div class="step">
+                    <span class="s-num">03</span>
+                    <h4>Proses 1&times;24 jam</h4>
+                    <p>Kami susun undangannya, Anda tinjau pratinjau dan ajukan revisi bila perlu.</p>
+                </div>
+                <div class="step">
+                    <span class="s-num">04</span>
+                    <h4>Sebar ke tamu</h4>
+                    <p>Gunakan generator link WhatsApp untuk mengirim undangan personal ke semua tamu sekali jalan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-14">
-                <span class="section-tag-pill mb-3">Bantuan &amp; Info</span>
-                <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-white mb-3">Pertanyaan yang Sering Diajukan</h2>
+    {{-- 8. Testimoni --}}
+    <section id="testimonials" class="section section-on-white">
+        <div class="container">
+            <div class="testi-head-row">
+                <header class="section-head" style="margin: 0;">
+                    <p class="kicker">Cerita Bahagia</p>
+                    <h2 class="section-title">Apa kata para pasangan</h2>
+                    <div class="ornament" style="justify-content:flex-start;">{!! $orn !!}</div>
+                </header>
+                <button type="button" onclick="openReviewModal()" class="btn btn-ghost">
+                    <i class="fa-regular fa-pen-to-square"></i>
+                    <span>Tulis Ulasan</span>
+                </button>
             </div>
 
-            <div class="space-y-3.5">
-                @php
-                    $faqs = $promoSettings->faqs ?? [];
-                @endphp
+            <div class="testi-grid">
+                @forelse($testimonials as $testi)
+                <div class="testi-card">
+                    <span class="qmark">&ldquo;</span>
+                    <span class="stars" role="img" aria-label="{{ $testi->rating }} dari 5 bintang">
+                        @for($i = 1; $i <= 5; $i++)
+                            <i class="fa-{{ $i <= $testi->rating ? 'solid' : 'regular' }} fa-star"></i>
+                        @endfor
+                    </span>
+                    <p class="msg">{{ $testi->message }}</p>
+                    <div class="who">
+                        <div class="name">{{ $testi->names }}</div>
+                        <div class="meta">{{ $testi->wedding_city ?? 'Indonesia' }} @if($testi->package_used)&middot; <em>{{ $testi->package_used }}</em>@endif</div>
+                    </div>
+                </div>
+                @empty
+                    <p class="empty-reviews">Belum ada ulasan. Jadilah yang pertama berbagi pengalaman.</p>
+                @endforelse
+            </div>
+        </div>
+    </section>
 
-                @foreach($faqs as $faq)
-                    <details class="luxury-card rounded-xl p-5 cursor-pointer group">
-                        <summary class="faq-summary font-medium text-sm flex justify-between items-center list-none select-none">
-                            <span>{{ $faq['question'] ?? '' }}</span>
-                            <span class="text-slate-400 group-open:rotate-180 transition-transform duration-200 text-xs">▼</span>
-                        </summary>
-                        <p class="faq-answer text-xs mt-3.5 leading-relaxed">
-                            {!! $faq['answer'] ?? '' !!}
-                        </p>
-                    </details>
+    {{-- 9. FAQ --}}
+    <section id="faqs" class="section">
+        <div class="container">
+            <header class="section-head">
+                <p class="kicker">Pertanyaan Umum</p>
+                <h2 class="section-title">Hal yang sering ditanyakan</h2>
+                <div class="ornament">{!! $orn !!}</div>
+            </header>
+
+            @php
+                $faqsList = $promoSettings->faqs ?? [
+                    [
+                        'question' => 'Berapa lama proses pembuatan undangan digital?',
+                        'answer' => 'Pengerjaan kilat hanya 1x24 jam setelah data acara lengkap (nama mempelai, tanggal & lokasi acara, foto prewedding, dan lagu pilihan) kami terima.'
+                    ],
+                    [
+                        'question' => 'Apakah bisa menggunakan musik YouTube pilihan sendiri?',
+                        'answer' => 'Tentu bisa. Cukup kirimkan link video YouTube yang Anda sukai, dan sistem kami akan memutarnya otomatis ketika tamu membuka undangan.'
+                    ],
+                    [
+                        'question' => 'Apakah ada batas maksimal jumlah tamu?',
+                        'answer' => 'Tidak ada batas. Anda bebas menyebarkan link undangan ke ratusan bahkan ribuan tamu tanpa biaya tambahan per tamu.'
+                    ],
+                    [
+                        'question' => 'Bagaimana jika ada revisi perubahan jadwal atau lokasi?',
+                        'answer' => \App\Models\PricingPackage::REVISION_ANSWER
+                    ],
+                    [
+                        'question' => 'Apakah data rekening amplop digital saya aman?',
+                        'answer' => 'Aman. Sistem hanya menampilkan nomor rekening Anda beserta tombol salin — transfer masuk langsung ke rekening pribadi tanpa perantara.'
+                    ]
+                ];
+            @endphp
+
+            <div class="faq-list">
+                @foreach($faqsList as $idx => $faq)
+                <div class="faq-item">
+                    <button type="button" class="faq-q" onclick="toggleFaq({{ $idx }})">
+                        <span>{{ $faq['question'] === 'Apa yang terjadi jika masa aktif undangan (3 bulan) telah habis?' ? 'Apa yang terjadi jika masa aktif undangan telah habis?' : $faq['question'] }}</span>
+                        <i class="fa-solid fa-plus faq-icon" id="faq-icon-{{ $idx }}"></i>
+                    </button>
+                    <div class="faq-a" id="faq-ans-{{ $idx }}">
+                        <p style="margin:0;">{{ $faq['answer'] === 'Hubungi kami jika jadwal atau lokasi berubah. Ketentuan revisi mengikuti paket yang dipilih.' ? \App\Models\PricingPackage::REVISION_ANSWER : $faq['answer'] }}</p>
+                    </div>
+                </div>
                 @endforeach
             </div>
         </div>
     </section>
 
-    </div> <!-- End .pricing-canvas-wrap -->
-
-    <!-- ================= FOOTER ================= -->
-    <footer class="py-12 border-t border-white/[0.06] bg-[#07080b] pricing-footer text-slate-400 text-xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-white/[0.06] text-white flex items-center justify-center font-bold">
-                    💍
-                </div>
-                <div>
-                    <strong class="text-white font-editorial block">The Wedding Invitation</strong>
-                    <span class="text-[11px] text-slate-500">Curated Digital Wedding Studio</span>
-                </div>
+    {{-- 10. Footer --}}
+    <footer class="site-footer">
+        <div class="container">
+            <div class="top">
+                <a href="{{ url('/') }}" class="brand" style="text-decoration:none;">
+                    @include('janjiara-logo')
+                </a>
+                <nav>
+                    <a href="#features">Keunggulan</a>
+                    <a href="#themes">Tema</a>
+                    <a href="#packages">Paket Harga</a>
+                    <a href="#faqs">FAQ</a>
+                </nav>
             </div>
-
-            <p class="text-slate-500 text-[11px]">
-                &copy; {{ date('Y') }} The Wedding Invitation. All rights reserved.
-            </p>
+            <div class="bottom">
+                <span>&copy; {{ date('Y') }} Janjiara. Seluruh hak cipta dilindungi.</span>
+                <span>Terima kasih telah mempercayakan momen bahagia Anda kepada kami.</span>
+            </div>
         </div>
     </footer>
 
-    <!-- ================= FLOATING WHATSAPP BUTTON ================= -->
-    <a href="https://wa.me/{{ $adminPhone }}?text=Halo%20Admin,%20saya%20tertarik%20dengan%20undangan%20digital%20pernikahan.%20Bisa%20info%20lebih%20lanjut?" target="_blank" class="floating-whatsapp-btn fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-full font-medium text-xs tracking-wide" title="Chat via WhatsApp">
-        <i class="fa-brands fa-whatsapp text-lg"></i>
-        <span class="hidden sm:inline font-semibold">Tanya Kami di WhatsApp</span>
-    </a>
+    {{-- Modal: format pemesanan --}}
+    <div id="modal-order" class="modal" role="dialog" aria-modal="true" aria-label="Format pemesanan">
+        <div class="modal-card">
+            <button type="button" onclick="closeOrderModal()" class="modal-close" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+            <p class="kicker">Formulir Pemesanan</p>
+            <h3>Format data pesanan</h3>
+            <p class="modal-sub">Salin format di bawah ini, isi datanya, lalu kirimkan lewat WhatsApp.</p>
 
-    <!-- ================= MODAL: TULIS ULASAN / TESTIMONI ================= -->
-    <div id="testimonialModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden transition-all duration-300">
-        <div class="luxury-card rounded-3xl max-w-lg w-full p-6 sm:p-8 relative border border-white/10 max-h-[90vh] overflow-y-auto shadow-2xl">
-            <!-- Close Button -->
-            <button type="button" onclick="closeTestimonialModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white text-xl w-8 h-8 rounded-full bg-white/5 flex items-center justify-center transition">
-                &times;
-            </button>
+            <textarea id="order-template-textarea" rows="12" class="ro-template" readonly></textarea>
 
-            <!-- Modal Header -->
-            <div class="mb-6 text-center">
-                <div class="w-10 h-10 rounded-xl bg-white/[0.08] text-white border border-white/15 flex items-center justify-center text-lg mx-auto mb-3">
-                    ✍️
-                </div>
-                <h3 class="font-editorial text-xl font-semibold text-white">Bagikan Cerita Bahagia Anda</h3>
-                <p class="text-xs text-slate-400 mt-1">Ulasan Anda menjadi inspirasi berharga bagi calon pengantin lainnya.</p>
+            <div class="modal-actions">
+                <button type="button" onclick="copyOrderTemplate()" id="btn-copy-template" class="btn btn-solid">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Salin Format</span>
+                </button>
+
             </div>
+        </div>
+    </div>
 
-            <!-- Form -->
-            <form action="{{ route('pricing.testimonial') }}" method="POST" class="space-y-4">
+    {{-- Modal: tulis ulasan --}}
+    <div id="modal-review" class="modal" role="dialog" aria-modal="true" aria-label="Tulis ulasan">
+        <div class="modal-card">
+            <button type="button" onclick="closeReviewModal()" class="modal-close" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+            <p class="kicker">Testimoni</p>
+            <h3>Bagikan cerita bahagia Anda</h3>
+            <p class="modal-sub">Ulasan Anda sangat berarti bagi calon pasangan lainnya.</p>
+
+            <form id="form-review" onsubmit="submitReview(event)">
                 @csrf
-                <div>
-                    <label class="block text-xs font-medium text-slate-300 mb-1.5">
-                        Nama Pasangan Pengantin <span class="text-rose-400">*</span>
-                    </label>
-                    <input type="text" name="names" required placeholder="Contoh: Rian & Amanda" class="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-white/40 transition">
+                <div class="field">
+                    <label for="rv-names">Nama Pasangan</label>
+                    <input type="text" id="rv-names" name="names" required placeholder="Contoh: Rizky & Dinda">
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium text-slate-300 mb-1.5">
-                            Kota / Domisili
-                        </label>
-                        <input type="text" name="wedding_city" placeholder="Contoh: Jakarta Selatan" class="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-white/40 transition">
+                <div class="field-row">
+                    <div class="field">
+                        <label for="rv-city">Kota Pernikahan</label>
+                        <input type="text" id="rv-city" name="wedding_city" placeholder="Contoh: Bandung">
                     </div>
-                    <div>
-                        <label class="block text-xs font-medium text-slate-300 mb-1.5">
-                            Pilihan Paket
-                        </label>
-                        <select name="package_used" class="w-full px-4 py-2.5 rounded-xl bg-[#181a24] border border-white/10 text-white text-xs focus:outline-none focus:border-white/40 transition">
-                            <option value="Silver Edition">Silver Edition</option>
-                            <option value="Gold Edition" selected>Gold Edition</option>
-                            <option value="Platinum Sultan VIP">Platinum Sultan VIP</option>
-                            <option value="Custom Exclusive">Custom Exclusive</option>
+                    <div class="field">
+                        <label for="rv-pkg">Paket yang Digunakan</label>
+                        <select name="package_used" id="rv-pkg">
+                            <option value="">Tidak disebutkan</option>
+                            @foreach($packages as $package)
+                                <option value="{{ $package->name }}">{{ $package->name }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </div>
 
-                <!-- Rating Stars Selection -->
-                <div>
-                    <label class="block text-xs font-medium text-slate-300 mb-1.5">
-                        Rating Kepuasan <span class="text-rose-400">*</span>
-                    </label>
-                    <div class="flex items-center gap-2 p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
-                        <div id="starContainer" class="flex text-amber-400 text-lg gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-star star-item" data-rating="1" onclick="setRating(1)"></i>
-                            <i class="fa-solid fa-star star-item" data-rating="2" onclick="setRating(2)"></i>
-                            <i class="fa-solid fa-star star-item" data-rating="3" onclick="setRating(3)"></i>
-                            <i class="fa-solid fa-star star-item" data-rating="4" onclick="setRating(4)"></i>
-                            <i class="fa-solid fa-star star-item" data-rating="5" onclick="setRating(5)"></i>
-                        </div>
-                        <input type="hidden" id="ratingInput" name="rating" value="5">
-                        <span id="ratingLabel" class="text-xs text-white font-medium ml-2">Sangat Puas (5/5)</span>
+                <div class="field">
+                    <label>Rating Kepuasan</label>
+                    <div class="star-picker" id="star-rating-picker">
+                        @for($i = 1; $i <= 5; $i++)
+                        <button type="button" onclick="setReviewRating({{ $i }})" class="star-btn on" data-val="{{ $i }}" aria-label="Rating {{ $i }} bintang">
+                            <i class="fa-solid fa-star"></i>
+                        </button>
+                        @endfor
+                        <input type="hidden" name="rating" id="review-rating-val" value="5">
+                        <span class="rating-label" id="rating-text-label">5.0 (Sangat Puas)</span>
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-medium text-slate-300 mb-1.5">
-                        Pesan Ulasan &amp; Pengalaman <span class="text-rose-400">*</span>
-                    </label>
-                    <textarea name="message" rows="3" required placeholder="Ceritakan kepuasan Anda dan tanggapan para tamu saat menerima undangan digital ini..." class="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-white/40 transition resize-none"></textarea>
+                <div class="field">
+                    <label for="rv-msg">Kesan &amp; Pengalaman</label>
+                    <textarea name="message" id="rv-msg" rows="4" required placeholder="Ceritakan kesan Anda dan kerabat saat menggunakan undangan digital kami..."></textarea>
                 </div>
 
-                <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-[11px] text-slate-300 flex items-start gap-2">
-                    <span class="text-xs">🛡️</span>
-                    <span>Testimoni Anda akan dimoderasi oleh admin kami sebelum ditayangkan secara publik.</span>
-                </div>
-
-                <div class="flex items-center justify-end gap-3 pt-2">
-                    <button type="button" onclick="closeTestimonialModal()" class="btn-secondary-action px-4 py-2 rounded-xl text-xs font-medium transition">
-                        Batal
-                    </button>
-                    <button type="submit" class="btn-primary-action px-5 py-2 rounded-xl text-xs tracking-wider uppercase">
-                        Kirim Ulasan
-                    </button>
-                </div>
+                <button type="submit" id="btn-submit-review" class="btn btn-solid" style="width:100%;">
+                    <i class="fa-regular fa-paper-plane"></i>
+                    <span>Kirim Ulasan</span>
+                </button>
             </form>
         </div>
     </div>
 
-    <!-- ================= MODAL: FORMAT FORMULIR PEMESANAN WHATSAPP ================= -->
-    <div id="orderTemplateModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden transition-all duration-300">
-        <div class="luxury-card rounded-3xl max-w-xl w-full p-6 sm:p-8 relative border border-white/10 max-h-[90vh] overflow-y-auto shadow-2xl">
-            <!-- Close Button -->
-            <button type="button" onclick="closeOrderTemplateModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white text-xl w-8 h-8 rounded-full bg-white/5 flex items-center justify-center transition">
-                &times;
-            </button>
+    {{-- Toast --}}
+    <div id="toast" role="status"><i class="fa-solid fa-circle-check"></i><span id="toast-msg">Notifikasi</span></div>
 
-            <!-- Header -->
-            <div class="mb-5">
-                <div class="flex items-center gap-3 mb-2">
-                    <div class="w-9 h-9 rounded-xl bg-white/[0.08] text-white flex items-center justify-center text-base">
-                        📋
-                    </div>
-                    <div>
-                        <h3 class="font-editorial text-lg font-semibold text-white">Format Data Pemesanan</h3>
-                        <p class="text-xs text-slate-400">Salin formulir ini, lengkapi datanya, lalu kirimkan ke WhatsApp Admin</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Preformatted Text Box -->
-            <div class="relative mb-5">
-                <textarea 
-                    id="clientTemplateText" 
-                    rows="12" 
-                    readonly 
-                    class="w-full px-4 py-3 rounded-2xl bg-black/50 border border-white/10 text-slate-200 font-mono text-[11px] leading-relaxed focus:outline-none select-all"
-                >{{ $orderTemplate }}</textarea>
-            </div>
-
-            <!-- Actions -->
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
-                <button type="button" id="copyTemplateBtn" onclick="copyClientTemplate()" class="btn-secondary-action w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs font-medium inline-flex items-center justify-center gap-2 transition">
-                    <span id="copyBtnIcon">📋</span>
-                    <span id="copyBtnText">Salin Teks Format</span>
-                </button>
-
-                <a href="https://wa.me/{{ $adminPhone }}?text=Halo%20Admin,%20saya%20ingin%20mengirimkan%20data%20formulir%20pemesanan%20undangan%20pernikahan." target="_blank" class="w-full sm:w-auto btn-primary-action px-5 py-2.5 rounded-xl text-xs tracking-wider uppercase inline-flex items-center justify-center gap-2">
-                    <i class="fa-brands fa-whatsapp text-sm"></i>
-                    <span>Kirim ke WhatsApp</span>
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <!-- ================= JAVASCRIPT MODAL & RATING HANDLERS ================= -->
     <script>
-        function updateThemeToggleUI(theme) {
-            const icon = document.getElementById('themeToggleIcon');
-            const text = document.getElementById('themeToggleText');
-            if (!icon) return;
-            if (theme === 'light') {
-                icon.textContent = '☀️';
-                if (text) text.textContent = 'Mode Terang';
-            } else {
-                icon.textContent = '🌙';
-                if (text) text.textContent = 'Mode Gelap';
-            }
+        const modeButton = document.getElementById('display-mode');
+
+        function updateDisplayMode(mode) {
+            document.documentElement.dataset.mode = mode;
+            modeButton.setAttribute('aria-pressed', String(mode === 'dark'));
+            modeButton.title = mode === 'dark' ? 'Gunakan mode terang' : 'Gunakan mode gelap';
         }
 
-        function togglePricingTheme() {
-            const isLight = document.documentElement.classList.contains('theme-light');
-            if (isLight) {
-                document.documentElement.classList.remove('theme-light');
-                localStorage.setItem('pricing_theme', 'dark');
-                updateThemeToggleUI('dark');
-            } else {
-                document.documentElement.classList.add('theme-light');
-                localStorage.setItem('pricing_theme', 'light');
-                updateThemeToggleUI('light');
-            }
-        }
-
-        document.addEventListener('DOMContentLoaded', function() {
-            const savedTheme = localStorage.getItem('pricing_theme') || 'dark';
-            updateThemeToggleUI(savedTheme);
+        updateDisplayMode(initialMode);
+        modeButton.addEventListener('click', () => {
+            const mode = document.documentElement.dataset.mode === 'dark' ? 'light' : 'dark';
+            updateDisplayMode(mode);
+            try {
+                localStorage.setItem(displayPreference, mode);
+            } catch {}
         });
 
-        function openTestimonialModal() {
-            document.getElementById('testimonialModal').classList.remove('hidden');
+        /* FAQ accordion */
+        function toggleFaq(idx) {
+            const ans = document.getElementById(`faq-ans-${idx}`);
+            const icon = document.getElementById(`faq-icon-${idx}`);
+            const isOpen = ans.classList.contains('open');
+            document.querySelectorAll('.faq-a.open').forEach(a => a.classList.remove('open'));
+            document.querySelectorAll('.faq-icon.open').forEach(i => i.classList.remove('open'));
+            if (!isOpen) {
+                ans.classList.add('open');
+                icon.classList.add('open');
+            }
         }
 
-        function closeTestimonialModal() {
-            document.getElementById('testimonialModal').classList.add('hidden');
+        /* Modal format pemesanan */
+        const orderDialog = document.getElementById('modal-order');
+        const contactLink = document.getElementById('contact-link');
+        const consultationUrl = contactLink.href;
+        const headerActions = contactLink.parentElement;
+        let selectedPackage;
+
+        function openOrderModal(button) {
+            selectedPackage = button;
+            orderDialog.querySelector('h3').textContent = button.dataset.package;
+            document.getElementById('order-template-textarea').value = button.dataset.template;
+            contactLink.href = button.dataset.orderUrl;
+            orderDialog.querySelector('.modal-actions').append(contactLink);
+            orderDialog.classList.add('open');
+            orderDialog.querySelector('.modal-card').scrollTop = 0;
+            orderDialog.querySelector('.modal-close').focus();
         }
 
-        function openOrderTemplateModal() {
-            document.getElementById('orderTemplateModal').classList.remove('hidden');
+        function closeOrderModal() {
+            orderDialog.classList.remove('open');
+            contactLink.href = consultationUrl;
+            headerActions.prepend(contactLink);
+            selectedPackage?.focus();
         }
 
-        function closeOrderTemplateModal() {
-            document.getElementById('orderTemplateModal').classList.add('hidden');
-        }
-
-        const ratingLabels = {
-            1: 'Kecewa (1/5)',
-            2: 'Kurang (2/5)',
-            3: 'Cukup (3/5)',
-            4: 'Puas (4/5)',
-            5: 'Sangat Puas (5/5)'
-        };
-
-        function setRating(rating) {
-            document.getElementById('ratingInput').value = rating;
-            document.getElementById('ratingLabel').textContent = ratingLabels[rating] || (rating + '/5');
-            
-            const stars = document.querySelectorAll('.star-item');
-            stars.forEach((star, index) => {
-                const r = index + 1;
-                if (r <= rating) {
-                    star.className = 'fa-solid fa-star star-item';
-                } else {
-                    star.className = 'fa-regular fa-star text-slate-600 star-item';
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && orderDialog.classList.contains('open')) closeOrderModal();
+        });
+        async function copyOrderTemplate() {
+            const textarea = document.getElementById('order-template-textarea');
+            textarea.select();
+            try {
+                await navigator.clipboard.writeText(textarea.value);
+            } catch {
+                if (!document.execCommand('copy')) {
+                    showToast('Pilih dan salin teks pesanan secara manual.', true);
+                    return;
                 }
+            }
+            showToast('Format pemesanan berhasil disalin.');
+        }
+
+        /* Modal ulasan */
+        function openReviewModal() {
+            document.getElementById('modal-review').classList.add('open');
+        }
+        function closeReviewModal() {
+            document.getElementById('modal-review').classList.remove('open');
+        }
+
+        function setReviewRating(rating) {
+            document.getElementById('review-rating-val').value = rating;
+            const labels = {
+                5: '5.0 (Sangat Puas)',
+                4: '4.0 (Puas)',
+                3: '3.0 (Cukup Baik)',
+                2: '2.0 (Kurang)',
+                1: '1.0 (Kecewa)'
+            };
+            document.getElementById('rating-text-label').textContent = labels[rating] || `${rating}.0`;
+
+            document.querySelectorAll('.star-btn').forEach(btn => {
+                const val = parseInt(btn.dataset.val);
+                btn.classList.toggle('on', val <= rating);
             });
         }
 
-        function copyClientTemplate() {
-            const text = document.getElementById('clientTemplateText').value;
-            navigator.clipboard.writeText(text).then(() => {
-                const btnText = document.getElementById('copyBtnText');
-                const btnIcon = document.getElementById('copyBtnIcon');
-                
-                const originalText = btnText.textContent;
-                const originalIcon = btnIcon.textContent;
-                
-                btnText.textContent = 'Berhasil Disalin!';
-                btnIcon.textContent = '✅';
-                
-                setTimeout(() => {
-                    btnText.textContent = originalText;
-                    btnIcon.textContent = originalIcon;
-                }, 2500);
-            }).catch(() => {
-                alert('Gagal menyalin teks. Silakan salin manual dari kotak formulir.');
-            });
+        async function submitReview(e) {
+            e.preventDefault();
+            const form = e.target;
+            const btn = document.getElementById('btn-submit-review');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Mengirim...</span>';
+
+            const formData = new FormData(form);
+
+            try {
+                const res = await fetch("{{ route('pricing.testimonial') }}", {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                        'Accept': 'application/json'
+                    },
+                    body: formData
+                });
+
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    showToast('Terima kasih! Testimoni Anda sedang kami tinjau.');
+                    form.reset();
+                    setReviewRating(5);
+                    closeReviewModal();
+                } else {
+                    showToast(data.message || 'Ulasan belum terkirim. Coba lagi.', true);
+                }
+            } catch (err) {
+                showToast('Pengiriman belum terkonfirmasi. Periksa koneksi dan coba lagi.', true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-regular fa-paper-plane"></i><span>Kirim Ulasan</span>';
+            }
         }
 
-        window.addEventListener('click', function(e) {
-            const tModal = document.getElementById('testimonialModal');
-            const oModal = document.getElementById('orderTemplateModal');
-            if (e.target === tModal) closeTestimonialModal();
-            if (e.target === oModal) closeOrderTemplateModal();
+        /* Toast */
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById('toast');
+            toast.querySelector('i').className = isError ? 'fa-solid fa-circle-exclamation' : 'fa-solid fa-circle-check';
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3500);
+        }
+
+        const tierButtons = document.querySelectorAll('.theme-filters button');
+        const styleFilter = document.getElementById('theme-style');
+
+        function filterThemes() {
+            const tier = document.querySelector('.theme-filters [aria-pressed="true"]').dataset.tier;
+            let total = 0;
+            document.querySelectorAll('.theme-group').forEach(group => {
+                let visible = 0;
+                group.querySelectorAll('.theme-card').forEach(card => {
+                    card.hidden = Boolean(styleFilter.value && card.dataset.style !== styleFilter.value);
+                    if (!card.hidden) visible++;
+                });
+                group.hidden = !visible || Boolean(tier && group.dataset.tier !== tier);
+                if (!group.hidden) total += visible;
+            });
+            document.getElementById('theme-result').textContent = total
+                ? total + ' tema'
+                : 'Belum ada tema yang cocok. Coba pilih Semua gaya.';
+        }
+
+        function showCollection(key, resetStyle = true) {
+            if (resetStyle) styleFilter.value = '';
+            tierButtons.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.tier === key)));
+            filterThemes();
+        }
+        tierButtons.forEach(button => button.addEventListener('click', () => showCollection(button.dataset.tier, false)));
+        styleFilter.addEventListener('change', filterThemes);
+        filterThemes();
+
+        /* Tutup modal saat klik backdrop */
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target !== modal) return;
+                if (modal === orderDialog) closeOrderModal();
+                else closeReviewModal();
+            });
         });
     </script>
 </body>

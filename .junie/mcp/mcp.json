@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "C:\\Program Files\\php\\8.5\\php.exe",
+            "args": [
+                "C:\\laragon\\www\\wedding-invitation\\artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}

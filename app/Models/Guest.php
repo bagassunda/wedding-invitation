@@ -42,11 +42,12 @@ class Guest extends Model
             }
 
             if (empty($guest->slug)) {
-                $baseSlug = Str::slug($guest->name);
+                $baseSlug = Str::slug($guest->name) ?: 'tamu';
                 $slug = $baseSlug;
                 $count = 1;
-                while (static::where('event_id', $guest->event_id)->where('slug', $slug)->exists()) {
-                    $slug = "{$baseSlug}-{$count}";
+                while (static::where('slug', $slug)->exists()) {
+                    $suffix = "-{$count}";
+                    $slug = substr($baseSlug, 0, 255 - strlen($suffix)).$suffix;
                     $count++;
                 }
                 $guest->slug = $slug;
@@ -60,7 +61,8 @@ class Guest extends Model
     public function getInvitationUrlAttribute(): string
     {
         $eventSlug = $this->event->slug ?? 'rizky-dinda';
-        return url('/' . $eventSlug . '?to=' . urlencode($this->name));
+
+        return url('/'.$eventSlug.'?to='.urlencode($this->name));
     }
 
     /**
@@ -73,7 +75,7 @@ class Guest extends Model
         $setting = $this->event ?? EventSetting::getSettings();
         $groom = $setting->groom_nickname ?? 'Rizky';
         $bride = $setting->bride_nickname ?? 'Dinda';
-        
+
         return "Kepada Yth. *{$name}*,\n\nTanpa mengurangi rasa hormat, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:\n\n💍 *{$groom} & {$bride}*\n\nInfo lengkap acara & konfirmasi kehadiran (RSVP) dapat diakses melalui tautan undangan berikut:\n{$url}\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu.\n\nTerima kasih atas perhatian dan doa hangatnya. 🙏✨";
     }
 
@@ -85,12 +87,13 @@ class Guest extends Model
         $phone = preg_replace('/[^0-9]/', '', $this->phone ?? '');
         $text = urlencode($this->whatsapp_share_text);
 
-        if (!empty($phone)) {
+        if (! empty($phone)) {
             if (str_starts_with($phone, '0')) {
-                $phone = '62' . substr($phone, 1);
+                $phone = '62'.substr($phone, 1);
             } elseif (str_starts_with($phone, '8')) {
-                $phone = '62' . $phone;
+                $phone = '62'.$phone;
             }
+
             return "https://api.whatsapp.com/send?phone={$phone}&text={$text}";
         }
 

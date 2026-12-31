@@ -81,31 +81,36 @@
                 <option value="featured" {{ request('status') === 'featured' ? 'selected' : '' }}>⭐ Sorotan (Featured)</option>
             </select>
 
-            <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama pasangan / ulasan..." class="form-control" style="width: 240px;">
+            <input type="text" name="q" data-table-search="#testimonialsTable" value="{{ request('q') }}" placeholder="Cari nama pasangan / ulasan..." class="form-control" style="width: 240px;">
             <button type="submit" class="btn btn-secondary btn-sm">Cari</button>
             @if(request()->hasAny(['q', 'status']) && (request('status') !== 'all' || request('q')))
                 <a href="{{ route('admin.testimonials.index') }}" class="btn btn-secondary btn-sm">Reset</a>
             @endif
         </form>
 
-        <span style="font-size: 0.85rem; color: #64748b;">
-            Menampilkan <strong>{{ $testimonials->count() }}</strong> dari <strong>{{ $testimonials->total() }}</strong> testimoni
-        </span>
+        <div style="display: flex; gap: 0.75rem; align-items: center;">
+            <button type="button" onclick="exportTableToCSV('#testimonialsTable', 'daftar-testimoni-{{ date('Ymd') }}.csv')" class="btn btn-secondary" title="Export tabel ke file CSV / Excel">
+                <span>📥</span> Export CSV
+            </button>
+            <span style="font-size: 0.85rem; color: #64748b;">
+                Menampilkan <strong>{{ $testimonials->count() }}</strong> dari <strong>{{ $testimonials->total() }}</strong> testimoni
+            </span>
+        </div>
     </div>
 
     <div class="table-responsive">
-        <table class="table">
+        <table id="testimonialsTable" class="table">
             <thead>
                 <tr>
                     <th style="width: 40px;">#</th>
-                    <th>Pasangan Klien</th>
-                    <th>Kota / Asal</th>
-                    <th>Paket / Edisi</th>
-                    <th>Rating</th>
+                    <th class="sortable">Pasangan Klien</th>
+                    <th class="sortable">Kota / Asal</th>
+                    <th class="sortable">Paket / Edisi</th>
+                    <th class="sortable">Rating</th>
                     <th>Isi Ulasan & Feedback</th>
-                    <th>Waktu Masuk</th>
-                    <th style="text-align: center;">Tampil Publik</th>
-                    <th style="text-align: center;">Sorotan</th>
+                    <th class="sortable">Waktu Masuk</th>
+                    <th class="sortable" style="text-align: center;">Tampil Publik</th>
+                    <th class="sortable" style="text-align: center;">Sorotan</th>
                     <th style="text-align: right; width: 130px;">Aksi</th>
                 </tr>
             </thead>
@@ -129,7 +134,7 @@
                         </td>
                         <td>
                             <span class="badge" style="background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe;">
-                                {{ $item->package_used ?? 'Gold Edition' }}
+                                {{ $item->package_used ?? '—' }}
                             </span>
                         </td>
                         <td>
@@ -233,10 +238,10 @@
                         Paket / Edisi Tema
                     </label>
                     <select name="package_used" class="form-control">
-                        <option value="Silver Edition">Silver Edition</option>
-                        <option value="Gold Edition" selected>Gold Edition</option>
-                        <option value="Platinum Sultan VIP">Platinum Sultan VIP</option>
-                        <option value="Custom Exclusive">Custom Exclusive</option>
+                        <option value="">Tanpa paket</option>
+                        @foreach($packages as $package)
+                            <option value="{{ $package->name }}">{{ $package->name }}{{ $package->is_active ? '' : ' (nonaktif)' }}</option>
+                        @endforeach
                     </select>
                 </div>
             </div>
@@ -312,7 +317,12 @@
                     <label class="form-label" style="font-weight: 600; color: #334155; margin-bottom: 0.4rem; display: block;">
                         Paket / Edisi Tema
                     </label>
-                    <input type="text" id="edit_package_used" name="package_used" class="form-control" placeholder="Contoh: Gold Edition">
+                    <input type="text" id="edit_package_used" name="package_used" class="form-control" list="review-packages" maxlength="100">
+                    <datalist id="review-packages">
+                        @foreach($packages as $package)
+                            <option value="{{ $package->name }}"></option>
+                        @endforeach
+                    </datalist>
                 </div>
             </div>
 

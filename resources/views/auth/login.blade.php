@@ -3,24 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Administrator - Wedding Invitation</title>
+    <title>Login Administrator - Janjiara</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('img/janjiara-mark.svg') }}">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- CSS -->
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
     <!-- Master Stylesheet (Modular SCSS Source: resources/scss/style.scss) -->
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/janjiara-logo.css') }}">
 </head>
 <body class="login-page">
 
     <div class="login-card">
         <div class="login-header">
-            <div class="login-logo">💍</div>
-            <h2>Wedding Admin</h2>
+            <div class="brand">
+                @include('janjiara-logo')
+            </div>
+            <h2>Login Admin</h2>
             <p>Silakan login untuk mengelola undangan pernikahan</p>
         </div>
 
@@ -61,7 +65,7 @@
             </div>
 
             <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem; font-size: 0.95rem;">
-                🔐 Masuk ke Panel Admin
+                Masuk ke Panel Admin
             </button>
         </form>
 

@@ -6,6 +6,9 @@
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>Generator Link Undangan - {{ $setting->groom_nickname }} &amp; {{ $setting->bride_nickname }}</title>
 
+  <link rel="icon" type="image/svg+xml" href="{{ asset('img/janjiara-mark.svg') }}">
+  <link rel="stylesheet" href="{{ asset('css/janjiara-logo.css') }}">
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -43,106 +46,159 @@
     }
   </script>
 
-  <!-- Master Stylesheet (Modular SCSS Source: resources/scss/style.scss) -->
-  <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+  <!-- Font Awesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    body.generator-page {
+      background: radial-gradient(ellipse at top right, #1a342d, transparent 42rem), #0c1816;
+      color: #f7f4ec;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color-scheme: dark;
+    }
+    .glass-card {
+      background: #152522;
+      border: 1px solid #30423d;
+      box-shadow: 0 12px 30px #07141133;
+    }
+    .gold-border { border-color: #ffffff24 !important; }
+    .gold-btn { background: #e5c794; color: #182521; font-weight: 700; transition: background .2s; }
+    .gold-btn:hover { background: #f5dfb9; }
+    .gold-btn:disabled { opacity: .7; cursor: wait; }
+    .method { color: #c2cfc8; }
+    .method:hover { background: #ffffff0d; }
+    .method[aria-pressed="true"] { background: #335247; color: #fff7e7; }
+    .method i { display: none; }
+    @media (min-width: 640px) { .method i { display: inline; } }
+    input[type="text"], input[type="number"], select, textarea {
+      background-color: #0f1d1a !important;
+      border: 1px solid #40534b !important;
+      color: #faf9f4;
+      min-width: 0;
+    }
+    input::placeholder, textarea::placeholder { color: #98a8a0 !important; }
+    :is(input,select,textarea,button,a):focus-visible {
+      outline: 2px solid #dfca97 !important;
+      outline-offset: 2px;
+    }
+    @media (max-width: 639px) {
+      #form-single-generator :is(input,select), #form-batch-text :is(input,select,textarea) { font-size: 16px; }
+    }
+
+    /* Custom Scrollbar */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(197, 155, 78, 0.4);
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(197, 155, 78, 0.7);
+    }
+
+    /* Table Styling */
+    #guests-table th {
+      letter-spacing: 0.1em;
+      font-family: 'Cinzel', serif;
+    }
+    #guests-table tr:hover {
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased generator-page">
 
-  <!-- NAVBAR ATAS -->
-  <header class="sticky top-0 z-40 border-b gold-border bg-[#0f1013]/80 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-brand-500/10 border gold-border flex items-center justify-center text-lg shadow-inner shrink-0">
-          💌
-        </div>
-        <div class="truncate">
-          <h1 class="text-sm sm:text-base font-bold tracking-wide flex items-center gap-2">
-            <span class="gold-gradient-text font-display">Link Studio Generator</span>
-            <span class="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full bg-brand-500/15 text-brand-300 border gold-border shrink-0">Public Tool</span>
-          </h1>
-          <p class="text-[11px] text-stone-400 font-serif truncate">
-            Acara: <strong class="text-brand-300 font-semibold">{{ $setting->client_name ?? ($setting->groom_nickname . ' & ' . $setting->bride_nickname) }}</strong>
-          </p>
-        </div>
+  <header class="border-b gold-border bg-[#101e1c]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="brand on-dark">
+        @include('janjiara-logo')
       </div>
-
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        @if(isset($allEvents) && count($allEvents) > 1)
-          <!-- Event / Client Switcher Dropdown -->
-          <div class="relative">
-            <select onchange="window.location.href = '/generator/' + this.value" class="bg-black/60 border gold-border rounded-lg px-2.5 py-1.5 text-xs text-brand-300 focus:outline-none cursor-pointer">
-              @foreach($allEvents as $ev)
-                <option value="{{ $ev->slug }}" {{ $ev->id === $setting->id ? 'selected' : '' }} class="bg-stone-900 text-white">
-                  💍 {{ $ev->client_name ?? ($ev->groom_nickname . ' & ' . $ev->bride_nickname) }}
-                </option>
-              @endforeach
-            </select>
-          </div>
-        @endif
-
-        <a href="{{ url('/' . $setting->slug) }}" target="_blank" class="px-3 py-1.5 rounded-lg border gold-border bg-white/5 hover:bg-white/10 text-stone-300 text-xs font-medium transition flex items-center gap-1.5">
-          <span>👁️</span> <span class="hidden sm:inline">Buka</span> Undangan
-        </a>
-      </div>
+      @if($allEvents !== null)
+        <label class="flex items-center gap-3 text-xs text-brand-200 order-last sm:order-none w-full sm:w-auto">
+          Pilih acara
+          <select id="event-switcher" class="min-w-0 flex-1 sm:max-w-64 rounded-lg px-3 py-2" onchange="window.location.assign(this.value)">
+            @foreach($allEvents as $ev)
+              <option value="{{ route('admin.generator.index', $ev->slug) }}" @selected($ev->is($setting))>
+                {{ $ev->client_name ?: $ev->groom_nickname . ' & ' . $ev->bride_nickname }}
+              </option>
+            @endforeach
+          </select>
+        </label>
+      @endif
+      <a href="{{ route('invitation.slug', $setting->slug) }}" target="_blank" rel="noopener" class="flex items-center gap-2 text-xs font-semibold text-brand-200 rounded-lg border gold-border px-3 py-2 hover:bg-white/5">
+        Lihat Undangan <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
+      </a>
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-    
-    <!-- HEADER HERO BANNER -->
-    <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-2xl">
-      <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      
-      <div class="relative z-10 max-w-3xl space-y-3">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/15 border gold-border text-xs text-brand-300 font-medium">
-          <span>✨</span> Client Studio: <strong>{{ $setting->client_name ?? ($setting->groom_nickname . ' & ' . $setting->bride_nickname) }}</strong> (<code>/{{ $setting->slug }}</code>)
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-100 leading-tight">
-          Generator Tamu Khusus: {{ $setting->groom_nickname }} &amp; {{ $setting->bride_nickname }}
-        </h2>
-        <p class="text-xs sm:text-sm text-stone-400 leading-relaxed">
-          Input nama tamu khusus untuk acara ini. Sistem menghasilkan tautan personal berformat <code class="text-brand-300 bg-black/40 px-1.5 py-0.5 rounded">{{ url('/' . $setting->slug) }}?to=Nama+Tamu</code> dan data tamu tersimpan terisolasi khusus untuk acara klien ini.
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pb-10">
+    <section class="flex items-center justify-between gap-5 py-7 sm:py-10">
+      <div class="min-w-0">
+        <p class="flex items-center gap-3 text-[11px] font-semibold tracking-[0.2em] uppercase text-brand-300">
+          <span class="w-7 h-px bg-brand-400"></span> Generator Undangan
         </p>
+        <h1 class="font-serif font-semibold text-[2.6rem] sm:text-6xl text-brand-50 leading-tight my-2 break-words">
+          {{ $setting->groom_nickname }} <span class="italic text-brand-300">&amp;</span> {{ $setting->bride_nickname }}
+        </h1>
+        <p class="text-sm leading-relaxed text-stone-300 max-w-xl">Masukkan nama tamu untuk membuat tautan undangan pribadi, lalu bagikan lewat WhatsApp.</p>
+        <p class="text-xs mt-3 text-brand-200">Tema: {{ $setting->theme_label }}</p>
       </div>
-    </div>
+      <svg class="hidden sm:block w-52 shrink-0 text-brand-300" viewBox="0 0 216 158" fill="none" stroke="currentColor" aria-hidden="true">
+        <g transform="rotate(-8 108 80)" stroke-linejoin="round">
+          <path d="M36 65 108 13l72 52v77H36Z" fill="#253e36"/>
+          <path d="M49 76V34h118v42l-59 37Z" fill="#f5efdf" stroke="#f5efdf"/>
+          <path d="M55 80V40h106v40" stroke="#c5a972"/>
+          <path d="M36 65l72 48 72-48v77H36Z" fill="#1a302a"/>
+          <path d="m36 142 63-45q9-7 18 0l63 45Z" fill="#234238"/>
+          <circle cx="108" cy="99" r="11" fill="#d2b170"/>
+          <path d="M108 92q0 6 6 7-6 1-6 7-1-6-6-7 5-1 6-7" fill="#795429" stroke="none"/>
+          <path d="M108 76c-23-14-7-23 0-14 7-9 23 0 0 14Z" stroke="#966a33" stroke-width="1.6"/>
+        </g>
+        <path d="M23 30v22M12 41h22m155-26v14m-7-7h14m4 65v18m-9-9h18"/>
+      </svg>
+    </section>
 
-    <!-- TABS CONTAINER & GENERATOR FORM -->
-    <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
-      
-      <!-- TAB BUTTONS -->
-      <div class="flex flex-wrap gap-2 border-b gold-border pb-4">
-        <button type="button" onclick="switchTab('single')" id="tab-btn-single" class="px-4 py-2.5 rounded-xl text-xs font-semibold transition flex items-center gap-2 bg-brand-500 text-stone-950 shadow-md">
-          <span>🎯</span> Generator Satuan (Single)
-        </button>
-        <button type="button" onclick="switchTab('batch-text')" id="tab-btn-batch-text" class="px-4 py-2.5 rounded-xl text-xs font-semibold transition flex items-center gap-2 bg-white/5 text-stone-300 hover:bg-white/10">
-          <span>📋</span> Batch Input Teks (Banyak Nama)
-        </button>
-        <button type="button" onclick="switchTab('batch-file')" id="tab-btn-batch-file" class="px-4 py-2.5 rounded-xl text-xs font-semibold transition flex items-center gap-2 bg-white/5 text-stone-300 hover:bg-white/10">
-          <span>📁</span> Upload File Excel / CSV
-        </button>
+    <section class="glass-card rounded-2xl p-4 sm:p-7 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <h2 class="font-serif font-bold text-2xl text-brand-50">Tambah tamu</h2>
+        <a href="{{ route('generator.template', ['slug' => $setting->slug, 'format' => 'xlsx']) }}" class="text-xs font-semibold flex items-center gap-2 text-emerald-200 border border-emerald-200/25 bg-emerald-300/5 hover:bg-emerald-300/10 px-3 py-2 rounded-lg">
+          <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download Template Excel
+        </a>
+      </div>
+      <div class="grid grid-cols-3 gap-1 rounded-xl bg-black/25 p-1 sm:w-fit">
+        @foreach(['single' => ['user-plus', 'Satu tamu'], 'batch-text' => ['list', 'Banyak nama'], 'batch-file' => ['file-excel', 'Excel / CSV']] as $key => [$icon, $label])
+          <button type="button" onclick="switchTab('{{ $key }}')" id="tab-btn-{{ $key }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}" aria-controls="tab-content-{{ $key }}" class="method flex items-center justify-center gap-2 rounded-lg text-[11px] sm:text-sm font-semibold py-2.5 sm:px-5">
+            <i class="fa-solid fa-{{ $icon }} hidden sm:inline" aria-hidden="true"></i>{{ $label }}
+          </button>
+        @endforeach
       </div>
 
       <!-- TAB 1: SINGLE GENERATOR -->
       <div id="tab-content-single" class="space-y-6">
         <form id="form-single-generator" onsubmit="handleSingleGenerate(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-stone-300 uppercase tracking-wider mb-1.5">
-              Nama Tamu Undangan <span class="text-rose-400">*</span>
+          <div class="lg:col-span-2">
+            <label for="single-name" class="block text-sm font-medium text-stone-200 mb-1.5">
+              Nama tamu <span class="text-rose-400">*</span>
             </label>
             <input type="text" id="single-name" required placeholder="Contoh: Bpk. Bambang &amp; Keluarga" class="w-full bg-black/40 border gold-border rounded-xl px-4 py-2.5 text-sm text-stone-100 placeholder-stone-500 focus:outline-none focus:border-brand-400 focus:ring-1 focus:ring-brand-400">
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-stone-300 uppercase tracking-wider mb-1.5">
-              Nomor WhatsApp <span class="text-stone-500 font-normal">(Opsional)</span>
+            <label for="single-phone" class="block text-sm font-medium text-stone-200 mb-1.5">
+              Nomor WhatsApp <span class="text-stone-400 text-xs font-normal">(opsional)</span>
             </label>
             <input type="text" id="single-phone" placeholder="08123456789" class="w-full bg-black/40 border gold-border rounded-xl px-4 py-2.5 text-sm text-stone-100 placeholder-stone-500 focus:outline-none focus:border-brand-400 focus:ring-1 focus:ring-brand-400">
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-stone-300 uppercase tracking-wider mb-1.5">
-              Kategori Tamu
+            <label for="single-group" class="block text-sm font-medium text-stone-200 mb-1.5">
+              Kategori tamu
             </label>
             <select id="single-group" class="w-full bg-black/40 border gold-border rounded-xl px-4 py-2.5 text-sm text-stone-100 focus:outline-none focus:border-brand-400 focus:ring-1 focus:ring-brand-400">
               @foreach($groups as $grp)
@@ -152,31 +208,33 @@
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-stone-300 uppercase tracking-wider mb-1.5">
-              Jumlah Kuota (Pax)
+            <label for="single-pax" class="block text-sm font-medium text-stone-200 mb-1.5">
+              Jumlah orang
             </label>
             <input type="number" id="single-pax" value="2" min="1" max="10" class="w-full bg-black/40 border gold-border rounded-xl px-4 py-2.5 text-sm text-stone-100 focus:outline-none focus:border-brand-400 focus:ring-1 focus:ring-brand-400">
           </div>
 
           <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-stone-300 uppercase tracking-wider mb-1.5">
-              Catatan / Hubungan <span class="text-stone-500 font-normal">(Opsional)</span>
+            <label for="single-notes" class="block text-sm font-medium text-stone-200 mb-1.5">
+              Catatan <span class="text-stone-400 text-xs font-normal">(opsional)</span>
             </label>
             <input type="text" id="single-notes" placeholder="Contoh: Sahabat SMP / Teman Kantor" class="w-full bg-black/40 border gold-border rounded-xl px-4 py-2.5 text-sm text-stone-100 placeholder-stone-500 focus:outline-none focus:border-brand-400">
           </div>
 
           <div class="sm:col-span-2 lg:col-span-1 flex items-end">
             <button type="submit" id="btn-single-submit" class="w-full gold-btn py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2">
-              <span>✨</span> Generate Link
+              <i class="fa-solid fa-link"></i> Buat tautan
             </button>
           </div>
         </form>
 
         <!-- HASIL SINGLE CARD -->
-        <div id="single-result-box" class="hidden p-5 rounded-2xl bg-black/50 border border-brand-500/40 space-y-4">
+        <div id="single-result-box" class="hidden p-5 rounded-2xl bg-black/60 border border-brand-500/40 space-y-4 shadow-xl">
           <div class="flex items-center justify-between border-b gold-border pb-3">
-            <div class="flex items-center gap-2">
-              <span class="text-emerald-400 text-lg">✅</span>
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center text-sm">
+                <i class="fa-solid fa-check"></i>
+              </div>
               <div>
                 <h4 id="res-guest-name" class="font-serif font-bold text-base text-brand-300">Nama Tamu</h4>
                 <p id="res-guest-meta" class="text-xs text-stone-400">Kategori: Umum | Pax: 2 Orang</p>
@@ -190,8 +248,8 @@
             <label class="text-[11px] font-semibold text-stone-300 uppercase tracking-wider">Tautan Undangan Khusus:</label>
             <div class="flex items-center gap-2">
               <input type="text" id="res-invitation-url" readonly class="flex-1 bg-black/60 border gold-border rounded-xl px-3.5 py-2 text-xs text-brand-200 font-mono focus:outline-none">
-              <button type="button" onclick="copyToClipboard(document.getElementById('res-invitation-url').value, 'Link undangan')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-stone-200 text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
-                <span>📋</span> Salin Link
+              <button type="button" onclick="copyToClipboard(document.getElementById('res-invitation-url').value, 'Link undangan')" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-stone-200 text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+                <i class="fa-regular fa-copy"></i> <span>Salin Link</span>
               </button>
             </div>
           </div>
@@ -204,14 +262,14 @@
 
           <!-- Action Buttons -->
           <div class="flex flex-wrap gap-2.5 pt-1">
-            <button type="button" onclick="copyToClipboard(document.getElementById('res-whatsapp-text').value, 'Teks pesan WhatsApp')" class="px-4 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition flex items-center gap-2">
-              <span>💬</span> Salin Format WhatsApp
+            <button type="button" onclick="copyToClipboard(document.getElementById('res-whatsapp-text').value, 'Teks pesan WhatsApp')" class="px-4 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition flex items-center gap-2 cursor-pointer">
+              <i class="fa-brands fa-whatsapp"></i> <span>Salin Format WA</span>
             </button>
-            <a id="res-btn-whatsapp" href="#" target="_blank" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-stone-950 text-xs font-bold transition flex items-center gap-2 shadow-lg">
-              <span>🚀</span> Buka WhatsApp &amp; Kirim
+            <a id="res-btn-whatsapp" href="#" target="_blank" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-stone-950 text-xs font-bold transition flex items-center gap-2 shadow-lg cursor-pointer">
+              <i class="fa-solid fa-paper-plane"></i> <span>Buka WhatsApp &amp; Kirim</span>
             </a>
-            <a id="res-btn-preview" href="#" target="_blank" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border gold-border text-stone-200 text-xs font-semibold transition flex items-center gap-2">
-              <span>👁️</span> Buka Halaman Undangan
+            <a id="res-btn-preview" href="#" target="_blank" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border gold-border text-stone-200 text-xs font-semibold transition flex items-center gap-2 cursor-pointer">
+              <i class="fa-regular fa-eye"></i> <span>Buka Halaman Undangan</span>
             </a>
           </div>
         </div>
@@ -231,7 +289,7 @@
         <form id="form-batch-text" onsubmit="handleBatchTextGenerate(event)" class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-semibold text-stone-300 uppercase tracking-wider mb-1">
+              <label for="batch-default-group" class="block text-sm font-medium text-stone-200 mb-1">
                 Kategori Default <span class="text-stone-500 font-normal">(Jika baris tidak mencantumkan kategori)</span>
               </label>
               <select id="batch-default-group" class="w-full bg-black/40 border gold-border rounded-xl px-4 py-2 text-sm text-stone-100">
@@ -241,7 +299,7 @@
               </select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-stone-300 uppercase tracking-wider mb-1">
+              <label for="batch-default-pax" class="block text-sm font-medium text-stone-200 mb-1">
                 Jumlah Pax Default
               </label>
               <input type="number" id="batch-default-pax" value="2" min="1" max="10" class="w-full bg-black/40 border gold-border rounded-xl px-4 py-2 text-sm text-stone-100">
@@ -249,7 +307,7 @@
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-stone-300 uppercase tracking-wider mb-1.5">
+            <label for="raw-batch-text" class="block text-sm font-medium text-stone-200 mb-1.5">
               Daftar Tamu Undangan (1 Baris per Tamu)
             </label>
             <textarea id="raw-batch-text" rows="7" required placeholder="Contoh:
@@ -257,15 +315,15 @@ Bpk. Ahmad Dahlan &amp; Keluarga, 081234567890, VIP, 2
 Siti Nurhaliza &amp; Partner, 081987654321, Sahabat, 2
 Budi Santoso, 085712345678, Teman Kantor, 1
 Keluarga Besar Bpk. Hendra
-dr. Rian Pratama, Sp.A" class="w-full bg-black/40 border gold-border rounded-xl p-3.5 text-xs text-stone-100 font-mono placeholder-stone-500 focus:outline-none focus:border-brand-400 focus:ring-1 focus:ring-brand-400 custom-scrollbar"></textarea>
+dr. Rian Pratama" class="w-full bg-black/40 border gold-border rounded-xl p-3.5 text-xs text-stone-100 font-mono placeholder-stone-500 focus:outline-none focus:border-brand-400 focus:ring-1 focus:ring-brand-400 custom-scrollbar"></textarea>
           </div>
 
-          <div class="flex items-center justify-between pt-2">
+          <div class="flex flex-wrap gap-3 items-center justify-between pt-2">
             <p class="text-xs text-stone-400 italic">
-              Data yang di-generate otomatis tersimpan ke database &amp; Dashboard Admin.
+              Data tamu otomatis tersimpan setelah tautan dibuat.
             </p>
             <button type="submit" id="btn-batch-text-submit" class="gold-btn py-2.5 px-6 rounded-xl text-sm flex items-center gap-2">
-              <span>⚡</span> Generate Semua Link Sekaligus
+              Buat semua tautan
             </button>
           </div>
         </form>
@@ -281,36 +339,41 @@ dr. Rian Pratama, Sp.A" class="w-full bg-black/40 border gold-border rounded-xl 
               <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-xl">
                 📊
               </div>
-              <h4 class="font-serif font-bold text-base text-stone-100">Template File Excel / CSV</h4>
+              <h4 class="font-serif font-bold text-base text-stone-100">1. Isi template Excel (.xlsx)</h4>
               <p class="text-xs text-stone-400 leading-relaxed">
-                Unduh file template resmi berformat CSV/Excel yang sudah dilengkapi contoh kolom: Nama, WhatsApp, Kategori, Pax, dan Catatan.
+                Klik <strong>Download Template Excel</strong> di atas. Isi lembar <strong>Daftar Tamu</strong> mulai baris 2, lalu simpan sebagai .xlsx. Lembar <strong>Contoh</strong> tidak ikut diimpor.
+              </p>
+              <p class="text-xs text-stone-400 leading-relaxed">
+                Hanya nama yang wajib diisi. Nama yang sama akan memperbarui tamu di acara ini. Jumlah Pax boleh diisi 1–10 orang.
               </p>
             </div>
 
-            <a href="{{ route('generator.template', $setting->slug) }}" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition flex items-center justify-center gap-2">
-              <span>📥</span> Download Template CSV / Excel
-            </a>
+            <details class="text-xs text-stone-300 leading-relaxed">
+              <summary class="cursor-pointer">Pakai CSV?</summary>
+              <p class="mt-2"><a href="{{ route('generator.template', ['slug' => $setting->slug, 'format' => 'csv']) }}" class="underline underline-offset-4 hover:text-white">Unduh template CSV</a> lalu ganti semua baris contoh dengan data tamu Anda sebelum mengunggah.</p>
+            </details>
           </div>
 
           <!-- Upload Dropzone Card -->
           <div class="md:col-span-2 p-6 rounded-2xl bg-black/40 border gold-border space-y-4">
-            <h4 class="font-serif font-bold text-base text-stone-100">Unggah File CSV / Excel</h4>
+            <h4 class="font-serif font-bold text-base text-stone-100">2. Unggah daftar tamu</h4>
             
             <form id="form-batch-file" onsubmit="handleBatchFileGenerate(event)" class="space-y-4">
               <div class="border-2 border-dashed gold-border rounded-2xl p-6 text-center hover:bg-white/5 transition cursor-pointer relative">
-                <input type="file" id="batch-file-input" accept=".csv, .txt, text/plain, text/csv" required class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onchange="updateFileLabel(this)">
+                <input type="file" id="batch-file-input" accept=".xlsx,.csv,.txt" aria-label="Pilih daftar tamu" required class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onchange="updateFileLabel(this)">
                 <div class="space-y-2 pointer-events-none">
                   <div class="text-3xl">📁</div>
                   <p id="file-chosen-label" class="text-xs font-medium text-stone-300">
-                    Klik atau tarik file CSV ke sini
+                    Klik atau tarik file Excel, CSV, atau TXT ke sini
                   </p>
-                  <p class="text-[10px] text-stone-500">Mendukung format file .CSV atau .TXT (Maks. 5 MB)</p>
+                  <p class="text-xs text-stone-400">.xlsx, .csv, .txt · Maksimal 2 MB</p>
                 </div>
               </div>
 
+              <p id="batch-file-error" role="alert" class="text-sm text-rose-300 empty:hidden"></p>
               <div class="flex items-center justify-end">
                 <button type="submit" id="btn-batch-file-submit" class="gold-btn py-2.5 px-6 rounded-xl text-sm flex items-center gap-2">
-                  <span>🚀</span> Upload &amp; Proses Semua Data
+                  Impor daftar tamu
                 </button>
               </div>
             </form>
@@ -319,31 +382,31 @@ dr. Rian Pratama, Sp.A" class="w-full bg-black/40 border gold-border rounded-xl 
         </div>
       </div>
 
-    </div>
+    </section>
 
     <!-- DAFTAR HASIL GENERATE & TOOLBAR MASSAL -->
-    <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
+    <div class="glass-card rounded-2xl mt-6 p-4 sm:p-7 space-y-5">
       
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b gold-border pb-5">
         <div>
           <h3 class="text-xl font-serif font-bold text-stone-100 flex items-center gap-2">
-            <span>📋</span> Daftar Tamu &amp; Link Undangan
+            <i class="fa-solid fa-users-viewfinder text-brand-400"></i> <span>Daftar tamu</span>
           </h3>
           <p class="text-xs text-stone-400">
-            Total <strong class="text-brand-300" id="total-guest-counter">{{ $totalGuests }}</strong> tamu terdaftar pada acara <strong class="text-stone-200">{{ $setting->client_name ?? ($setting->groom_nickname . ' & ' . $setting->bride_nickname) }}</strong>.
+            <strong class="text-brand-300" id="total-guest-counter">{{ $totalGuests }}</strong> tamu terdaftar
           </p>
         </div>
 
         <!-- BATCH TOOLBAR ACTIONS -->
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="copyAllLinks()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border gold-border text-xs font-semibold text-stone-200 transition flex items-center gap-1.5" title="Salin semua URL undangan">
-            <span>📋</span> Salin Semua Link
+          <button type="button" onclick="copyAllLinks()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border gold-border text-xs font-semibold text-stone-200 transition flex items-center gap-2 cursor-pointer" title="Salin semua URL undangan">
+            <i class="fa-regular fa-copy"></i> <span>Salin tautan</span>
           </button>
-          <button type="button" onclick="copyAllWhatsappTexts()" class="px-3.5 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-xs font-semibold text-emerald-300 transition flex items-center gap-1.5" title="Salin semua format broadcast pesan WhatsApp">
-            <span>💬</span> Salin Format List WA
+          <button type="button" onclick="copyAllWhatsappTexts()" class="px-3.5 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-xs font-semibold text-emerald-300 transition flex items-center gap-2 cursor-pointer" title="Salin semua format broadcast pesan WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i> <span>Salin pesan WA</span>
           </button>
-          <a href="{{ route('generator.export', $setting->slug) }}" class="px-3.5 py-2 rounded-xl bg-brand-500/20 hover:bg-brand-500/30 border gold-border text-xs font-semibold text-brand-300 transition flex items-center gap-1.5" title="Export seluruh daftar ke CSV">
-            <span>📥</span> Export CSV / Excel
+          <a href="{{ route('generator.export', $setting->slug) }}" class="px-3.5 py-2 rounded-xl bg-brand-500/20 hover:bg-brand-500/30 border gold-border text-xs font-semibold text-brand-300 transition flex items-center gap-2 cursor-pointer" title="Export seluruh daftar ke CSV">
+            <i class="fa-solid fa-file-arrow-down"></i> <span>Ekspor CSV</span>
           </a>
         </div>
       </div>
@@ -352,9 +415,9 @@ dr. Rian Pratama, Sp.A" class="w-full bg-black/40 border gold-border rounded-xl 
       <div class="flex flex-col sm:flex-row gap-3">
         <div class="relative flex-1">
           <input type="text" id="live-search-input" onkeyup="handleLiveSearch()" placeholder="Cari nama tamu / no WhatsApp di tabel..." class="w-full bg-black/40 border gold-border rounded-xl pl-9 pr-4 py-2 text-xs text-stone-100 placeholder-stone-500 focus:outline-none focus:border-brand-400">
-          <span class="absolute left-3 top-2.5 text-stone-500 text-xs">🔍</span>
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-stone-500 text-xs"></i>
         </div>
-        <select id="live-group-filter" onchange="handleLiveFilter()" class="bg-black/40 border gold-border rounded-xl px-3.5 py-2 text-xs text-stone-100 focus:outline-none">
+        <select id="live-group-filter" onchange="handleLiveFilter()" class="bg-black/40 border gold-border rounded-xl px-3.5 py-2 text-xs text-stone-100 focus:outline-none cursor-pointer">
           <option value="">Semua Kategori</option>
           @foreach($groups as $grp)
             <option value="{{ $grp }}">{{ $grp }}</option>
@@ -386,7 +449,7 @@ dr. Rian Pratama, Sp.A" class="w-full bg-black/40 border gold-border rounded-xl 
                   @endif
                 </td>
                 <td class="py-3 px-3">
-                  <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-medium border {{ $guest->group === 'VIP' ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-white/10 text-stone-300 border-white/20' }}">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-medium border {{ $guest->group === 'VIP' ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-white/10 text-stone-300 border-white/20' }}">
                     {{ $guest->group }}
                   </span>
                 </td>
@@ -394,48 +457,48 @@ dr. Rian Pratama, Sp.A" class="w-full bg-black/40 border gold-border rounded-xl 
                 <td class="py-3 px-2 text-center font-semibold text-stone-200">{{ $guest->pax }}</td>
                 <td class="py-3 px-3">
                   @if($guest->status === 'attending')
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                      ✓ Hadir ({{ $guest->actual_pax ?? $guest->pax }})
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                      <i class="fa-solid fa-check text-[9px]"></i> Hadir ({{ $guest->actual_pax ?? $guest->pax }})
                     </span>
                   @elseif($guest->status === 'declined')
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] bg-rose-500/20 text-rose-400 border border-rose-500/30">
-                      ✕ Tidak Hadir
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] bg-rose-500/20 text-rose-400 border border-rose-500/30">
+                      <i class="fa-solid fa-xmark text-[9px]"></i> Tidak Hadir
                     </span>
                   @else
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] bg-amber-500/10 text-amber-300 border border-amber-500/20">
-                      ⏳ Belum Konfirmasi
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] bg-amber-500/10 text-amber-300 border border-amber-500/20">
+                      <i class="fa-regular fa-clock text-[9px]"></i> Belum Konfirmasi
                     </span>
                   @endif
                 </td>
                 <td class="py-3 px-4">
                   <div class="flex items-center gap-1.5 max-w-xs">
-                    <input type="text" readonly value="{{ $guest->invitation_url }}" class="bg-black/50 border gold-border rounded-lg px-2 py-1 text-[11px] font-mono text-brand-200 w-44 truncate focus:outline-none">
-                    <button type="button" onclick="copyToClipboard('{{ $guest->invitation_url }}', 'Link {{ addslashes($guest->name) }}')" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-stone-200 transition" title="Salin Link">
-                      📋
+                    <input type="text" readonly value="{{ $guest->invitation_url }}" class="bg-black/50 border gold-border rounded-lg px-2.5 py-1 text-[11px] font-mono text-brand-200 w-44 truncate focus:outline-none">
+                    <button type="button" onclick="copyToClipboard('{{ $guest->invitation_url }}', 'Link {{ addslashes($guest->name) }}')" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-stone-200 transition cursor-pointer" title="Salin Link">
+                      <i class="fa-regular fa-copy text-xs"></i>
                     </button>
                   </div>
                 </td>
                 <td class="py-3 px-4 text-right">
                   <div class="flex items-center justify-end gap-1.5">
-                    <button type="button" onclick="copyToClipboard(`{{ addslashes($guest->whatsapp_share_text) }}`, 'Teks WA {{ addslashes($guest->name) }}')" class="p-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 transition" title="Salin Teks WhatsApp">
-                      💬
+                    <button type="button" onclick="copyToClipboard(@js($guest->whatsapp_share_text), 'Teks WA {{ addslashes($guest->name) }}')" class="p-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 transition cursor-pointer" title="Salin Teks WhatsApp">
+                      <i class="fa-brands fa-whatsapp text-xs"></i>
                     </button>
-                    <a href="{{ $guest->whatsapp_direct_link }}" target="_blank" class="p-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-stone-950 font-bold transition" title="Buka WhatsApp">
-                      🚀
+                    <a href="{{ $guest->whatsapp_direct_link }}" target="_blank" class="p-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-stone-950 font-bold transition cursor-pointer" title="Buka WhatsApp">
+                      <i class="fa-solid fa-paper-plane text-xs"></i>
                     </a>
-                    <a href="{{ $guest->invitation_url }}" target="_blank" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/25 text-stone-200 transition" title="Preview Undangan">
-                      👁️
+                    <a href="{{ $guest->invitation_url }}" target="_blank" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/25 text-stone-200 transition cursor-pointer" title="Preview Undangan">
+                      <i class="fa-regular fa-eye text-xs"></i>
                     </a>
-                    <button type="button" onclick="handleDeleteGuest({{ $guest->id }}, '{{ addslashes($guest->name) }}')" class="p-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 transition" title="Hapus Tamu">
-                      🗑️
+                    <button type="button" onclick="handleDeleteGuest({{ $guest->id }}, '{{ addslashes($guest->name) }}')" class="p-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 transition cursor-pointer" title="Hapus Tamu">
+                      <i class="fa-regular fa-trash-can text-xs"></i>
                     </button>
                   </div>
                 </td>
               </tr>
             @empty
               <tr id="empty-row">
-                <td colspan="7" class="py-8 text-center text-stone-500 italic">
-                  Belum ada tamu undangan. Gunakan form di atas untuk men-generate link undangan pertama Anda!
+                <td colspan="7" class="py-8 text-center text-stone-300">
+                  Daftar masih kosong. Tambahkan tamu di atas untuk membuat undangan pertama.
                 </td>
               </tr>
             @endforelse
@@ -455,9 +518,9 @@ dr. Rian Pratama, Sp.A" class="w-full bg-black/40 border gold-border rounded-xl 
   </main>
 
   <!-- FOOTER -->
-  <footer class="border-t gold-border bg-[#0a0b0c] py-6 text-center text-xs text-stone-500">
+  <footer class="border-t gold-border bg-[#101e1c] py-6 text-center text-xs text-stone-500">
     <div class="max-w-7xl mx-auto px-4">
-      <p>Studio Generator Undangan &copy; {{ date('Y') }} — {{ $setting->groom_nickname }} &amp; {{ $setting->bride_nickname }}</p>
+      <p>Janjiara &copy; {{ date('Y') }} — {{ $setting->groom_nickname }} &amp; {{ $setting->bride_nickname }}</p>
     </div>
   </footer>
 
@@ -476,13 +539,8 @@ dr. Rian Pratama, Sp.A" class="w-full bg-black/40 border gold-border rounded-xl 
       tabs.forEach(t => {
         const btn = document.getElementById(`tab-btn-${t}`);
         const content = document.getElementById(`tab-content-${t}`);
-        if (t === tabId) {
-          btn.className = "px-4 py-2.5 rounded-xl text-xs font-semibold transition flex items-center gap-2 bg-brand-500 text-stone-950 shadow-md";
-          content.classList.remove('hidden');
-        } else {
-          btn.className = "px-4 py-2.5 rounded-xl text-xs font-semibold transition flex items-center gap-2 bg-white/5 text-stone-300 hover:bg-white/10";
-          content.classList.add('hidden');
-        }
+        btn.setAttribute('aria-pressed', String(t === tabId));
+        content.classList.toggle('hidden', t !== tabId);
       });
     }
 
@@ -534,7 +592,7 @@ dr. Rian Pratama, Sp.A" class="w-full bg-black/40 border gold-border rounded-xl 
       .catch(() => showToast('Terjadi kesalahan koneksi.'))
       .finally(() => {
         btn.disabled = false;
-        btn.innerHTML = '<span>✨</span> Generate Link';
+        btn.innerHTML = '<i class="fa-solid fa-link"></i> Buat tautan';
       });
     }
 
@@ -593,11 +651,17 @@ dr. Rian Pratama, Sp.A" class="w-full bg-black/40 border gold-border rounded-xl 
       .catch(() => showToast('Terjadi kesalahan pemrosesan batch.'))
       .finally(() => {
         btn.disabled = false;
-        btn.innerHTML = '<span>⚡</span> Generate Semua Link Sekaligus';
+        btn.innerHTML = 'Buat semua tautan';
       });
     }
 
     /* Batch File Upload Generator */
+    const importMessage = sessionStorage.getItem('guest-import-{{ $setting->id }}');
+    if (importMessage) {
+      sessionStorage.removeItem('guest-import-{{ $setting->id }}');
+      showToast(importMessage);
+    }
+
     function handleBatchFileGenerate(e) {
       e.preventDefault();
       const btn = document.getElementById('btn-batch-file-submit');
@@ -606,6 +670,12 @@ dr. Rian Pratama, Sp.A" class="w-full bg-black/40 border gold-border rounded-xl 
 
       const formData = new FormData();
       formData.append('event_id', '{{ $setting->id }}');
+      const error = document.getElementById('batch-file-error');
+      error.textContent = '';
+      if (fileInput.files[0].size > 2 * 1024 * 1024) {
+        error.textContent = 'Ukuran file maksimal 2 MB.';
+        return;
+      }
       formData.append('batch_file', fileInput.files[0]);
 
       btn.disabled = true;
@@ -622,28 +692,26 @@ dr. Rian Pratama, Sp.A" class="w-full bg-black/40 border gold-border rounded-xl 
       .then(res => res.json())
       .then(data => {
         if (data.success) {
-          showToast(data.message);
-          data.guests.forEach(g => prependGuestToTable(g));
-          updateTotalCounter(data.created_count);
-          fileInput.value = '';
-          document.getElementById('file-chosen-label').textContent = 'Klik atau tarik file CSV ke sini';
+          sessionStorage.setItem('guest-import-{{ $setting->id }}', data.message);
+          window.location.reload();
         } else {
-          showToast(data.message || 'Gagal memproses file.');
+          error.textContent = data.errors?.batch_file?.[0] || 'Impor gagal. Periksa isi file dan coba lagi.';
         }
       })
-      .catch(() => showToast('Gagal mengunggah file CSV.'))
+      .catch(() => { error.textContent = 'Gagal mengunggah file. Periksa koneksi dan coba lagi.'; })
       .finally(() => {
         btn.disabled = false;
-        btn.innerHTML = '<span>🚀</span> Upload &amp; Proses Semua Data';
+        btn.innerHTML = 'Impor daftar tamu';
       });
     }
 
     function updateFileLabel(input) {
+      document.getElementById('batch-file-error').textContent = '';
       const label = document.getElementById('file-chosen-label');
       if (input.files && input.files[0]) {
         label.textContent = `File terpilih: ${input.files[0].name}`;
       } else {
-        label.textContent = 'Klik atau tarik file CSV ke sini';
+        label.textContent = 'Klik atau tarik file Excel, CSV, atau TXT ke sini';
       }
     }
 
@@ -678,31 +746,31 @@ dr. Rian Pratama, Sp.A" class="w-full bg-black/40 border gold-border rounded-xl 
         <td class="py-3 px-3 font-mono text-stone-300">${escapeHtml(guest.phone || '-')}</td>
         <td class="py-3 px-2 text-center font-semibold text-stone-200">${guest.pax}</td>
         <td class="py-3 px-3">
-          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] bg-amber-500/10 text-amber-300 border border-amber-500/20">
-            ⏳ Belum Konfirmasi
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] bg-amber-500/10 text-amber-300 border border-amber-500/20">
+            <i class="fa-regular fa-clock text-[9px]"></i> Belum Konfirmasi
           </span>
         </td>
         <td class="py-3 px-4">
           <div class="flex items-center gap-1.5 max-w-xs">
-            <input type="text" readonly value="${guest.invitation_url}" class="bg-black/50 border gold-border rounded-lg px-2 py-1 text-[11px] font-mono text-brand-200 w-44 truncate focus:outline-none">
-            <button type="button" onclick="copyToClipboard('${guest.invitation_url}', 'Link ${escapeJs(guest.name)}')" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-stone-200 transition" title="Salin Link">
-              📋
+            <input type="text" readonly value="${guest.invitation_url}" class="bg-black/50 border gold-border rounded-lg px-2.5 py-1 text-[11px] font-mono text-brand-200 w-44 truncate focus:outline-none">
+            <button type="button" onclick="copyToClipboard('${guest.invitation_url}', 'Link ${escapeJs(guest.name)}')" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-stone-200 transition cursor-pointer" title="Salin Link">
+              <i class="fa-regular fa-copy text-xs"></i>
             </button>
           </div>
         </td>
         <td class="py-3 px-4 text-right">
           <div class="flex items-center justify-end gap-1.5">
-            <button type="button" onclick="copyToClipboard(\`${escapeJs(guest.whatsapp_text)}\`, 'Teks WA ${escapeJs(guest.name)}')" class="p-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 transition" title="Salin Teks WhatsApp">
-              💬
+            <button type="button" onclick="copyToClipboard(\`${escapeJs(guest.whatsapp_text)}\`, 'Teks WA ${escapeJs(guest.name)}')" class="p-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-300 transition cursor-pointer" title="Salin Teks WhatsApp">
+              <i class="fa-brands fa-whatsapp text-xs"></i>
             </button>
-            <a href="${guest.whatsapp_link}" target="_blank" class="p-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-stone-950 font-bold transition" title="Buka WhatsApp">
-              🚀
+            <a href="${guest.whatsapp_link}" target="_blank" class="p-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-stone-950 font-bold transition cursor-pointer" title="Buka WhatsApp">
+              <i class="fa-solid fa-paper-plane text-xs"></i>
             </a>
-            <a href="${guest.invitation_url}" target="_blank" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/25 text-stone-200 transition" title="Preview Undangan">
-              👁️
+            <a href="${guest.invitation_url}" target="_blank" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/25 text-stone-200 transition cursor-pointer" title="Preview Undangan">
+              <i class="fa-regular fa-eye text-xs"></i>
             </a>
-            <button type="button" onclick="handleDeleteGuest(${guest.id}, '${escapeJs(guest.name)}')" class="p-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 transition" title="Hapus Tamu">
-              🗑️
+            <button type="button" onclick="handleDeleteGuest(${guest.id}, '${escapeJs(guest.name)}')" class="p-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 transition cursor-pointer" title="Hapus Tamu">
+              <i class="fa-regular fa-trash-can text-xs"></i>
             </button>
           </div>
         </td>
@@ -713,9 +781,9 @@ dr. Rian Pratama, Sp.A" class="w-full bg-black/40 border gold-border rounded-xl 
 
     /* Handle Delete Guest from Database */
     function handleDeleteGuest(id, name) {
-      if (!confirm(`Apakah Anda yakin ingin menghapus tamu "${name}" dari database?`)) return;
+      if (!confirm(`Apakah Anda yakin ingin menghapus tamu "${name}" dari daftar?`)) return;
 
-      fetch(`/generator/${id}`, {
+      fetch("{{ route('generator.destroy', '__guest__') }}".replace('__guest__', id), {
         method: 'DELETE',
         headers: {
           'X-CSRF-TOKEN': csrfToken,

@@ -3,26 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Admin Dashboard') - Wedding Invitation</title>
+    <title>@yield('title', 'Admin Dashboard') - Janjiara</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('img/janjiara-mark.svg') }}">
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Admin CSS -->
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
     @stack('styles')
+    <link rel="stylesheet" href="{{ asset('css/janjiara-logo.css') }}">
 </head>
 <body>
     <div class="admin-wrapper">
         <!-- Sidebar Navigation -->
         <aside class="admin-sidebar">
             <div class="sidebar-brand">
-                <div class="logo-icon">💍</div>
-                <div>
-                    <h2>WeddingAdmin</h2>
-                    <p>Undangan Pernikahan</p>
+                <div class="brand on-dark">
+                    @include('janjiara-logo')
                 </div>
             </div>
 
@@ -139,7 +139,8 @@
         </div>
     </div>
 
-    <!-- Admin JS -->
+    <!-- jQuery 3.7.1 & Admin JS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="{{ asset('js/admin.js') }}"></script>
     @stack('scripts')
 </body>

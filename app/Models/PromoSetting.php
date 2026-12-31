@@ -40,7 +40,7 @@ class PromoSetting extends Model
             'whatsapp_number' => '6281234567890',
             'promo_banner_text' => 'PROMO SPESIAL BULAN INI — DISKON HINGGA 50%',
             'hero_headline' => 'Undangan Pernikahan Digital Mewah, Elegan & Bebas Kirim',
-            'hero_subtitle' => 'Bagikan momen sakral pernikahan Anda dengan website undangan modern. Dilengkapi musik YouTube, 17 pilihan tema eksklusif, amplop digital multi-rekening, kirim kado fisik, dan generator link WhatsApp otomatis tanpa batas tamu.',
+            'hero_subtitle' => 'Bagikan momen sakral pernikahan Anda dengan undangan digital berdesain rapi seperti kartu cetakan. Tersedia {jumlah_tema} tema, musik latar YouTube & MP3, amplop digital multi-rekening, alamat kado fisik, dan generator link WhatsApp tanpa batas tamu.',
             'features_showcase' => [
                 [
                     'icon' => 'fa-brands fa-youtube',
@@ -53,8 +53,8 @@ class PromoSetting extends Model
                     'icon' => 'fa-solid fa-palette',
                     'icon_color' => 'text-amber-400',
                     'bg_color' => 'bg-amber-500/10 border-amber-500/30',
-                    'title' => '17 Katalog Tema Mewah',
-                    'desc' => 'Tersedia beragam tema sultan berkelas: Royal Gold, Midnight Starlight, Emerald, Ruby Velvet, hingga nuansa pastel romantis Sakura & Rose.',
+                    'title' => 'Koleksi Tema Pilihan',
+                    'desc' => 'Tersedia untuk berbagai konsep acara: Classic Ivory, Sogan Keraton, Royal Maroon, White Pearl, Navy Ballroom, Grand Emerald, hingga Garden Sage & Dusty Rose.',
                 ],
                 [
                     'icon' => 'fa-solid fa-wallet',
@@ -99,29 +99,7 @@ class PromoSetting extends Model
                     'desc' => 'Sentuhan estetis dengan animasi kelopak bunga mawar berjatuhan, debu emas (stardust), kunang-kunang malam, salju, dan confetti.',
                 ],
             ],
-            'testimonials' => [
-                [
-                    'initials' => 'RD',
-                    'names' => 'Rizky & Dinda',
-                    'location' => 'Bandung • Paket Gold',
-                    'message' => 'Bagus banget undangannya! Teman-teman pada muji tema Royal Gold-nya mewah banget. Musik YouTube-nya juga langsung jalan lancar waktu dibuka. Worth it banget!',
-                    'rating' => 5,
-                ],
-                [
-                    'initials' => 'FA',
-                    'names' => 'Fajar & Anisa',
-                    'location' => 'Jakarta • Paket Gold',
-                    'message' => 'Fitur generator link WhatsApp batch bener-bener penyelamat! Kirim ke 300+ tamu kantor cuma hitungan menit langsung ada nama masing-masing di undangan. Sangat recommended!',
-                    'rating' => 5,
-                ],
-                [
-                    'initials' => 'DM',
-                    'names' => 'Dimas & Maya',
-                    'location' => 'Surabaya • Paket Platinum',
-                    'message' => 'Ambil Paket Platinum terima beres, adminnya ramah dan fast response banget. Revisi cepat selesai dan ada kartu buat kirim kado fisik juga. Sukses terus!',
-                    'rating' => 5,
-                ],
-            ],
+            'testimonials' => [],
             'faqs' => [
                 [
                     'question' => 'Berapa lama proses pembuatan undangan digital?',
@@ -137,10 +115,10 @@ class PromoSetting extends Model
                 ],
                 [
                     'question' => 'Apakah bisa revisi jika ada perubahan jadwal atau lokasi?',
-                    'answer' => 'Bisa! Kami memberikan fasilitas revisi (bebas revisi pada Paket Platinum dan hingga 3x pada Paket Gold) untuk memastikan seluruh detail pernikahan Anda sempurna.',
+                    'answer' => PricingPackage::REVISION_ANSWER,
                 ],
                 [
-                    'question' => 'Apa yang terjadi jika masa aktif undangan (3 bulan) telah habis?',
+                    'question' => 'Apa yang terjadi jika masa aktif undangan telah habis?',
                     'answer' => 'Setelah masa aktif habis, link undangan akan dialihkan ke halaman penutupan elegan yang menyampaikan terima kasih atas doa restu tamu. Data tamu dan ucapan Anda tetap tersimpan rapi. Anda juga bisa memperpanjang masa aktif kapan saja.',
                 ],
             ],
@@ -153,7 +131,7 @@ class PromoSetting extends Model
      */
     public function getOrderTemplate(): string
     {
-        return !empty($this->whatsapp_order_template) ? $this->whatsapp_order_template : self::getDefaultOrderTemplate();
+        return ! empty($this->whatsapp_order_template) ? $this->whatsapp_order_template : self::getDefaultOrderTemplate();
     }
 
     /**
@@ -162,44 +140,44 @@ class PromoSetting extends Model
     public static function getDefaultOrderTemplate(): string
     {
         return "✨ *FORMULIR PEMESANAN UNDANGAN PERNIKAHAN DIGITAL* ✨\n"
-            . "Halo Admin The Wedding Invitation, saya ingin memesan undangan pernikahan digital dengan detail berikut:\n\n"
-            . "📋 *1. DATA PEMESAN & PILIHAN PAKET:*\n"
-            . "• Nama Pemesan: \n"
-            . "• No. WhatsApp: \n"
-            . "• Pilihan Paket: [ Silver / Gold Royal / Platinum VIP ]\n"
-            . "• Pilihan Tema: [ misal: Obsidian Gold / Royal Gold / Emerald / Sakura / dll ]\n"
-            . "• Custom Link Slug yang Diinginkan: (contoh: rizky-dinda)\n\n"
-            . "🤵 *2. DATA MEMPELAI PRIA:*\n"
-            . "• Nama Lengkap & Gelar: \n"
-            . "• Nama Panggilan: \n"
-            . "• Putra ke-: (contoh: Putra pertama dari)\n"
-            . "• Nama Orang Tua (Ayah & Ibu): \n\n"
-            . "👰 *3. DATA MEMPELAI WANITA:*\n"
-            . "• Nama Lengkap & Gelar: \n"
-            . "• Nama Panggilan: \n"
-            . "• Putri ke-: (contoh: Putri kedua dari)\n"
-            . "• Nama Orang Tua (Ayah & Ibu): \n\n"
-            . "💍 *4. DETAIL AKAD NIKAH:*\n"
-            . "• Hari & Tanggal: \n"
-            . "• Waktu / Pukul: (contoh: 08:00 - 10:00 WIB)\n"
-            . "• Tempat / Nama Gedung / Masjid: \n"
-            . "• Alamat Lengkap: \n\n"
-            . "🎉 *5. DETAIL RESEPSI PERNIKAHAN:*\n"
-            . "• Hari & Tanggal: \n"
-            . "• Waktu / Pukul: (contoh: 11:00 - 14:00 WIB)\n"
-            . "• Tempat / Gedung: \n"
-            . "• Alamat Lengkap: \n"
-            . "• Link Google Maps Lokasi: \n\n"
-            . "🎵 *6. MUSIK & FOTO:*\n"
-            . "• Judul Lagu / Link Video YouTube Musik Latar: \n"
-            . "• Link Google Drive Foto (Foto Sampul & Galeri): \n\n"
-            . "💳 *7. REKENING AMPLOP DIGITAL & KADO (Opsional):*\n"
-            . "• Bank 1: [ Nama Bank - No. Rekening - Atas Nama ]\n"
-            . "• Bank 2: [ Nama Bank - No. Rekening - Atas Nama ]\n"
-            . "• Alamat Lengkap Pengiriman Kado Fisik & No HP Penerima: \n\n"
-            . "💌 *8. AYAT / QUOTE PILIHAN:*\n"
-            . "• Kutipan (contoh: QS. Ar-Rum: 21 atau custom quote): \n\n"
-            . "--------------------------------------------------\n"
-            . "Mohon bantu proses undangan kami ya kak, terima kasih! 🙏✨";
+            ."Halo Admin Janjiara, saya ingin memesan undangan pernikahan digital dengan detail berikut:\n\n"
+            ."📋 *1. DATA PEMESAN & PILIHAN PAKET:*\n"
+            ."• Nama Pemesan: \n"
+            ."• No. WhatsApp: \n"
+            ."• Pilihan Paket: {nama}\n"
+            ."• Pilihan Tema: {tema}\n"
+            ."• Custom Link Slug yang Diinginkan: (contoh: rizky-dinda)\n\n"
+            ."🤵 *2. DATA MEMPELAI PRIA:*\n"
+            ."• Nama Lengkap & Gelar: \n"
+            ."• Nama Panggilan: \n"
+            ."• Putra ke-: (contoh: Putra pertama dari)\n"
+            ."• Nama Orang Tua (Ayah & Ibu): \n\n"
+            ."👰 *3. DATA MEMPELAI WANITA:*\n"
+            ."• Nama Lengkap & Gelar: \n"
+            ."• Nama Panggilan: \n"
+            ."• Putri ke-: (contoh: Putri kedua dari)\n"
+            ."• Nama Orang Tua (Ayah & Ibu): \n\n"
+            ."💍 *4. DETAIL AKAD NIKAH:*\n"
+            ."• Hari & Tanggal: \n"
+            ."• Waktu / Pukul: (contoh: 08:00 - 10:00 WIB)\n"
+            ."• Tempat / Nama Gedung / Masjid: \n"
+            ."• Alamat Lengkap: \n\n"
+            ."🎉 *5. DETAIL RESEPSI PERNIKAHAN:*\n"
+            ."• Hari & Tanggal: \n"
+            ."• Waktu / Pukul: (contoh: 11:00 - 14:00 WIB)\n"
+            ."• Tempat / Gedung: \n"
+            ."• Alamat Lengkap: \n"
+            ."• Link Google Maps Lokasi: \n\n"
+            ."🎵 *6. MUSIK & FOTO:*\n"
+            ."• Judul Lagu / Link Video YouTube Musik Latar: \n"
+            ."• Link Google Drive Foto (Foto Sampul & Galeri): \n\n"
+            ."💳 *7. REKENING AMPLOP DIGITAL & KADO (Opsional):*\n"
+            ."• Bank 1: [ Nama Bank - No. Rekening - Atas Nama ]\n"
+            ."• Bank 2: [ Nama Bank - No. Rekening - Atas Nama ]\n"
+            ."• Alamat Lengkap Pengiriman Kado Fisik & No HP Penerima: \n\n"
+            ."💌 *8. AYAT / QUOTE PILIHAN:*\n"
+            ."• Kutipan (contoh: QS. Ar-Rum: 21 atau custom quote): \n\n"
+            ."--------------------------------------------------\n"
+            .'Mohon bantu proses undangan kami ya kak, terima kasih! 🙏✨';
     }
 }
